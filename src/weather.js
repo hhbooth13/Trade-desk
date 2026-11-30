@@ -87,20 +87,18 @@ function wxKick(g) {
   return new Date(g.kick).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
 }
 
-/* Small chip on a player row: the worst thing in his team's game. */
-function wxChip(abbr) {
-  const g = WX && WX.games[abbr], w = wxWarn(g);
-  if (!w.length) return '';
-  return '<span class="wxb" title="' + esc('Game-day weather: ' + w.map(x => x.s).join(', ') + ', ' + (g.home ? 'home' : 'away') + ' vs ' + g.opp) + '">' + esc(w[0].s) + '</span>';
-}
-
-/* Team page card: starters whose game has a weather problem. */
-function wxCard(t) {
-  if (!WX || !t.lineup) return '';
-  const rows = t.lineup.starters.filter(s => s.p).map(s => {
-    const g = WX.games[s.p.team], w = wxWarn(g);
-    return w.length ? '<tr><td>' + esc(s.p.name) + '</td><td class="small">' + esc((g.home ? 'vs ' : 'at ') + g.opp + ' · ' + wxKick(g)) + '</td><td class="small">' + esc(w.map(x => x.s).join(', ')) + '</td></tr>' : '';
-  }).join('');
-  return '<section class="card mt"><h3>Game-day weather</h3><p class="muted small">Forecast for this week’s kickoffs. Wind hurts passing and kicking most, and rain or cold affects the ball. Dome and roof games are skipped.</p>' +
-    (rows ? '<table class="roster"><tbody>' + rows + '</tbody></table>' : '<p class="small">No weather concerns for your starters this week.</p>') + '</section>';
+/* One central card, shown on every screen: rostered players whose game has weather problems. */
+function wxWatch(m) {
+  if (!WX || !m || !m.lg || !m.byId) return '';
+  const me = m.byId.get(m.lg.myTeamId);
+  if (!me || !me.players) return '';
+  const rows = me.players.filter(p => p.pos !== 'PICK').map(p => {
+    const g = WX.games[p.team], w = wxWarn(g);
+    return w.length ? { p, g, w } : null;
+  }).filter(Boolean);
+  const head = '<h3>Weather watch</h3><p class="muted small">Your players in outdoor games this week. Wind hurts passing and kicking most, and rain or cold affects the ball. Dome and roof games are skipped.</p>';
+  if (!rows.length) return '<section class="card mt wxw">' + head + '<p class="small">No rostered players are in bad weather this week.</p></section>';
+  return '<section class="card mt wxw">' + head + '<table class="roster"><tbody>' + rows.map(r =>
+    '<tr><td>' + esc(r.p.name) + '</td><td class="small">' + esc((r.g.home ? 'vs ' : 'at ') + r.g.opp + ' · ' + wxKick(r.g)) + '</td><td class="small">' + esc(r.w.map(x => x.s).join(', ')) + '</td></tr>'
+  ).join('') + '</tbody></table></section>';
 }
