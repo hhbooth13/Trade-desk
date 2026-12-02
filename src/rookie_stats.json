@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-01",
+ "asOf": "2026-12-02",
  "season": 2026,
  "players": {
   "Jeremiah Smith": {
@@ -1255,7 +1255,7 @@
   },
   "Ian Strong": {
    "espn": "5075390",
-   "stats": "42 rec · 532 yds · 2 TD",
+   "stats": "41 rec · 531 yds · 2 TD",
    "career": [
     [
      2023,
@@ -1271,7 +1271,7 @@
     ],
     [
      2026,
-     "42 rec · 532 yds · 2 TD"
+     "41 rec · 531 yds · 2 TD"
     ]
    ],
    "ht": "6'4\"",
