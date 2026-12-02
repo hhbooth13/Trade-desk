@@ -569,7 +569,22 @@ function rookieOrder() {
   names.forEach(n => { if (!order.includes(n)) order.push(n); });
   return order.map(n => by.get(n));
 }
+/* Scouting sub-page: this season's NFL rookies ranked by PPR points per game. */
+function ppgView() {
+  const chips = [['board', 'Board'], ['mock', 'Mock draft'], ['live', 'Draft day'], ['ppg', 'Rookie points']].map(([k, l]) => '<button class="chip' + (k === 'ppg' ? ' on' : '') + '" data-act="scoutMode" data-mode="' + k + '">' + l + '</button>').join('');
+  const P = typeof ROOKIE_PPG !== 'undefined' && ROOKIE_PPG && ROOKIE_PPG.players ? ROOKIE_PPG : null;
+  const body = P && P.players.length
+    ? '<table class="roster"><thead><tr><th>#</th><th>Player</th><th>Pos</th><th>G</th><th>PPR</th><th>PPG</th></tr></thead><tbody>' +
+      P.players.map((r, i) => '<tr><td class="num">' + (i + 1) + '</td><td>' + esc(r.n) + ' <span class="muted small">' + esc(r.team) + '</span></td><td>' + esc(r.pos) + '</td><td>' + r.g + '</td><td>' + r.t.toFixed(1) + '</td><td><b>' + r.ppg.toFixed(1) + '</b></td></tr>').join('') +
+      '</tbody></table>'
+    : '<p class="muted small">Rookie points appear after the next data refresh.</p>';
+  return '<section class="head-row"><h2>Rookie points per game</h2><div class="ctrl">' + chips + '</div></section>' +
+    '<p class="muted small lead">NFL rookies this season, standard PPR, ranked by points per game' + (P ? ' through ' + esc(P.asOf) : '') + '.</p>' +
+    '<section class="card">' + body + '</section>';
+}
+
 function viewScout() {
+  if (ui.scoutMode === 'ppg') return ppgView();
   const act = S.leagues[S.active];
   const lg = act && act.type === 'dynasty' ? act : S.order.map(id => S.leagues[id]).find(l => l.type === 'dynasty');
   const m = lg ? modelFor(lg) : null;
@@ -611,7 +626,7 @@ function viewScout() {
   }).join('');
   const chips = ['', 'QB', 'RB', 'WR', 'TE'].map(p => '<button class="chip' + (f === p ? ' on' : '') + '" data-act="scoutPos" data-pos="' + p + '">' + (p || 'All') + '</button>').join('');
   const sm = ui.scoutMode || 'board';
-  const modeChips = [['board', 'Board'], ['mock', 'Mock draft'], ['live', 'Draft day']].map(([k, l]) => '<button class="chip' + (sm === k ? ' on' : '') + '" data-act="scoutMode" data-mode="' + k + '">' + l + '</button>').join('');
+  const modeChips = [['board', 'Board'], ['mock', 'Mock draft'], ['live', 'Draft day'], ['ppg', 'Rookie points']].map(([k, l]) => '<button class="chip' + (sm === k ? ' on' : '') + '" data-act="scoutMode" data-mode="' + k + '">' + l + '</button>').join('');
   const boardChips = '<button class="chip' + (!mineBoard ? ' on' : '') + '" data-act="board" data-b="consensus">Consensus</button><button class="chip' + (mineBoard ? ' on' : '') + '" data-act="board" data-b="mine">My board</button>';
   return '<section class="head-row"><h2>' + year + ' rookie scouting</h2><div class="ctrl">' + modeChips + '<span style="width:8px"></span>' + boardChips + '</div></section>' +
     (sm === 'live' ? '<p class="muted small lead">Draft day: tap <b>Draft</b> as each pick comes in. The order comes from the final standings with every traded pick, and suggestions lean toward each team\u2019s needs.' + (ui.board === 'mine' ? ' Your picks follow your board.' : '') + '</p>' : '<p class="muted small lead">' + ROOKIES.length + ' prospects for next spring\u2019s 1QB dynasty draft. Rankings as of ' + ROOKIE_ASOF + (ROOKIE_STATS_ASOF ? '; stats updated ' + when(ROOKIE_STATS_ASOF + 'T12:00:00') : '') + ', with size and 2026 stats from ESPN and ages from Wikipedia birth dates (green = young for the class, which dynasty players prize). Each player is matched to the pick where he\u2019d go in ' + (lg ? esc(lg.name) + '\u2019s' : 'a 12-team') + ' ' + rounds + '-round linear draft, and your picks are highlighted. ' +

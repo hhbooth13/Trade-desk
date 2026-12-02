@@ -196,8 +196,60 @@ def refresh_prospects():
     print('Prospects updated:', found, 'of', len(rows))
 
 
+def rookie_ppr(names, stats):
+    """Standard PPR for one game log row (same scoring as the app's player pages)."""
+    def g(k):
+        if k not in names:
+            return 0.0
+        try:
+            return float(str(stats[names.index(k)]).replace(',', '') or 0)
+        except (ValueError, IndexError):
+            return 0.0
+    return (g('passingYards') * 0.04 + g('passingTouchdowns') * 4 - g('interceptions') * 2
+            + g('rushingYards') * 0.1 + g('rushingTouchdowns') * 6
+            + g('receptions') + g('receivingYards') * 0.1 + g('receivingTouchdowns') * 6 - g('fumblesLost') * 2)
+
+
+def rookie_season(gl):
+    """(games, total PPR) over the regular season in an ESPN game log."""
+    types = gl.get('seasonTypes') or []
+    reg = next((s for s in types if 'Regular' in (s.get('displayName') or '')), None) or (types[0] if types else {})
+    cats = reg.get('categories') or []
+    evs = (cats[0].get('events') or []) if cats else []
+    names = gl.get('names') or []
+    return len(evs), sum(rookie_ppr(names, e.get('stats') or []) for e in evs)
+
+
+def refresh_rookie_ppg(fetch=get_json, path=None):
+    """Season PPR points per game for this year's NFL rookies (skill positions), from ESPN rosters and game logs."""
+    rookies = []
+    for tid in list(range(1, 31)) + [33, 34]:
+        j = fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/%d/roster' % tid) or {}
+        team = (j.get('team') or {}).get('abbreviation') or ''
+        for grp in j.get('athletes') or []:
+            for a in grp.get('items') or []:
+                pos = ((a.get('position') or {}).get('abbreviation') or '')
+                if pos in ('QB', 'RB', 'WR', 'TE') and ((a.get('experience') or {}).get('years') == 0):
+                    rookies.append((str(a['id']), a.get('displayName') or a.get('fullName') or '', pos, team))
+    out = []
+    for aid, name, pos, team in rookies:
+        gl = fetch('https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/' + aid + '/gamelog') or {}
+        g, total = rookie_season(gl)
+        if g:
+            out.append({'n': name, 'pos': pos, 'team': team, 'g': g, 't': round(total, 1), 'ppg': round(total / g, 1)})
+        time.sleep(0.3)
+    out.sort(key=lambda r: -r['ppg'])
+    if len(out) < 40:
+        print('Rookie points look incomplete (%d); keeping previous file' % len(out))
+        return
+    path = path or os.path.join(SRC, 'rookie_ppg.json')
+    json.dump({'asOf': date.today().isoformat(), 'season': SEASON, 'players': out}, open(path, 'w'), indent=1, ensure_ascii=False)
+    print('Rookie points:', len(out))
+
+
 if __name__ == '__main__':
     refresh_values()
     refresh_players()
     refresh_jerseys()
     refresh_prospects()
+    refresh_rookie_ppg()

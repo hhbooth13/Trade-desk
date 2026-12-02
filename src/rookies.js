@@ -89,6 +89,7 @@ function rookieAge(r) {
 }
 /* Fresh size, class and season stats from the daily refresh job (scripts/refresh.py). */
 const ROOKIE_LIVE = __ROOKIE_LIVE__;
+const ROOKIE_PPG = __ROOKIE_PPG__;
 let ROOKIE_STATS_ASOF = null;
 if (ROOKIE_LIVE && ROOKIE_LIVE.players) {
   ROOKIES.forEach(r => {
