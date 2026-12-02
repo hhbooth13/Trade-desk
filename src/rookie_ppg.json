@@ -1,0 +1,702 @@
+{
+ "asOf": "2026-12-02",
+ "season": 2026,
+ "players": [
+  {
+   "n": "Jonah Coleman",
+   "pos": "RB",
+   "team": "DEN",
+   "g": 6,
+   "t": 113.0,
+   "ppg": 18.8
+  },
+  {
+   "n": "Emmett Johnson",
+   "pos": "RB",
+   "team": "KC",
+   "g": 11,
+   "t": 139.8,
+   "ppg": 12.7
+  },
+  {
+   "n": "Carnell Tate",
+   "pos": "WR",
+   "team": "TEN",
+   "g": 9,
+   "t": 113.2,
+   "ppg": 12.6
+  },
+  {
+   "n": "Athan Kaliakmanis",
+   "pos": "QB",
+   "team": "WSH",
+   "g": 1,
+   "t": 11.0,
+   "ppg": 11.0
+  },
+  {
+   "n": "Caleb Douglas",
+   "pos": "WR",
+   "team": "MIA",
+   "g": 8,
+   "t": 83.6,
+   "ppg": 10.5
+  },
+  {
+   "n": "Omar Cooper Jr.",
+   "pos": "WR",
+   "team": "NYJ",
+   "g": 6,
+   "t": 62.6,
+   "ppg": 10.4
+  },
+  {
+   "n": "Denzel Boston",
+   "pos": "WR",
+   "team": "CLE",
+   "g": 10,
+   "t": 103.3,
+   "ppg": 10.3
+  },
+  {
+   "n": "KC Concepcion",
+   "pos": "WR",
+   "team": "CLE",
+   "g": 11,
+   "t": 111.4,
+   "ppg": 10.1
+  },
+  {
+   "n": "Antonio Williams",
+   "pos": "WR",
+   "team": "WSH",
+   "g": 11,
+   "t": 101.0,
+   "ppg": 9.2
+  },
+  {
+   "n": "Jeremiyah Love",
+   "pos": "RB",
+   "team": "ARI",
+   "g": 6,
+   "t": 53.4,
+   "ppg": 8.9
+  },
+  {
+   "n": "Fernando Mendoza",
+   "pos": "QB",
+   "team": "LV",
+   "g": 6,
+   "t": 51.0,
+   "ppg": 8.5
+  },
+  {
+   "n": "Malachi Fields",
+   "pos": "WR",
+   "team": "NYG",
+   "g": 11,
+   "t": 91.5,
+   "ppg": 8.3
+  },
+  {
+   "n": "Makai Lemon",
+   "pos": "WR",
+   "team": "PHI",
+   "g": 11,
+   "t": 91.1,
+   "ppg": 8.3
+  },
+  {
+   "n": "Jordyn Tyson",
+   "pos": "WR",
+   "team": "NO",
+   "g": 4,
+   "t": 32.8,
+   "ppg": 8.2
+  },
+  {
+   "n": "Germie Bernard",
+   "pos": "WR",
+   "team": "PIT",
+   "g": 11,
+   "t": 84.6,
+   "ppg": 7.7
+  },
+  {
+   "n": "Jalon Daniels",
+   "pos": "QB",
+   "team": "TB",
+   "g": 5,
+   "t": 34.3,
+   "ppg": 6.9
+  },
+  {
+   "n": "Eli Raridon",
+   "pos": "TE",
+   "team": "NE",
+   "g": 10,
+   "t": 62.0,
+   "ppg": 6.2
+  },
+  {
+   "n": "Josh Cameron",
+   "pos": "WR",
+   "team": "JAX",
+   "g": 11,
+   "t": 67.2,
+   "ppg": 6.1
+  },
+  {
+   "n": "Jadarian Price",
+   "pos": "RB",
+   "team": "SEA",
+   "g": 8,
+   "t": 47.3,
+   "ppg": 5.9
+  },
+  {
+   "n": "Ted Hurst III",
+   "pos": "WR",
+   "team": "TB",
+   "g": 11,
+   "t": 64.0,
+   "ppg": 5.8
+  },
+  {
+   "n": "Kenyon Sadiq",
+   "pos": "TE",
+   "team": "NYJ",
+   "g": 12,
+   "t": 65.0,
+   "ppg": 5.4
+  },
+  {
+   "n": "Kaelon Black",
+   "pos": "RB",
+   "team": "SF",
+   "g": 11,
+   "t": 55.4,
+   "ppg": 5.0
+  },
+  {
+   "n": "Seth McGowan",
+   "pos": "RB",
+   "team": "IND",
+   "g": 11,
+   "t": 48.2,
+   "ppg": 4.4
+  },
+  {
+   "n": "Harrison Wallace III",
+   "pos": "WR",
+   "team": "ARI",
+   "g": 4,
+   "t": 17.5,
+   "ppg": 4.4
+  },
+  {
+   "n": "Mike Washington Jr.",
+   "pos": "RB",
+   "team": "LV",
+   "g": 12,
+   "t": 47.4,
+   "ppg": 3.9
+  },
+  {
+   "n": "Chris Bell",
+   "pos": "WR",
+   "team": "MIA",
+   "g": 10,
+   "t": 36.4,
+   "ppg": 3.6
+  },
+  {
+   "n": "Nate Boerkircher",
+   "pos": "TE",
+   "team": "JAX",
+   "g": 11,
+   "t": 38.9,
+   "ppg": 3.5
+  },
+  {
+   "n": "Ja'Kobi Lane",
+   "pos": "WR",
+   "team": "BAL",
+   "g": 8,
+   "t": 27.0,
+   "ppg": 3.4
+  },
+  {
+   "n": "Josh Cuevas",
+   "pos": "TE",
+   "team": "BAL",
+   "g": 12,
+   "t": 37.9,
+   "ppg": 3.2
+  },
+  {
+   "n": "Jack Endries",
+   "pos": "TE",
+   "team": "CIN",
+   "g": 8,
+   "t": 24.7,
+   "ppg": 3.1
+  },
+  {
+   "n": "Cyrus Allen",
+   "pos": "WR",
+   "team": "KC",
+   "g": 11,
+   "t": 32.9,
+   "ppg": 3.0
+  },
+  {
+   "n": "Kevin Coleman Jr.",
+   "pos": "WR",
+   "team": "MIA",
+   "g": 11,
+   "t": 32.5,
+   "ppg": 3.0
+  },
+  {
+   "n": "Cade Klubnik",
+   "pos": "QB",
+   "team": "NYJ",
+   "g": 2,
+   "t": 6.1,
+   "ppg": 3.0
+  },
+  {
+   "n": "Marlin Klein",
+   "pos": "TE",
+   "team": "HOU",
+   "g": 7,
+   "t": 18.9,
+   "ppg": 2.7
+  },
+  {
+   "n": "Matt Hibner",
+   "pos": "TE",
+   "team": "BAL",
+   "g": 11,
+   "t": 28.4,
+   "ppg": 2.6
+  },
+  {
+   "n": "Elijah Sarratt",
+   "pos": "WR",
+   "team": "BAL",
+   "g": 1,
+   "t": 2.3,
+   "ppg": 2.3
+  },
+  {
+   "n": "Zavion Thomas",
+   "pos": "WR",
+   "team": "CHI",
+   "g": 11,
+   "t": 24.1,
+   "ppg": 2.2
+  },
+  {
+   "n": "Jaden Bradley",
+   "pos": "WR",
+   "team": "WSH",
+   "g": 1,
+   "t": 2.2,
+   "ppg": 2.2
+  },
+  {
+   "n": "Bryce Lance",
+   "pos": "WR",
+   "team": "NO",
+   "g": 11,
+   "t": 22.8,
+   "ppg": 2.1
+  },
+  {
+   "n": "Jack Strand",
+   "pos": "QB",
+   "team": "ATL",
+   "g": 1,
+   "t": 2.0,
+   "ppg": 2.0
+  },
+  {
+   "n": "Sam Roush",
+   "pos": "TE",
+   "team": "CHI",
+   "g": 11,
+   "t": 21.6,
+   "ppg": 2.0
+  },
+  {
+   "n": "Zachariah Branch",
+   "pos": "WR",
+   "team": "ATL",
+   "g": 7,
+   "t": 13.2,
+   "ppg": 1.9
+  },
+  {
+   "n": "Colbie Young",
+   "pos": "WR",
+   "team": "CIN",
+   "g": 9,
+   "t": 17.4,
+   "ppg": 1.9
+  },
+  {
+   "n": "CJ Donaldson",
+   "pos": "RB",
+   "team": "NO",
+   "g": 8,
+   "t": 14.8,
+   "ppg": 1.9
+  },
+  {
+   "n": "Jam Miller",
+   "pos": "RB",
+   "team": "ATL",
+   "g": 1,
+   "t": 1.8,
+   "ppg": 1.8
+  },
+  {
+   "n": "J. Michael Sturdivant",
+   "pos": "WR",
+   "team": "GB",
+   "g": 10,
+   "t": 17.5,
+   "ppg": 1.8
+  },
+  {
+   "n": "Davon Booth",
+   "pos": "RB",
+   "team": "IND",
+   "g": 1,
+   "t": 1.7,
+   "ppg": 1.7
+  },
+  {
+   "n": "Eli Stowers",
+   "pos": "TE",
+   "team": "PHI",
+   "g": 5,
+   "t": 8.3,
+   "ppg": 1.7
+  },
+  {
+   "n": "Deion Burks",
+   "pos": "WR",
+   "team": "IND",
+   "g": 12,
+   "t": 16.8,
+   "ppg": 1.4
+  },
+  {
+   "n": "Barion Brown",
+   "pos": "WR",
+   "team": "NO",
+   "g": 10,
+   "t": 14.4,
+   "ppg": 1.4
+  },
+  {
+   "n": "Reggie Virgil",
+   "pos": "WR",
+   "team": "ARI",
+   "g": 8,
+   "t": 8.4,
+   "ppg": 1.1
+  },
+  {
+   "n": "Brenen Thompson",
+   "pos": "WR",
+   "team": "LAC",
+   "g": 2,
+   "t": 2.3,
+   "ppg": 1.1
+  },
+  {
+   "n": "CJ Williams",
+   "pos": "WR",
+   "team": "JAX",
+   "g": 2,
+   "t": 2.1,
+   "ppg": 1.1
+  },
+  {
+   "n": "Kaytron Allen",
+   "pos": "RB",
+   "team": "MIA",
+   "g": 10,
+   "t": 10.2,
+   "ppg": 1.0
+  },
+  {
+   "n": "Will Kacmarek",
+   "pos": "TE",
+   "team": "MIA",
+   "g": 11,
+   "t": 11.2,
+   "ppg": 1.0
+  },
+  {
+   "n": "Demond Claiborne",
+   "pos": "RB",
+   "team": "MIN",
+   "g": 4,
+   "t": 4.1,
+   "ppg": 1.0
+  },
+  {
+   "n": "Carlos Washington Jr.",
+   "pos": "RB",
+   "team": "MIA",
+   "g": 2,
+   "t": 1.8,
+   "ppg": 0.9
+  },
+  {
+   "n": "Bauer Sharp",
+   "pos": "TE",
+   "team": "TB",
+   "g": 11,
+   "t": 9.7,
+   "ppg": 0.9
+  },
+  {
+   "n": "Oscar Delp",
+   "pos": "TE",
+   "team": "NO",
+   "g": 10,
+   "t": 7.6,
+   "ppg": 0.8
+  },
+  {
+   "n": "Tanner Koziol",
+   "pos": "TE",
+   "team": "JAX",
+   "g": 9,
+   "t": 7.1,
+   "ppg": 0.8
+  },
+  {
+   "n": "Joe Fagnano",
+   "pos": "QB",
+   "team": "BAL",
+   "g": 2,
+   "t": 1.6,
+   "ppg": 0.8
+  },
+  {
+   "n": "Greg Desrosiers Jr.",
+   "pos": "RB",
+   "team": "NYG",
+   "g": 3,
+   "t": 2.0,
+   "ppg": 0.7
+  },
+  {
+   "n": "Jaydn Ott",
+   "pos": "RB",
+   "team": "KC",
+   "g": 5,
+   "t": 3.1,
+   "ppg": 0.6
+  },
+  {
+   "n": "CJ Daniels",
+   "pos": "WR",
+   "team": "LAR",
+   "g": 5,
+   "t": 3.2,
+   "ppg": 0.6
+  },
+  {
+   "n": "Camden Brown",
+   "pos": "WR",
+   "team": "DAL",
+   "g": 6,
+   "t": 2.9,
+   "ppg": 0.5
+  },
+  {
+   "n": "Carson Beck",
+   "pos": "QB",
+   "team": "ARI",
+   "g": 1,
+   "t": 0.4,
+   "ppg": 0.4
+  },
+  {
+   "n": "Robert Henry Jr.",
+   "pos": "RB",
+   "team": "WSH",
+   "g": 1,
+   "t": 0.4,
+   "ppg": 0.4
+  },
+  {
+   "n": "Nicholas Singleton",
+   "pos": "RB",
+   "team": "TEN",
+   "g": 5,
+   "t": 1.5,
+   "ppg": 0.3
+  },
+  {
+   "n": "Malik Benson",
+   "pos": "WR",
+   "team": "LV",
+   "g": 8,
+   "t": 2.4,
+   "ppg": 0.3
+  },
+  {
+   "n": "Skyler Bell",
+   "pos": "WR",
+   "team": "BUF",
+   "g": 3,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "Dillon Bell",
+   "pos": "WR",
+   "team": "CLE",
+   "g": 3,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "Carsen Ryan",
+   "pos": "TE",
+   "team": "CLE",
+   "g": 10,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "Jordan Hudson",
+   "pos": "WR",
+   "team": "DAL",
+   "g": 1,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "Kolbe Katsis",
+   "pos": "WR",
+   "team": "DEN",
+   "g": 2,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "Max Klare",
+   "pos": "TE",
+   "team": "LAR",
+   "g": 8,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "Dean Connors",
+   "pos": "RB",
+   "team": "LAR",
+   "g": 6,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "Justin Joly",
+   "pos": "TE",
+   "team": "MIA",
+   "g": 1,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "Seydou Traore",
+   "pos": "TE",
+   "team": "MIA",
+   "g": 11,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "Tanner Arkin",
+   "pos": "TE",
+   "team": "NE",
+   "g": 5,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "Malik McClain",
+   "pos": "WR",
+   "team": "NYJ",
+   "g": 10,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "Cole Payton",
+   "pos": "QB",
+   "team": "PHI",
+   "g": 1,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "Eli Heidenreich",
+   "pos": "RB",
+   "team": "PIT",
+   "g": 1,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "Kaden Wetjen",
+   "pos": "WR",
+   "team": "PIT",
+   "g": 8,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "De'Zhaun Stribling",
+   "pos": "WR",
+   "team": "SF",
+   "g": 1,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "Jacob De Jesus",
+   "pos": "WR",
+   "team": "SEA",
+   "g": 1,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "Lewis Bond",
+   "pos": "WR",
+   "team": "HOU",
+   "g": 3,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "Behren Morton",
+   "pos": "QB",
+   "team": "NE",
+   "g": 1,
+   "t": -0.3,
+   "ppg": -0.3
+  }
+ ]
+}
