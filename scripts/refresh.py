@@ -222,10 +222,14 @@ def rookie_season(gl):
 
 def refresh_rookie_ppg(fetch=get_json, path=None):
     """Season PPR points per game for this year's NFL rookies (skill positions), from ESPN rosters and game logs."""
-    rookies = []
+    rookies, team_games = [], {}
     for tid in list(range(1, 31)) + [33, 34]:
         j = fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/%d/roster' % tid) or {}
         team = (j.get('team') or {}).get('abbreviation') or ''
+        sched = fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/%d/schedule' % tid) or {}
+        team_games[team] = sum(1 for ev in sched.get('events') or []
+                               if (ev.get('seasonType') or {}).get('type', 2) == 2
+                               and ((((ev.get('competitions') or [{}])[0]).get('status') or {}).get('type') or {}).get('completed'))
         for grp in j.get('athletes') or []:
             for a in grp.get('items') or []:
                 pos = ((a.get('position') or {}).get('abbreviation') or '')
@@ -236,7 +240,7 @@ def refresh_rookie_ppg(fetch=get_json, path=None):
         gl = fetch('https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/' + aid + '/gamelog') or {}
         g, total = rookie_season(gl)
         if g:
-            out.append({'n': name, 'pos': pos, 'team': team, 'g': g, 't': round(total, 1), 'ppg': round(total / g, 1)})
+            out.append({'n': name, 'pos': pos, 'team': team, 'g': g, 'tg': team_games.get(team) or 0, 't': round(total, 1), 'ppg': round(total / g, 1)})
         time.sleep(0.3)
     out.sort(key=lambda r: -r['ppg'])
     if len(out) < 40:
