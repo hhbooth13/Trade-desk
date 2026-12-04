@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-03",
+ "asOf": "2026-12-04",
  "season": 2026,
  "players": [
   {
@@ -12,15 +12,6 @@
    "ppg": 18.8
   },
   {
-   "n": "Emmett Johnson",
-   "pos": "RB",
-   "team": "KC",
-   "g": 11,
-   "tg": 11,
-   "t": 139.8,
-   "ppg": 12.7
-  },
-  {
    "n": "Carnell Tate",
    "pos": "WR",
    "team": "TEN",
@@ -28,6 +19,15 @@
    "tg": 11,
    "t": 113.2,
    "ppg": 12.6
+  },
+  {
+   "n": "Emmett Johnson",
+   "pos": "RB",
+   "team": "KC",
+   "g": 12,
+   "tg": 12,
+   "t": 145.8,
+   "ppg": 12.2
   },
   {
    "n": "Athan Kaliakmanis",
@@ -276,9 +276,9 @@
    "n": "Cyrus Allen",
    "pos": "WR",
    "team": "KC",
-   "g": 11,
-   "tg": 11,
-   "t": 32.9,
+   "g": 12,
+   "tg": 12,
+   "t": 36.4,
    "ppg": 3.0
   },
   {
@@ -480,6 +480,15 @@
    "ppg": 1.1
   },
   {
+   "n": "Max Klare",
+   "pos": "TE",
+   "team": "LAR",
+   "g": 9,
+   "tg": 12,
+   "t": 8.6,
+   "ppg": 1.0
+  },
+  {
    "n": "Kaytron Allen",
    "pos": "RB",
    "team": "MIA",
@@ -561,30 +570,30 @@
    "ppg": 0.7
   },
   {
-   "n": "Jaydn Ott",
-   "pos": "RB",
-   "team": "KC",
-   "g": 5,
-   "tg": 11,
-   "t": 3.1,
-   "ppg": 0.6
-  },
-  {
-   "n": "CJ Daniels",
-   "pos": "WR",
-   "team": "LAR",
-   "g": 5,
-   "tg": 11,
-   "t": 3.2,
-   "ppg": 0.6
-  },
-  {
    "n": "Camden Brown",
    "pos": "WR",
    "team": "DAL",
    "g": 6,
    "tg": 12,
    "t": 2.9,
+   "ppg": 0.5
+  },
+  {
+   "n": "Jaydn Ott",
+   "pos": "RB",
+   "team": "KC",
+   "g": 6,
+   "tg": 12,
+   "t": 3.1,
+   "ppg": 0.5
+  },
+  {
+   "n": "CJ Daniels",
+   "pos": "WR",
+   "team": "LAR",
+   "g": 6,
+   "tg": 12,
+   "t": 3.2,
    "ppg": 0.5
   },
   {
@@ -669,20 +678,11 @@
    "ppg": 0.0
   },
   {
-   "n": "Max Klare",
-   "pos": "TE",
-   "team": "LAR",
-   "g": 8,
-   "tg": 11,
-   "t": 0.0,
-   "ppg": 0.0
-  },
-  {
    "n": "Dean Connors",
    "pos": "RB",
    "team": "LAR",
    "g": 6,
-   "tg": 11,
+   "tg": 12,
    "t": 0.0,
    "ppg": 0.0
   },
