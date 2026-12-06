@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-05",
+ "asOf": "2026-12-06",
  "season": 2026,
  "players": {
   "Jeremiah Smith": {
@@ -67,7 +67,7 @@
   },
   "Charlie Becker": {
    "espn": "5146735",
-   "stats": "64 rec · 1,246 yds · 13 TD",
+   "stats": "67 rec · 1,293 yds · 14 TD",
    "career": [
     [
      2025,
@@ -75,7 +75,7 @@
     ],
     [
      2026,
-     "64 rec · 1,246 yds · 13 TD"
+     "67 rec · 1,293 yds · 14 TD"
     ]
    ],
    "ht": "6'4\"",
@@ -84,7 +84,7 @@
   },
   "Cam Coleman": {
    "espn": "5079376",
-   "stats": "28 rec · 462 yds · 8 TD",
+   "stats": "30 rec · 478 yds · 8 TD",
    "career": [
     [
      2024,
@@ -96,7 +96,7 @@
     ],
     [
      2026,
-     "28 rec · 462 yds · 8 TD"
+     "30 rec · 478 yds · 8 TD"
     ]
    ],
    "ht": "6'3\"",
@@ -189,7 +189,7 @@
   },
   "Nick Marsh": {
    "espn": "5079600",
-   "stats": "48 rec · 846 yds · 10 TD",
+   "stats": "49 rec · 858 yds · 10 TD",
    "career": [
     [
      2024,
@@ -201,7 +201,7 @@
     ],
     [
      2026,
-     "48 rec · 846 yds · 10 TD"
+     "49 rec · 858 yds · 10 TD"
     ]
    ],
    "ht": "6'3\"",
@@ -231,7 +231,7 @@
   },
   "Mark Fletcher Jr.": {
    "espn": "4870736",
-   "stats": "140 car · 652 yds · 13 TD · 15 rec",
+   "stats": "156 car · 716 yds · 15 TD · 18 rec",
    "career": [
     [
      2023,
@@ -247,7 +247,7 @@
     ],
     [
      2026,
-     "140 car · 652 yds · 13 TD · 15 rec"
+     "156 car · 716 yds · 15 TD · 18 rec"
     ]
    ],
    "ht": "6'2\"",
@@ -323,7 +323,7 @@
   },
   "Jahiem White": {
    "espn": "4911971",
-   "stats": "212 car · 1,419 yds · 16 TD · 38 rec",
+   "stats": "224 car · 1,453 yds · 16 TD · 38 rec",
    "career": [
     [
      2023,
@@ -339,7 +339,7 @@
     ],
     [
      2026,
-     "212 car · 1,419 yds · 16 TD · 38 rec"
+     "224 car · 1,453 yds · 16 TD · 38 rec"
     ]
    ],
    "ht": "5'7\"",
@@ -419,7 +419,7 @@
   },
   "Darian Mensah": {
    "espn": "5121169",
-   "stats": "3,748 yds · 34 TD · 4 INT",
+   "stats": "3,970 yds · 36 TD · 4 INT",
    "career": [
     [
      2024,
@@ -431,7 +431,7 @@
     ],
     [
      2026,
-     "3,748 yds · 34 TD · 4 INT"
+     "3,970 yds · 36 TD · 4 INT"
     ]
    ],
    "ht": "6'3\"",
@@ -440,7 +440,7 @@
   },
   "J'Koby Williams": {
    "espn": "5086393",
-   "stats": "164 car · 1,207 yds · 9 TD · 34 rec",
+   "stats": "177 car · 1,243 yds · 9 TD · 38 rec",
    "career": [
     [
      2024,
@@ -452,7 +452,7 @@
     ],
     [
      2026,
-     "164 car · 1,207 yds · 9 TD · 34 rec"
+     "177 car · 1,243 yds · 9 TD · 38 rec"
     ]
    ],
    "ht": "5'10\"",
@@ -683,7 +683,7 @@
   },
   "Wayshawn Parker": {
    "espn": "5173431",
-   "stats": "130 car · 766 yds · 9 TD · 31 rec",
+   "stats": "143 car · 802 yds · 9 TD · 35 rec",
    "career": [
     [
      2024,
@@ -695,7 +695,7 @@
     ],
     [
      2026,
-     "130 car · 766 yds · 9 TD · 31 rec"
+     "143 car · 802 yds · 9 TD · 35 rec"
     ]
    ],
    "ht": "5'10\"",
@@ -729,7 +729,7 @@
   },
   "Ryan Wingo": {
    "espn": "5218633",
-   "stats": "59 rec · 696 yds · 4 TD",
+   "stats": "67 rec · 789 yds · 5 TD",
    "career": [
     [
      2024,
@@ -741,7 +741,7 @@
     ],
     [
      2026,
-     "59 rec · 696 yds · 4 TD"
+     "67 rec · 789 yds · 5 TD"
     ]
    ],
    "ht": "6'2\"",
@@ -775,7 +775,7 @@
   },
   "Arch Manning": {
    "espn": "4870906",
-   "stats": "2,628 yds · 22 TD · 11 INT · 4 rush TD",
+   "stats": "2,822 yds · 23 TD · 12 INT · 5 rush TD",
    "career": [
     [
      2023,
@@ -791,7 +791,7 @@
     ],
     [
      2026,
-     "2,628 yds · 22 TD · 11 INT · 4 rush TD"
+     "2,822 yds · 23 TD · 12 INT · 5 rush TD"
     ]
    ],
    "ht": "6'4\"",
@@ -846,7 +846,7 @@
   },
   "Raleek Brown": {
    "espn": "4685268",
-   "stats": "138 car · 608 yds · 6 TD · 26 rec",
+   "stats": "141 car · 614 yds · 6 TD · 28 rec",
    "career": [
     [
      2022,
@@ -866,7 +866,7 @@
     ],
     [
      2026,
-     "138 car · 608 yds · 6 TD · 26 rec"
+     "141 car · 614 yds · 6 TD · 28 rec"
     ]
    ],
    "ht": "5'9\"",
@@ -1092,7 +1092,7 @@
   },
   "A'Marion Peterson": {
    "espn": "4918111",
-   "stats": "83 car · 689 yds · 16 TD",
+   "stats": "93 car · 732 yds · 17 TD",
    "career": [
     [
      2023,
@@ -1108,7 +1108,7 @@
     ],
     [
      2026,
-     "83 car · 689 yds · 16 TD"
+     "93 car · 732 yds · 17 TD"
     ]
    ],
    "ht": "6'0\"",
