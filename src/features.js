@@ -320,6 +320,8 @@ function dynastyOutlook(m) {
     r.label = now <= third && far <= half ? 'Dynasty power' : now <= third ? 'Win now' : now > n - third && far <= half ? 'Rebuilding'
       : (far <= third && far < now) || (d >= 3 && far <= half) ? 'Rising' : d <= -3 && far > half ? 'Fading' : now > n - third && far > n - third ? 'Stuck' : 'Middle';
     r.trend = now - far;
+    let bi = 0; r.ranks.forEach((x, i) => { if (x < r.ranks[bi]) bi = i; });
+    r.peak = { i: bi, rank: r.ranks[bi], label: bi === 0 ? 'this season' : String(WIN[bi].year) };
   });
   rows.sort((a, b) => a.ranks[0] - b.ranks[0]);
   return { windows: WIN, rows };
@@ -375,7 +377,11 @@ function gamePlan(m, o, teamId) {
   const rebuilders = others.filter(x => !isBuyer(x) && ['Rebuilding', 'Rising', 'Stuck', 'Middle'].includes(x.label)).map(x => x.team);
   const holdInfo = hold.map(p => ({ p, buyers: rebuilders.filter(b => b.needs.includes(p.pos)).concat(rebuilders.filter(b => !b.needs.includes(p.pos))).slice(0, 3) }));
   if (hold.length) steps.push(hold.slice(0, 2).map(p => p.name).join(' and ') + ': hold, or sell to a rebuilding team' + (holdInfo[0].buyers.length ? ' (' + holdInfo[0].buyers.map(b => b.abbrev || b.name).join(', ') + ')' : '') + '. Contenders won\u2019t pay for an injured player, but ' + (hold.length > 1 ? 'their' : 'his') + ' value climbs as ' + (hold.length > 1 ? 'they heal' : 'he heals') + '.');
-  return { r, dir, hold: holdInfo, head: HEAD[dir][0], why: HEAD[dir][1], steps, sell: sell.map(p => ({ p, loss: loss(p), buyers: buyersFor(p), out: outNow(p) })), buy, picks };
+  const fi = dir === 'rebuild' ? 2 : 0, fwin = fi ? String(o.windows[fi].year) : 'this season';
+  const scs = o.rows.map(x => x.scores[fi]).sort((x, y) => y - x), gap = scs[third - 1] - r.scores[fi];
+  const gapTxt = gap <= 0 ? 'Already in the top third for ' + fwin + '.'
+    : 'Reaching the top third for ' + fwin + ' takes about ' + fmt(Math.round(gap)) + ' more lineup value' + (t.needs.length ? ', most likely at ' + t.needs.join(' and ') : '') + '.';
+  return { gapTxt, r, dir, hold: holdInfo, head: HEAD[dir][0], why: HEAD[dir][1], steps, sell: sell.map(p => ({ p, loss: loss(p), buyers: buyersFor(p), out: outNow(p) })), buy, picks };
 }
 
 /* Name each projected pick after the player the mock draft has there, e.g. "2027 1.01 (Proj: Jeremiah Smith)". */
@@ -383,4 +389,38 @@ function annotatePicks(m) {
   const md = mockDraft(m, ROOKIES, null, { seed: 7 });
   const at = new Map(md ? md.out.map(x => [x.pick.id, x.r[0]]) : []);
   m.picks.forEach(pk => { pk.projPick = (pk.pickNo && at.get(pk.id)) || null; });
+}
+
+
+/* Outlook trends: each team's lineup value across the saved syncs, and how its rank moved. */
+function outlookTrends(m) {
+  const h = (m.lg.history || []).filter(x => x && x.t);
+  if (h.length < 2) return null;
+  const rankIn = (snap, id) => { const v = Object.entries(snap.t).map(([k, x]) => [k, x[0]]).sort((x, y) => y[1] - x[1]); const i = v.findIndex(x => +x[0] === id); return i < 0 ? null : i + 1; };
+  const rows = m.teams.map(t => {
+    const pts = h.filter(x => x.t[t.id]).map(x => x.t[t.id][0]);
+    if (pts.length < 2) return null;
+    const r0 = rankIn(h[0], t.id), r1 = rankIn(h[h.length - 1], t.id);
+    return { team: t, pts, pct: pts[0] ? (pts[pts.length - 1] - pts[0]) / pts[0] : 0, move: r0 != null && r1 != null ? r0 - r1 : 0, r1 };
+  }).filter(Boolean).sort((a, b) => b.move - a.move || b.pct - a.pct);
+  return { rows, since: h[0].d, syncs: h.length };
+}
+
+/* Outlook matches: contenders paired with rebuilders who hold veterans at a position the contender needs. */
+function outlookMatches(m, o) {
+  const n = o.rows.length, half = Math.ceil(n / 2);
+  const buyers = o.rows.filter(x => ['Win now', 'Fading', 'Dynasty power', 'Middle'].includes(x.label) && x.ranks[0] <= half + 1);
+  const sellers = o.rows.filter(x => ['Rebuilding', 'Stuck', 'Rising'].includes(x.label) || x.ranks[2] < x.ranks[0] - 2);
+  const out = [];
+  buyers.forEach(b => sellers.forEach(s => {
+    if (b.team.id === s.team.id) return;
+    const vets = s.sellers.filter(p => b.team.needs.includes(p.pos));
+    if (!vets.length) return;
+    const give = b.young.slice(0, 2), firsts = (b.team.picks || []).filter(p => p.round === 1).slice(0, 1);
+    if (!give.length && !firsts.length) return;
+    const mine = b.team.id === m.lg.myTeamId || s.team.id === m.lg.myTeamId;
+    out.push({ buyer: b, seller: s, vets: vets.slice(0, 2), give, firsts, mine, score: vets.reduce((a, p) => a + p.value, 0) + (give.length ? 500 : 0) + (firsts.length ? 500 : 0) });
+  }));
+  out.sort((a, b) => (b.mine - a.mine) || b.score - a.score);
+  return out.slice(0, 6);
 }

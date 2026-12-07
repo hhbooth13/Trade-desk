@@ -127,6 +127,16 @@ textarea { width: 100%; font-family: var(--mono); font-size: 12px; resize: verti
 .wxb { font-size: 11px; font-weight: 700; color: #7dd3fc; background: rgba(56, 189, 248, .16); padding: 0 6px; border-radius: 999px; cursor: help; white-space: nowrap; }
 .roster tr.lowgp td { background: rgba(251, 191, 36, .12); }
 .roster tr.lowgp td:first-child { box-shadow: inset 3px 0 0 #fbbf24; }
+.trend-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+.trend-row:last-child { border-bottom: 0; }
+.trend-row.me { background: rgba(56, 200, 245, .06); }
+.trend-row .tcell { flex: 1; min-width: 0; }
+.trend-row .tcell b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trend-spark.up { color: var(--good); }
+.trend-spark.down { color: var(--bad); }
+.trend-n { width: 50px; text-align: right; }
+details.fold > summary { cursor: pointer; padding: 10px 2px; font-weight: 700; color: var(--muted); }
+details.fold[open] > summary { color: #fff; }
 
 /* player line */
 .pl { display: flex; gap: 10px; align-items: center; min-width: 0; cursor: pointer; border-radius: 10px; }

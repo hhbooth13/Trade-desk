@@ -193,6 +193,7 @@ document.addEventListener('click', e => {
   else if (act === 'scoutMode') { ui.scoutMode = el.dataset.mode; render(); }
   else if (act === 'weeklyTab') { ui.weeklyTab = el.dataset.tab; render(); }
   else if (act === 'teamSection') { ui.teamSection = el.dataset.tab; render(); }
+  else if (act === 'outlookTab') { ui.outlookTab = el.dataset.tab; render(); }
   else if (act === 'rival') { const id = +el.dataset.id; lg.rivals = lg.rivals || []; lg.rivals = lg.rivals.includes(id) ? lg.rivals.filter(x => x !== id) : lg.rivals.concat(id); save([lg.id]); render(); }
 });
 
@@ -517,6 +518,38 @@ function confirmReset(el) {
 /* ---------- League > Outlook (dynasty leagues only) ---------- */
 const OUTLOOK_TIP = { 'Dynasty power': 'Strong now and later. Hard to trade with unless you pay up.', 'Win now': 'Built for this season. Will pay for proven starters and may part with picks or young players.', 'Rebuilding': 'Weak now, strong later. Will sell veterans for picks and young players.', 'Rising': 'Getting better as their young core grows up.', 'Fading': 'Fine now, but the roster ages out soon. A good team to sell your veterans to before they notice.', 'Stuck': 'Weak now and later. Most open to a shake-up trade.', 'Middle': 'In between. Could tip either way with one big move.' };
 const OUTLOOK_HUE = { 'Dynasty power': 150, 'Win now': 195, 'Rising': 120, 'Rebuilding': 265, 'Fading': 35, 'Stuck': 355, 'Middle': 220 };
+
+/* Outlook > Trends: a sparkline of each team's lineup value across your syncs. */
+function trendsCard(m) {
+  const t = outlookTrends(m);
+  if (!t) return '<section class="card"><p class="muted">Trends build up as you sync. Check back after your next sync or two.</p></section>';
+  const spark = pts => {
+    const w = 84, h = 24, lo = Math.min(...pts), hi = Math.max(...pts), sp = hi - lo || 1;
+    const xy = pts.map((v, i) => (i / (pts.length - 1) * (w - 4) + 2).toFixed(1) + ',' + (h - 3 - (v - lo) / sp * (h - 6)).toFixed(1)).join(' ');
+    return '<svg class="spark" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" aria-hidden="true"><polyline points="' + xy + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  };
+  const mv = x => x.move > 0 ? '<span class="pos-d small">▲' + x.move + '</span>' : x.move < 0 ? '<span class="neg-d small">▼' + -x.move + '</span>' : '<span class="muted small">–</span>';
+  const since = new Date(t.since).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  return '<section class="card"><p class="muted small">Starting lineup value since ' + esc(since) + ' (' + t.syncs + ' syncs). The arrow is how many spots the team moved in the league ranking.</p>' +
+    t.rows.map(x => '<div class="trend-row' + (x.team.id === m.lg.myTeamId ? ' me' : '') + '"><div class="tcell">' + fteamAvatar(x.team, 'sm') + '<b>' + teamName(x.team) + '</b></div><span class="trend-spark ' + (x.pct >= 0 ? 'up' : 'down') + '">' + spark(x.pts) + '</span><span class="trend-n num small">' + (x.pct >= 0 ? '+' : '') + (x.pct * 100).toFixed(1) + '%</span>' + mv(x) + '</div>').join('') + '</section>';
+}
+
+/* Outlook > Matches: the best contender and rebuilder fits, with the full buyer and seller lists folded away. */
+function matchesCard(m, o, tag, chip, market) {
+  const ms = outlookMatches(m, o);
+  const pick = pk => '<span class="gchip">' + esc(pk.name) + ' <b>' + fmt(pk.value) + '</b></span>';
+  const body = ms.length ? ms.map(x => {
+    const me = m.lg.myTeamId, other = x.buyer.team.id === me ? x.seller.team : x.seller.team.id === me ? x.buyer.team : null;
+    return '<div class="mkt"><div class="tcell">' + fteamAvatar(x.buyer.team, 'sm') + '<b>' + teamName(x.buyer.team) + '</b>' + tag(x.buyer.label) + '<span class="muted small">needs ' + esc(x.vets.map(p => p.pos).filter((v, i, a) => a.indexOf(v) === i).join('/')) + '</span></div>' +
+      '<div class="tcell" style="margin-top:6px">' + fteamAvatar(x.seller.team, 'sm') + '<b>' + teamName(x.seller.team) + '</b>' + tag(x.seller.label) + '</div>' +
+      '<div><div class="small muted" style="margin:6px 0 4px">Veterans to sell</div><div class="grade-got">' + x.vets.map(chip).join('') + '</div></div>' +
+      '<div><div class="small muted" style="margin:6px 0 4px">Could come back</div><div class="grade-got">' + x.give.map(chip).join('') + x.firsts.map(pick).join('') + '</div></div>' +
+      (other ? '<div class="row" style="margin:8px 0 0"><button class="btn ghost" data-act="planTrade" data-id="' + other.id + '">Trade ideas with ' + esc(teamName(other)) + '</button></div>' : '') + '</div>';
+  }).join('') : '<p class="muted">No clear fits right now.</p>';
+  return '<section class="card"><h3>Best fits</h3><p class="muted small">A team built to win now, paired with a rebuilder holding veterans at a position it needs. Fits involving you come first.</p>' + body + '</section>' +
+    (market ? '<details class="mt fold"><summary>All buyers and sellers</summary>' + market + '</details>' : '');
+}
+
 function viewOutlook(m) {
   const o = dynastyOutlook(m);
   if (!o) return '<section class="card"><h3>Dynasty outlook</h3><p class="muted">Outlook is for dynasty leagues. Switch to your dynasty league at the top.</p></section>';
@@ -525,7 +558,7 @@ function viewOutlook(m) {
   const arrow = d => d > 1 ? '<span class="pos-d small">▲' + d + '</span>' : d < -1 ? '<span class="neg-d small">▼' + -d + '</span>' : '<span class="muted small">–</span>';
   const tag = l => '<span class="otag" style="--h:' + OUTLOOK_HUE[l] + '" title="' + esc(OUTLOOK_TIP[l]) + '">' + l + '</span>';
   const table = '<div class="card tablewrap"><table class="league outlook"><thead><tr><th>Team</th>' + o.windows.map(w => '<th class="c">' + w.label + '</th>').join('') + '<th class="c hide-sm">Trend</th><th class="c hide-sm">Age</th><th class="c hide-sm">1sts</th></tr></thead><tbody>' +
-    o.rows.map(r => '<tr class="tap' + (r.team.id === m.lg.myTeamId ? ' me' : '') + '" data-act="plan" data-id="' + r.team.id + '" title="Tap for the game plan"><td><div class="tcell">' + fteamAvatar(r.team, 'sm') + '<div><button class="link" data-act="plan" data-id="' + r.team.id + '">' + teamName(r.team) + '</button><div>' + tag(r.label) + '</div></div></div></td>' +
+    o.rows.map(r => '<tr class="tap' + (r.team.id === m.lg.myTeamId ? ' me' : '') + '" data-act="plan" data-id="' + r.team.id + '" title="Tap for the game plan"><td><div class="tcell">' + fteamAvatar(r.team, 'sm') + '<div><button class="link" data-act="plan" data-id="' + r.team.id + '">' + teamName(r.team) + '</button><div>' + tag(r.label) + ' <span class="muted small">Peak: ' + esc(r.peak.label) + '</span></div></div></div></td>' +
       r.ranks.map(x => '<td class="c">' + rk(x, n) + '</td>').join('') + '<td class="c hide-sm">' + arrow(r.trend) + '</td><td class="c num hide-sm">' + (r.age ? r.age.toFixed(1) : '–') + '</td><td class="c num hide-sm">' + r.picks + '</td></tr>').join('') + '</tbody></table></div>';
   const me = o.rows.find(r => r.team.id === m.lg.myTeamId);
   const mine = me ? '<section class="card"><h3>Your outlook</h3><div class="row" style="margin:0 0 6px">' + tag(me.label) + '<span class="small">' + esc(OUTLOOK_TIP[me.label]) + '</span></div><p class="small" style="margin:0">' + o.windows.map((w, i) => w.label + ': <b>' + ord(me.ranks[i]) + '</b>').join(' · ') + (me.age ? ' · starters average ' + me.age.toFixed(1) + ' years old' : '') + '</p><div class="row"><button class="btn" data-act="plan" data-id="' + me.team.id + '">See your game plan</button></div></section>' : '';
@@ -536,8 +569,13 @@ function viewOutlook(m) {
     sellers.map(r => '<div class="mkt"><div class="tcell">' + fteamAvatar(r.team, 'sm') + '<b>' + teamName(r.team) + '</b>' + tag(r.label) + '</div><div class="grade-got">' + r.sellers.map(chip).join('') + '</div></div>').join('') + '</section>' : '') +
     (buyers.length ? '<section class="card mt"><h3>Teams buying now</h3><p class="muted small">Teams built for this season. They’re the ones to sell your veterans to, and they may give up young players or picks.</p>' +
     buyers.map(r => '<div class="mkt"><div class="tcell">' + fteamAvatar(r.team, 'sm') + '<b>' + teamName(r.team) + '</b>' + tag(r.label) + '</div><div class="small muted">Young players they could move: </div><div class="grade-got">' + r.young.map(chip).join('') + '</div></div>').join('') + '</section>' : '');
-  return '<section class="head-row"><h2>Dynasty outlook</h2></section><p class="muted small lead">Where each team stands this season and in each of the next two seasons. Now uses this year’s values with injuries; later years count every player, including those on IR, aged along his position’s curve, plus every draft pick a team owns at its full trade value. Green is the top third of the league, red the bottom third. Tap any team for its game plan.</p>' +
-    mine + table + market;
+  const tab = ui.outlookTab === 'trends' || ui.outlookTab === 'matches' ? ui.outlookTab : 'teams';
+  const nav = '<nav class="subtabs scoutnav" aria-label="Outlook views">' + [['teams', 'Teams'], ['trends', 'Trends'], ['matches', 'Matches']].map(([k, l]) => '<button class="' + (tab === k ? 'on' : '') + '" data-act="outlookTab" data-tab="' + k + '"' + (tab === k ? ' aria-current="page"' : '') + '>' + l + '</button>').join('') + '</nav>';
+  const head = '<section class="head-row"><h2>Dynasty outlook</h2></section>';
+  if (tab === 'trends') return nav + head + trendsCard(m);
+  if (tab === 'matches') return nav + head + matchesCard(m, o, tag, chip, market);
+  return nav + head + '<p class="muted small lead">Where each team stands this season and in each of the next two seasons. Now uses this year’s values with injuries; later years count every player, including those on IR, aged along his position’s curve, plus every draft pick a team owns at its full trade value. Green is the top third of the league, red the bottom third. Tap any team for its game plan.</p>' +
+    mine + table;
 }
 
 function openPlan(teamId) {
@@ -553,6 +591,7 @@ function openPlan(teamId) {
   const d = $('#modal');
   d.innerHTML = '<div class="modal-card sheet wide" role="dialog" aria-modal="true" aria-labelledby="gph"><div class="sheet-head">' + fteamAvatar(t, 'lg') + '<div><div class="small muted">' + (mine ? 'Your game plan' : 'Their likely game plan') + '</div><h3 id="gph" class="plan-h">' + esc(g.head) + '</h3><div>' + tag(g.r.label) + ' <span class="small muted">' + o.windows.map((w, i) => w.label + ' ' + ord(g.r.ranks[i])).join(' · ') + '</span></div></div><button class="x sheet-x" id="pClose" aria-label="Close">×</button></div>' +
     '<p>' + esc(mine ? g.why : g.why.replace(/You’re/g, 'They’re').replace(/\bYour\b/g, 'Their').replace(/\byour\b/g, 'their').replace(/\bYou\b/g, 'They').replace(/\byou\b/g, 'them')) + '</p>' +
+    (g.gapTxt ? '<p class="small"><b>What it would take:</b> ' + esc(g.gapTxt) + '</p>' : '') +
     (mine ? '<h3 class="mt">Next steps</h3><ol class="plan-steps">' + g.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' : '<h3 class="mt">How to deal with them</h3><p class="small">' + (g.dir === 'rebuild' ? 'They should sell veterans for picks and young players. Offer youth or picks for the players below.' : 'They’re buying. Offer them proven starters at ' + (t.needs.join(' or ') || 'any position') + '; ask for picks or young players back.') + '</p>') +
     (g.sell.length ? '<h3 class="mt">' + (mine ? (g.dir === 'rebuild' ? 'Sell before they lose value' : 'Trade chips') : (g.dir === 'rebuild' ? 'Players they should sell' : 'Players they could spare')) + '</h3>' + sellRows : '') +
     (g.hold && g.hold.length ? '<h3 class="mt">Injured: hold or sell to a rebuilder</h3><p class="small muted" style="margin:0 0 4px">Teams trying to win now won\u2019t pay for ' + (g.hold.length > 1 ? 'these players' : 'him') + '. Rebuilding teams will, and ' + (g.hold.length > 1 ? 'their' : 'his') + ' value rises as ' + (g.hold.length > 1 ? 'they heal' : 'he heals') + ', so holding works too.</p>' + g.hold.map(x => '<div class="plan-row">' + chip(x.p) + '<span class="small muted">' + esc(x.p.inj ? x.p.inj.replace('_', ' ').toLowerCase() : 'out') + (x.buyers.length ? ' · Rebuilders: ' + x.buyers.map(b => esc(b.abbrev || b.name)).join(', ') : '') + '</span></div>').join('') : '') +
