@@ -1744,16 +1744,14 @@ function outlookMatches(m, o) {
   return out.slice(0, 6);
 }
 
-/* ---------- 2027 rookie board (1QB dynasty), as of Nov 23, 2026 ----------
-   Order blends TheBigBoard 1QB rookie rankings (Nov 17), Dynasty Nerds Big Board 6.0 (Nov 3),
-   Mel Kiper's and PFN's NFL boards, adjusted for 1QB scoring and 2026 production.
+/* ---------- 2027 rookie board (1QB dynasty), as of Dec 7, 2026 ----------
+   Order leans on rankings from the past week only (TheBigBoard 1QB and Mel Kiper, both Dec 4),
+   adjusted for 1QB scoring and 2026 production.
    Size, class and 2026 stats come from ESPN's college player pages. Notes are our own summaries. */
-const ROOKIE_ASOF = 'Nov 23, 2026';
+const ROOKIE_ASOF = 'Dec 7, 2026';
 const ROOKIE_SOURCES = [
   ['TheBigBoard 1QB rookie rankings', 'https://www.thebigboard.gg/dynasty/rookie-rankings-2027'],
-  ['Dynasty Nerds Big Board 6.0', 'https://www.dynastynerds.com/nfl-prospect/2027-rookie-big-board-6-0/'],
   ['Mel Kiper 2027 Big Board (ESPN)', 'https://www.espn.com/nfl/draft2027/story/_/id/50182998/2027-nfl-draft-rankings-kiper-big-board-top-prospects'],
-  ['PFN 2027 Big Board', 'https://www.profootballnetwork.com/nfl-draft-hq/big-board'],
   ['ESPN college stats', 'https://www.espn.com/college-football/'],
   ['Wikipedia birth dates', 'https://en.wikipedia.org/']
 ];
@@ -1761,43 +1759,43 @@ const ROOKIE_SOURCES = [
 const ROOKIES = [
   ['Jeremiah Smith', 'WR', 'Ohio State', '6\'4"', 222, 'Jr', 'Top 10', '86 rec · 1,482 yds · 17 TD', 'The consensus 1.01 and Ohio State\'s career receiving leader. Many scouts call him the best WR prospect in decades.', '2005-11-29'],
   ['Jadan Baugh', 'RB', 'Florida', '6\'1"', 225, 'Jr', 'Round 1', '197 car · 980 yds · 16 TD', 'Big, physical three-down back and the RB1 on most boards. Huge touchdown production.', ''],
-  ['Nate Frazier', 'RB', 'Georgia', '5\'10"', 205, 'Jr', 'Round 1–2', '100 car · 570 yds · 11 TD (5.7 ypc)', 'Explosive with projected sub-4.4 speed. Shares work in Georgia\'s backfield, and catching passes is the question.', '2005-09-26'],
   ['Charlie Becker', 'WR', 'Indiana', '6\'4"', 208, 'Jr', 'Round 1', '59 rec · 1,117 yds · 11 TD', 'The breakout WR of 2026 and the No. 2 receiver on NFL boards. Averages nearly 19 yards a catch.', ''],
   ['Cam Coleman', 'WR', 'Texas', '6\'3"', 204, 'Jr', 'Round 1', '24 rec · 425 yds · 7 TD', 'Elite tools, but low volume in Texas\'s offense this year. Possible buy-low if his rookie-draft price slips.', '2006-08-14'],
   ['KJ Duff', 'WR', 'Rutgers', '6\'6"', 225, 'Jr', 'Round 1–2', '45 rec · 774 yds · 9 TD', 'Huge target with a massive share of Rutgers\' passing game. Rare size for a WR1.', '2005-12-06'],
-  ['Ahmad Hardy', 'RB', 'Missouri', '5\'10"', 210, 'Jr', 'Round 2', '13 car · 49 yds (returned Nov 1)', '2025 All-American who led the SEC in rushing. Missed most of 2026 recovering from a gunshot wound to the leg. Elite talent with medical questions.', '2005-12-19'],
-  ['Ryan Coleman-Williams', 'WR', 'Alabama', '6\'0"', 184, 'Jr', 'Round 1', '34 rec · 509 yds · 5 TD', 'NFL-ready speed and route running. His 184-lb frame and a quieter 2026 are the knocks.', '2007-02-09'],
-  ['Isaac Brown', 'RB', 'Louisville', '5\'9"', 190, 'Jr', 'Round 2', '120 car · 834 yds · 8 TD (7.0 ypc) · 19 rec', 'Big-play back who catches passes. One of the most efficient runners in the class.', '2005-03-02'],
   ['Nick Marsh', 'WR', 'Indiana', '6\'3"', 210, 'Jr', 'Round 1–2', '44 rec · 791 yds · 9 TD', 'Contested-catch specialist opposite Becker. Projects as a big-bodied X receiver.', '2006-10-01'],
+  ['Ahmad Hardy', 'RB', 'Missouri', '5\'10"', 210, 'Jr', 'Round 2', '13 car · 49 yds (returned Nov 1)', '2025 All-American who led the SEC in rushing. Missed most of 2026 recovering from a gunshot wound to the leg. Elite talent with medical questions.', '2005-12-19'],
+  ['Nate Frazier', 'RB', 'Georgia', '5\'10"', 205, 'Jr', 'Round 1–2', '100 car · 570 yds · 11 TD (5.7 ypc)', 'Explosive with projected sub-4.4 speed. Shares work in Georgia\'s backfield, and catching passes is the question.', '2005-09-26'],
   ['Kewan Lacy', 'RB', 'Ole Miss', '5\'11"', 205, 'Jr', 'Round 1–2', '78 car · 388 yds · 5 TD', 'RB1 talent in preseason, but a dislocated shoulder and other injuries limited his 2026. Value pick if healthy.', '2006-07-06'],
-  ['Mark Fletcher Jr.', 'RB', 'Miami', '6\'2"', 225, 'Sr', 'Round 2', '131 car · 600 yds · 13 TD', 'Workhorse who ran for 507 yards in Miami\'s 2025 playoff run. Powerful goal-line back.', '2004-10-17'],
-  ['Reed Harris', 'WR', 'Arizona State', '6\'5"', 220, 'Sr', 'Round 2', '70 rec · 1,159 yds · 11 TD', 'Came from nowhere to 1,100+ yards. A vertical outside receiver with real size.', ''],
-  ['Jamari Johnson', 'TE', 'Oregon', '6\'5"', 255, 'Sr', 'Round 1', '37 rec · 444 yds · 3 TD', 'Top TE on most boards, with first-round athleticism. Oregon\'s QB injury hurt his numbers.', ''],
   ['Trey\'Dez Green', 'TE', 'LSU', '6\'7"', 237, 'Jr', 'Round 1–2', '41 rec · 478 yds · 3 TD', 'Former basketball player and a matchup nightmare. Still raw as a blocker and route runner.', '2006-02-18'],
-  ['Jahiem White', 'RB', 'North Texas', '5\'7"', 190, 'Sr', 'Day 3', '204 car · 1,366 yds · 16 TD · 38 rec', 'Among the nation\'s rushing leaders and a real receiver. Size and Day 3 NFL capital are the risks.', '2005-04-19'],
-  ['Jamal Roberts', 'RB', 'Missouri', '6\'0"', 216, 'Sr', 'Round 2–3', '251 car · 1,200 yds · 9 TD', 'Carried Missouri while Hardy was out. A proven high-volume back.', '2004-10-26'],
-  ['Jackson Harris', 'WR', 'LSU', '6\'2"', 202, 'Jr', 'Round 1–2', '57 rec · 871 yds · 9 TD', 'Kiper\'s No. 5 WR. Long, smooth and productive.', ''],
-  ['Drew Mestemaker', 'QB', 'Oklahoma State', '6\'3"', 215, 'So', 'Top 10', '3,533 yds · 30 TD · 11 INT · 4 rush TD', 'Kiper\'s QB1 and a volume passer. In 1QB, QBs slide, so he\'s a value from the late 2nd round on.', ''],
+  ['Ryan Coleman-Williams', 'WR', 'Alabama', '6\'0"', 184, 'Jr', 'Round 1', '34 rec · 509 yds · 5 TD', 'NFL-ready speed and route running. His 184-lb frame and a quieter 2026 are the knocks.', '2007-02-09'],
+  ['Mark Fletcher Jr.', 'RB', 'Miami', '6\'2"', 225, 'Sr', 'Round 2', '131 car · 600 yds · 13 TD', 'Workhorse who ran for 507 yards in Miami\'s 2025 playoff run. Powerful goal-line back.', '2004-10-17'],
+  ['Jamari Johnson', 'TE', 'Oregon', '6\'5"', 255, 'Sr', 'Round 1', '37 rec · 444 yds · 3 TD', 'Top TE on most boards, with first-round athleticism. Oregon\'s QB injury hurt his numbers.', ''],
+  ['Isaac Brown', 'RB', 'Louisville', '5\'9"', 190, 'Jr', 'Round 2', '120 car · 834 yds · 8 TD (7.0 ypc) · 19 rec', 'Big-play back who catches passes. One of the most efficient runners in the class.', '2005-03-02'],
   ['Darian Mensah', 'QB', 'Miami', '6\'3"', 205, 'Jr', 'Round 1', '3,317 yds · 29 TD · 4 INT · 75% comp', 'The most efficient passer in the class. Gives you little as a runner.', '2005-01-25'],
-  ['J\'Koby Williams', 'RB', 'Texas Tech', '5\'10"', 185, 'Jr', 'Round 3', '159 car · 1,195 yds · 9 TD (7.5 ypc) · 30 rec', 'Explosive and catches passes. Light frame for a lead back.', ''],
-  ['Dylan Riley', 'RB', 'Boise State', '5\'10"', 192, 'Jr', 'Day 2–3', '213 car · 1,360 yds · 11 TD · 25 rec', 'Boise\'s next lead back after Jeanty, with big production and receiving chops.', '2006-06-16'],
-  ['DeSean Bishop', 'RB', 'Tennessee', '5\'10"', 215, 'Jr', 'Day 3', '248 car · 1,215 yds · 13 TD', 'Compact, high-volume SEC back. Few catches.', '2004-10-15'],
+  ['Drew Mestemaker', 'QB', 'Oklahoma State', '6\'3"', 215, 'So', 'Top 10', '3,533 yds · 30 TD · 11 INT · 4 rush TD', 'Kiper\'s QB1 and a volume passer. In 1QB, QBs slide, so he\'s a value from the late 2nd round on.', ''],
+  ['Jahiem White', 'RB', 'North Texas', '5\'7"', 190, 'Sr', 'Day 3', '204 car · 1,366 yds · 16 TD · 38 rec', 'Among the nation\'s rushing leaders and a real receiver. Size and Day 3 NFL capital are the risks.', '2005-04-19'],
   ['Mario Craver', 'WR', 'Texas A&M', '5\'9"', 180, 'Jr', 'Round 2', '43 rec · 438 yds · 3 TD', 'Elite speed in a small frame. Gadget and deep-ball weapon.', '2006-01-09'],
-  ['Deuce Alexander', 'WR', 'Ole Miss', '6\'0"', 180, 'Jr', 'Round 2–3', '55 rec · 815 yds · 7 TD', 'Became Ole Miss\'s WR1 and has strong chemistry with Chambliss.', '2005-07-27'],
-  ['Wyatt Young', 'WR', 'Oklahoma State', '6\'0"', 199, 'Jr', 'Day 3', '56 rec · 835 yds · 8 TD', 'Mestemaker\'s top target. Profiles as a slot receiver.', ''],
-  ['Trinidad Chambliss', 'QB', 'Ole Miss', '6\'0"', 205, 'Sr', 'Round 1', '2,853 yds · 24 TD · 9 INT · 7 rush TD', 'Dual-threat production helps in fantasy. Undersized for an NFL QB.', '2002-08-24'],
-  ['CJ Carr', 'QB', 'Notre Dame', '6\'2"', 215, 'Jr', 'Round 1', '2,697 yds · 24 TD · 3 INT', 'Kiper\'s QB2 with sharp processing. A limited runner caps his fantasy ceiling.', '2005-05-26'],
-  ['Dante Moore', 'QB', 'Oregon', '6\'3"', 220, 'Sr', 'Round 1', '926 yds · 9 TD · 0 INT (4 games)', 'Was a top-pick candidate before a serious concussion on Sept. 26. Out for the season, so watch his medicals.', '2005-05-24'],
-  ['LJ Martin', 'RB', 'BYU', '6\'2"', 225, 'Sr', 'Day 3', '82 car · 539 yds · 5 TD (6.6 ypc)', 'Big, efficient back. Missed time with a lower-body injury.', ''],
   ['Hollywood Smothers', 'RB', 'Texas', '5\'11"', 193, 'Sr', 'Round 3', '69 car · 283 yds · 2 TD', 'Speed back in a crowded Texas backfield. His NFL landing spot will matter.', '2005-02-03'],
-  ['Wayshawn Parker', 'RB', 'Utah', '5\'10"', 205, 'Jr', 'Day 2–3', '125 car · 765 yds · 9 TD · 29 rec', 'Efficient (6.1 ypc) with a real receiving role. Rising.', ''],
+  ['J\'Koby Williams', 'RB', 'Texas Tech', '5\'10"', 185, 'Jr', 'Round 3', '159 car · 1,195 yds · 9 TD (7.5 ypc) · 30 rec', 'Explosive and catches passes. Light frame for a lead back.', ''],
+  ['Dante Moore', 'QB', 'Oregon', '6\'3"', 220, 'Sr', 'Round 1', '926 yds · 9 TD · 0 INT (4 games)', 'Was a top-pick candidate before a serious concussion on Sept. 26. Out for the season, so watch his medicals.', '2005-05-24'],
+  ['CJ Carr', 'QB', 'Notre Dame', '6\'2"', 215, 'Jr', 'Round 1', '2,697 yds · 24 TD · 3 INT', 'Kiper\'s QB2 with sharp processing. A limited runner caps his fantasy ceiling.', '2005-05-26'],
+  ['LJ Martin', 'RB', 'BYU', '6\'2"', 225, 'Sr', 'Day 3', '82 car · 539 yds · 5 TD (6.6 ypc)', 'Big, efficient back. Missed time with a lower-body injury.', ''],
+  ['DeSean Bishop', 'RB', 'Tennessee', '5\'10"', 215, 'Jr', 'Day 3', '248 car · 1,215 yds · 13 TD', 'Compact, high-volume SEC back. Few catches.', '2004-10-15'],
   ['Justice Haynes', 'RB', 'Georgia Tech', '5\'11"', 210, 'Sr', 'Day 3', '148 car · 806 yds · 6 TD', 'Former blue-chip recruit who found a lead role at Georgia Tech.', '2004-10-24'],
   ['Ryan Wingo', 'WR', 'Texas', '6\'2"', 214, 'Jr', 'Round 3', '54 rec · 659 yds · 4 TD', 'Elite athlete still turning traits into production.', '2006-02-15'],
-  ['Amare Thomas', 'WR', 'Houston', '6\'0"', 205, 'Sr', 'Round 2–3', '59 rec · 853 yds · 10 TD', 'Top-70 player on PFN\'s board. A reliable touchdown-scoring receiver.', '2005-11-18'],
   ['Arch Manning', 'QB', 'Texas', '6\'4"', 222, 'Sr', 'Round 1', '2,485 yds · 21 TD · 10 INT', 'The biggest name in the class. In 1QB leagues he\'s a third-round luxury.', '2004-04-27'],
+  ['Reed Harris', 'WR', 'Arizona State', '6\'5"', 220, 'Sr', 'Round 2', '70 rec · 1,159 yds · 11 TD', 'Came from nowhere to 1,100+ yards. A vertical outside receiver with real size.', ''],
   ['Duce Robinson', 'WR', 'Florida State', '6\'6"', 230, 'Sr', 'Round 3', '24 rec · 438 yds · 4 TD (18.3 avg)', 'Former five-star with huge size and big-play ability, but low volume.', '2005-01-19'],
-  ['Bryant Wesco Jr.', 'WR', 'Clemson', '6\'2"', 195, 'Jr', 'Round 3', '49 rec · 548 yds · 0 TD', 'Makes plays between the 20s. No touchdowns this year.', '2005-09-22'],
   ['Raleek Brown', 'RB', 'Texas', '5\'9"', 193, 'Sr', 'Day 3', '129 car · 585 yds · 6 TD · 25 rec', 'Ran for 1,141 yards at Arizona State in 2025. Change-of-pace profile.', '2003-08-02'],
+  ['Jamal Roberts', 'RB', 'Missouri', '6\'0"', 216, 'Sr', 'Round 2–3', '251 car · 1,200 yds · 9 TD', 'Carried Missouri while Hardy was out. A proven high-volume back.', '2004-10-26'],
+  ['Bryant Wesco Jr.', 'WR', 'Clemson', '6\'2"', 195, 'Jr', 'Round 3', '49 rec · 548 yds · 0 TD', 'Makes plays between the 20s. No touchdowns this year.', '2005-09-22'],
+  ['Jackson Harris', 'WR', 'LSU', '6\'2"', 202, 'Jr', 'Round 1–2', '57 rec · 871 yds · 9 TD', 'Kiper\'s No. 5 WR. Long, smooth and productive.', ''],
+  ['Deuce Alexander', 'WR', 'Ole Miss', '6\'0"', 180, 'Jr', 'Round 2–3', '55 rec · 815 yds · 7 TD', 'Became Ole Miss\'s WR1 and has strong chemistry with Chambliss.', '2005-07-27'],
+  ['Trinidad Chambliss', 'QB', 'Ole Miss', '6\'0"', 205, 'Sr', 'Round 1', '2,853 yds · 24 TD · 9 INT · 7 rush TD', 'Dual-threat production helps in fantasy. Undersized for an NFL QB.', '2002-08-24'],
+  ['Dylan Riley', 'RB', 'Boise State', '5\'10"', 192, 'Jr', 'Day 2–3', '213 car · 1,360 yds · 11 TD · 25 rec', 'Boise\'s next lead back after Jeanty, with big production and receiving chops.', '2006-06-16'],
+  ['Wyatt Young', 'WR', 'Oklahoma State', '6\'0"', 199, 'Jr', 'Day 3', '56 rec · 835 yds · 8 TD', 'Mestemaker\'s top target. Profiles as a slot receiver.', ''],
+  ['Amare Thomas', 'WR', 'Houston', '6\'0"', 205, 'Sr', 'Round 2–3', '59 rec · 853 yds · 10 TD', 'Top-70 player on PFN\'s board. A reliable touchdown-scoring receiver.', '2005-11-18'],
+  ['Wayshawn Parker', 'RB', 'Utah', '5\'10"', 205, 'Jr', 'Day 2–3', '125 car · 765 yds · 9 TD · 29 rec', 'Efficient (6.1 ypc) with a real receiving role. Rising.', ''],
   ['Makhi Hughes', 'RB', 'Houston', '6\'0"', 210, 'Sr', 'Day 3', '163 car · 870 yds · 8 TD', 'Was a 1,400-yard back at Tulane, and productive again at Houston.', ''],
   ['Junior Sherrill', 'WR', 'Vanderbilt', '5\'11"', 200, 'Sr', 'Day 2–3', '69 rec · 996 yds · 5 TD', 'Productive all-around receiver who keeps climbing NFL boards.', '2005-06-24'],
   ['Cayden Lee', 'WR', 'Missouri', '5\'11"', 180, 'Sr', 'Day 3', '71 rec · 940 yds · 5 TD', 'High-volume possession receiver.', '2004-11-17'],
@@ -1856,24 +1854,28 @@ const TIER_NAME = { 1: 'Tier 1 · franchise WR', 2: 'Tier 2 · early 1sts', 3: '
    NFL boards rank every position, so their numbers are overall ranks; dynasty boards rank fantasy rookies only.
    "depth" is how many players each board lists, so an unranked prospect reads "not in top N". Refreshed by the Monday check-in. */
 const BOARDS = [
-  { key: 'kiper', name: 'Mel Kiper (ESPN)', type: 'nfl', date: '2026-11-19', depth: 25, url: 'https://www.espn.com/nfl/draft2027/story/_/id/50182998/2027-nfl-draft-rankings-kiper-big-board-top-prospects',
-    ranks: { 'Jeremiah Smith': 1, 'Drew Mestemaker': 2, 'CJ Carr': 4, 'Charlie Becker': 6, 'Darian Mensah': 7, 'Nick Marsh': 17, 'KJ Duff': 19, 'Jackson Harris': 21, 'Reed Harris': 22, 'Dante Moore': 23, 'LaNorris Sellers': 24, 'Arch Manning': 25 } },
+  { key: 'kiper', name: 'Mel Kiper (ESPN)', type: 'nfl', date: '2026-12-04', depth: 25, url: 'https://www.espn.com/nfl/draft2027/story/_/id/50182998/2027-nfl-draft-rankings-kiper-big-board-top-prospects',
+    ranks: { 'Jeremiah Smith': 1, 'Drew Mestemaker': 2, 'CJ Carr': 3, 'Charlie Becker': 6, 'Darian Mensah': 7, 'Austin Simmons': 15, 'Reed Harris': 18, 'Jackson Harris': 21, 'Nick Marsh': 23, 'KJ Duff': 25 } },
   { key: 'lamb', name: 'NFL Draft Countdown (Brian Lamb)', type: 'nfl', date: '2026-11-16', depth: 100, url: 'https://www.draftcountdown.com/rankings/2027-nfl-draft-big-board-top-100-prospect-rankings-updated-brian-lamb/',
     ranks: { 'Jeremiah Smith': 2, 'Drew Mestemaker': 3, 'Trinidad Chambliss': 6, 'Charlie Becker': 9, 'Jadan Baugh': 10, 'Ryan Coleman-Williams': 11, 'Dante Moore': 12, 'Darian Mensah': 13, 'Kewan Lacy': 16, 'Nick Marsh': 17, "Trey'Dez Green": 22, 'Jamari Johnson': 24, 'Reed Harris': 27, 'Arch Manning': 28, 'Cam Coleman': 32, 'CJ Carr': 39, 'Deuce Alexander': 41, 'KJ Duff': 46, 'Austin Simmons': 47, 'Jayden Maiava': 50, 'Julian Sayin': 52, 'Wyatt Young': 53, 'Luke Reynolds': 60, 'Amare Thomas': 63, 'Bryant Wesco Jr.': 69, 'Ryan Wingo': 73, 'Jackson Harris': 76, 'Ahmad Hardy': 78, 'Isaac Brown': 89, 'Mario Craver': 96, 'Junior Sherrill': 100 } },
   { key: 'rang', name: 'Rob Rang (FOX Sports)', type: 'nfl', date: '2026-10-30', depth: 50, url: 'https://www.foxnews.com/sports/2027-nfl-draft-big-board-6-qbs-rank-among-top-50-overall-prospects',
     ranks: { 'Jeremiah Smith': 1, 'Charlie Becker': 6, 'Trinidad Chambliss': 7, 'Drew Mestemaker': 9, 'Arch Manning': 11, 'Nick Marsh': 14, 'Dante Moore': 16, 'CJ Carr': 18, 'Jadan Baugh': 19, "Trey'Dez Green": 23, 'Kewan Lacy': 29, 'Jamari Johnson': 30, 'Darian Mensah': 31, 'Cam Coleman': 34, 'Ryan Coleman-Williams': 46, 'Deuce Alexander': 47 } },
   { key: 'consensus', name: 'Consensus board (nfldraftmock.com)', type: 'nfl', date: '2026-11-23', depth: 300, url: 'https://nfldraftmock.com/2027/big-board/',
     ranks: { 'Jeremiah Smith': 1, 'Charlie Becker': 3, 'Dante Moore': 6, 'Arch Manning': 7, 'Cam Coleman': 8, 'Jadan Baugh': 14, 'Kewan Lacy': 15, 'Jamari Johnson': 20, 'Mario Craver': 25, 'Amare Thomas': 43, 'CJ Carr': 48, 'Nick Marsh': 51, 'Wyatt Young': 52, 'LJ Martin': 53, 'Trinidad Chambliss': 65, 'Isaac Brown': 67, 'Junior Sherrill': 68, 'Mark Fletcher Jr.': 73, 'Eric Singleton Jr.': 74, 'Ryan Coleman-Williams': 75, "Trey'Dez Green": 77, 'Ahmad Hardy': 80, 'Raleek Brown': 90, 'Bryant Wesco Jr.': 91, 'Jayden Maiava': 96, 'Justice Haynes': 98, 'KJ Duff': 100, 'Hollywood Smothers': 103, 'Darian Mensah': 104, 'Drew Mestemaker': 105, 'Mike Matthews': 125, 'Ryan Wingo': 128, 'Julian Sayin': 146, 'Ian Strong': 157, 'LaNorris Sellers': 159, 'Isaiah Sategna III': 176, 'Luke Reynolds': 185, 'Quintrevion Wisner': 186, 'Reed Harris': 199, 'Deuce Alexander': 210, 'DeSean Bishop': 219, 'Nyck Harbor': 221, 'Terrance Carter Jr.': 243, 'Nate Frazier': 249, 'Wayshawn Parker': 256, 'Duce Robinson': 259, 'Fluff Bothwell': 268 } },
-  { key: 'tbb', name: 'TheBigBoard 1QB', type: 'dynasty', date: '2026-11-17', depth: 48, url: 'https://www.thebigboard.gg/dynasty/rookie-rankings-2027',
-    ranks: { 'Jeremiah Smith': 1, 'Nate Frazier': 2, 'Jadan Baugh': 3, 'Ryan Coleman-Williams': 4, 'Ahmad Hardy': 5, 'Cam Coleman': 6, 'Isaac Brown': 7, 'Mark Fletcher Jr.': 8, 'Kewan Lacy': 9, 'KJ Duff': 10, 'Jamari Johnson': 11, 'Charlie Becker': 12, "J'Koby Williams": 13, "Trey'Dez Green": 14, 'Jahiem White': 15, 'Hollywood Smothers': 16, 'Nick Marsh': 17, 'Justice Haynes': 18, 'Dante Moore': 19, 'DeSean Bishop': 20, 'Julian Sayin': 21, 'LJ Martin': 22, 'Mario Craver': 23, 'Arch Manning': 24, 'Raleek Brown': 25, 'Darian Mensah': 26, 'Eric Singleton Jr.': 27, 'CJ Baxter': 28, 'Quintrevion Wisner': 29, 'Ryan Wingo': 30, 'CJ Carr': 31, 'Duce Robinson': 32, 'Makhi Hughes': 33, 'Bryant Wesco Jr.': 34, 'Ian Strong': 35, 'Darius Taylor': 36, 'Nyck Harbor': 37, 'Isaiah Sategna III': 39, 'Jayden Maiava': 41, 'Cayden Lee': 42, 'Drew Mestemaker': 43, 'Isaiah Augustave': 44, 'Dylan Edwards': 45, 'Anthony Evans III': 46, 'Terrance Carter Jr.': 47, "A'Marion Peterson": 48 } },
+  { key: 'tbb', name: 'TheBigBoard 1QB', type: 'dynasty', date: '2026-12-04', depth: 48, url: 'https://www.thebigboard.gg/dynasty/rookie-rankings-2027',
+    ranks: { 'Jeremiah Smith': 1, 'Charlie Becker': 2, 'Jadan Baugh': 3, 'Nick Marsh': 4, 'Ahmad Hardy': 5, 'KJ Duff': 6, 'Cam Coleman': 7, 'Nate Frazier': 8, "Trey'Dez Green": 9, 'Mark Fletcher Jr.': 10, 'Kewan Lacy': 11, 'Ryan Coleman-Williams': 12, 'Isaac Brown': 13, 'Jamari Johnson': 14, 'Hollywood Smothers': 15, 'Justice Haynes': 16, "J'Koby Williams": 17, 'Darian Mensah': 18, 'Mario Craver': 19, 'Jahiem White': 20, 'Drew Mestemaker': 21, 'DeSean Bishop': 22, 'LJ Martin': 23, 'Dante Moore': 24, 'Arch Manning': 25, 'CJ Carr': 26, 'Raleek Brown': 27, 'CJ Baxter': 28, 'Quintrevion Wisner': 29, 'Ian Strong': 30, 'Ryan Wingo': 31, 'Duce Robinson': 33, 'Isaiah Sategna III': 34, 'Darius Taylor': 35, 'Nyck Harbor': 36, 'Bryant Wesco Jr.': 37, 'Julian Sayin': 38, 'Eric Singleton Jr.': 39, "A'Marion Peterson": 40, 'LaNorris Sellers': 41, 'Isaiah Augustave': 43, 'Cayden Lee': 45, 'Jayden Maiava': 48 } },
   { key: 'nerds', name: 'Dynasty Nerds Big Board 6.0', type: 'dynasty', date: '2026-11-03', depth: 25, url: 'https://www.dynastynerds.com/nfl-prospect/2027-rookie-big-board-6-0/',
     ranks: { 'Jeremiah Smith': 1, 'Jadan Baugh': 2, 'Darian Mensah': 3, 'Drew Mestemaker': 4, 'Charlie Becker': 5, 'Nate Frazier': 6, 'KJ Duff': 7, 'Cam Coleman': 8, 'Reed Harris': 9, 'Trinidad Chambliss': 10, 'Kewan Lacy': 11, 'Jamal Roberts': 12, 'Jamari Johnson': 13, "Trey'Dez Green": 14, 'Jayden Maiava': 15, 'CJ Carr': 16, 'Dante Moore': 17, 'Nick Marsh': 18, 'Bryant Wesco Jr.': 19, 'Ryan Coleman-Williams': 20, 'Jahiem White': 21, 'Wyatt Young': 22, 'Fluff Bothwell': 23, 'Deuce Alexander': 24, 'LJ Martin': 25 } },
   { key: 'sharks', name: 'DraftSharks rookie rankings', type: 'dynasty', date: '2026-11-05', depth: 75, url: 'https://www.draftsharks.com/article/2027-rookie-rankings',
     ranks: { 'Jeremiah Smith': 1, 'Charlie Becker': 2, 'Jadan Baugh': 3, 'Cam Coleman': 4, 'KJ Duff': 5, 'Nick Marsh': 6, 'Kewan Lacy': 7, 'Jamari Johnson': 8, "Trey'Dez Green": 9, 'Reed Harris': 10, 'Deuce Alexander': 11, 'Jackson Harris': 12, 'Duce Robinson': 13, 'Ahmad Hardy': 14, 'Drew Mestemaker': 15, 'Mark Fletcher Jr.': 16, 'Jamal Roberts': 17, 'Ryan Coleman-Williams': 18, 'Darian Mensah': 19, 'Ryan Wingo': 20, 'Dylan Riley': 21, 'Isaac Brown': 22, 'Isaiah Sategna III': 23, 'Dante Moore': 25, 'Trinidad Chambliss': 26, 'Bryant Wesco Jr.': 27, 'LJ Martin': 29, 'Wyatt Young': 30, 'Mario Craver': 31, 'CJ Carr': 32, 'Luke Reynolds': 33, 'Cameron Dickey': 34, 'Austin Simmons': 36, 'Raleek Brown': 37, 'Terrance Carter Jr.': 38, 'Nate Frazier': 39, 'Arch Manning': 40, 'Amare Thomas': 42, 'LaNorris Sellers': 45, 'DeSean Bishop': 47, 'Junior Sherrill': 48, 'Jayden Maiava': 49, 'Nyck Harbor': 50, 'Hollywood Smothers': 52, 'Mike Matthews': 53, 'Justice Haynes': 55, 'Fluff Bothwell': 58, 'CJ Baxter': 61, 'Jahiem White': 65 } }
 ];
+/* Only boards published in the last 7 days count; older ones are left out everywhere. */
+const BOARD_MAX_DAYS = 7;
+function boardFresh(b) { return Date.now() - new Date(b.date + 'T12:00:00').getTime() <= BOARD_MAX_DAYS * 864e5; }
 function boardRanks(name) {
-  const out = BOARDS.map(b => ({ b, rank: b.ranks[name] || null }));
-  const avg = type => { const r = out.filter(x => x.b.type === type && x.rank).map(x => x.rank); return r.length ? { avg: r.reduce((a, c) => a + c, 0) / r.length, n: r.length, of: BOARDS.filter(b => b.type === type).length } : null; };
+  const live = BOARDS.filter(boardFresh);
+  const out = live.map(b => ({ b, rank: b.ranks[name] || null }));
+  const avg = type => { const r = out.filter(x => x.b.type === type && x.rank).map(x => x.rank); return r.length ? { avg: r.reduce((a, c) => a + c, 0) / r.length, n: r.length, of: live.filter(b => b.type === type).length } : null; };
   return { rows: out, dyn: avg('dynasty'), nfl: avg('nfl') };
 }
 
@@ -2259,7 +2261,7 @@ function openProspect(name) {
     '<div class="kv">' + kv('Our board', '#' + cons) + (myRank ? kv('Your board', '#' + myRank) : '') + kv('NFL draft', esc(nfl)) + kv('Your league', pickTxt) + kv('Mock draft', mockTxt) + kv('Dynasty boards', avgTxt(br.dyn)) + kv('NFL boards', avgTxt(br.nfl)) + '</div>' +
     '<h3 class="mt">Scouting note</h3><p class="pr-note" style="color:var(--ink)">' + esc(note) + '</p>' +
     '<h3 class="mt">College stats</h3>' + (career ? '<table class="roster"><tbody>' + career.slice().reverse().map(([y, t]) => '<tr><td class="slot">' + y + '</td><td>' + esc(t) + '</td></tr>').join('') + '</tbody></table>' : '<p class="small">' + esc(stats) + ' <span class="muted">(2026)</span></p>') +
-    '<h3 class="mt">Big boards</h3><table class="roster boards"><tbody>' + br.rows.map(x => '<tr><td><a href="' + esc(x.b.url) + '" target="_blank" rel="noopener">' + esc(x.b.name) + '</a><div class="small muted">' + (x.b.type === 'nfl' ? 'NFL draft · all positions' : 'Dynasty rookies') + ' · ' + when(x.b.date + 'T12:00:00') + '</div></td><td class="num">' + (x.rank ? '#' + x.rank : '<span class="muted small">not in top ' + x.b.depth + '</span>') + '</td></tr>').join('') + '</tbody></table>' +
+    '<h3 class="mt">Big boards</h3>' + (br.rows.length ? '' : '<p class="small muted">No analyst board has been updated in the last 7 days, so none are shown.</p>') + '<table class="roster boards"><tbody>' + br.rows.map(x => '<tr><td><a href="' + esc(x.b.url) + '" target="_blank" rel="noopener">' + esc(x.b.name) + '</a><div class="small muted">' + (x.b.type === 'nfl' ? 'NFL draft · all positions' : 'Dynasty rookies') + ' · ' + when(x.b.date + 'T12:00:00') + '</div></td><td class="num">' + (x.rank ? '#' + x.rank : '<span class="muted small">not in top ' + x.b.depth + '</span>') + '</td></tr>').join('') + '</tbody></table>' +
     '<p class="small muted">NFL boards rank every position, so their numbers run higher than rookie-only fantasy boards.</p></div>';
   d.hidden = false;
   const close = () => { d.hidden = true; };
