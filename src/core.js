@@ -158,6 +158,12 @@ function analyzeTeam(t, slots) {
   t.count = {}; t.need = {};
   SKILL.forEach(p => { t.count[p] = 0; t.need[p] = +((slots && slots[SLOT_IDX[p]]) || 0); });
   t.players.forEach(p => { if (t.count[p.pos] !== undefined) t.count[p.pos]++; });
+  // Real depth: the first player behind the starters at a spot must be worth at least half of the weakest starter there.
+  t.spare = {};
+  SKILL.forEach(pos => {
+    const vals = t.players.filter(p => p.pos === pos).map(p => p.value).sort((x, y) => y - x), k = t.need[pos];
+    t.spare[pos] = k > 0 && vals.length > k && vals[k - 1] > 0 && vals[k] >= vals[k - 1] * 0.5;
+  });
 }
 
 function rankTeams(teams) {
@@ -177,7 +183,7 @@ function rankTeams(teams) {
     for (const k in ranks) t.rank[k] = ranks[k].get(t.id);
     t.needs = SKILL.filter(p => t.rank[p] > Math.ceil(n * 0.6));
     // Deep only with a backup behind the starters: trading your only QB is not a surplus move.
-    t.surplus = SKILL.filter(p => !t.needs.includes(p) && t.count[p] > t.need[p] &&
+    t.surplus = SKILL.filter(p => !t.needs.includes(p) && t.count[p] > t.need[p] && t.spare[p] &&
       (t.rank[p] <= Math.ceil(n * 0.35) || (t.rank['d' + p] <= Math.ceil(n * 0.25) && t.depth[p] > 0)));
   });
 }
