@@ -609,7 +609,9 @@ function lineupView(m) {
   const mine = md ? md.out.filter(x => x.mine) : [];
   if (!mine.length) return nav + '<section class="card"><p class="muted">You don’t own any picks in the next draft, so there are no rookies to add.</p></section>';
   const rookies = mine.map(x => ({ id: 'rk:' + x.r[0], name: x.r[0], pos: x.r[1], value: x.pick.value, slot: 20, rookie: x.pick.round + '.' + String(x.pick.pickNo).padStart(2, '0') }));
-  const before = lineup(me.players, m.lg.slots), after = lineup(me.players.concat(rookies), m.lg.slots);
+  /* Next year everyone is healthy: IR players count, and values ignore injury and news discounts. */
+  const healthy = me.players.map(p => Object.assign({}, p, { slot: p.slot === 21 ? 20 : p.slot, value: p.est ? p.value : (p.fcValue || p.value) }));
+  const before = lineup(healthy, m.lg.slots), after = lineup(healthy.concat(rookies), m.lg.slots);
   const gain = after.value - before.value;
   const dyn = true;
   const row = s => '<tr><td class="slot">' + esc(SLOT_NAME[s.slot]) + '</td><td>' + (!s.p ? '<span class="muted">Empty</span>' : s.p.rookie
@@ -618,7 +620,7 @@ function lineupView(m) {
   const pushed = before.starters.map(x => x.p).filter(p => p && !after.used.has(p.id));
   const note = ui.board === 'mine' || Array.isArray(S.rookieBoard) ? 'your board' : 'the consensus board, since you haven’t built your own yet';
   return nav + '<section class="head-row"><h2>Projected lineup</h2></section>' +
-    '<p class="muted small lead">Your best lineup if every pick you own in the ' + md.year + ' draft goes the way ' + note + ' says. A rookie counts at the value of the pick that takes him. Build your board on the Board tab.</p>' +
+    '<p class="muted small lead">Your best lineup if every pick you own in the ' + md.year + ' draft goes the way ' + note + ' says. Everyone is treated as healthy, including players on IR. A rookie counts at the value of the pick that takes him. Build your board on the Board tab.</p>' +
     '<section class="card"><div class="row" style="justify-content:space-between;margin:0 0 8px"><b>Lineup value</b><span class="num">' + fmt(before.value) + ' → <b>' + fmt(after.value) + '</b> <span class="' + (gain > 0 ? 'pos-d' : 'muted') + '">' + (gain > 0 ? '+' : '') + fmt(gain) + '</span></span></div>' +
     '<table class="roster"><tbody>' + after.starters.map(row).join('') + '</tbody></table>' +
     (pushed.length ? '<p class="small muted" style="margin:10px 0 0">Moves to the bench: ' + pushed.map(p => esc(p.name)).join(', ') + '.</p>' : '<p class="small muted" style="margin:10px 0 0">None of your projected rookies would crack the lineup right away. They\u2019d be bench depth and trade value.</p>') + '</section>' +
