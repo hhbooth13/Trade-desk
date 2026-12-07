@@ -298,12 +298,15 @@ function viewTeam(m) {
   const starters = t.lineup.starters.map(s => '<tr><td class="slot">' + esc(SLOT_NAME[s.slot]) + '</td><td>' + (s.p ? playerLine(s.p, { dyn }) : '<span class="muted">Empty</span>') + '</td><td class="num">' + (s.p ? vcell(s.p) : '') + '</td></tr>').join('');
   const bench = t.players.filter(p => !t.lineup.used.has(p.id)).sort((a, b) => b.value - a.value)
     .map(p => '<tr><td class="slot">' + (p.slot === 21 ? 'IR' : 'BN') + '</td><td>' + playerLine(p, { dyn }) + '</td><td class="num">' + vcell(p) + '</td></tr>').join('');
-  return '<section class="head-row"><div class="tcell">' + fteamAvatar(t, 'lg') + '<div><h2>' + teamName(t) + '</h2><div class="muted small">' + (isMe ? 'Your team' : esc(t.owner || '')) + ' · ' + t.w + '–' + t.l + (t.t ? '–' + t.t : '') + '</div></div></div><div class="ctrl">' + (dyn ? '<button class="btn ghost" data-act="plan" data-id="' + t.id + '">' + (isMe ? 'Your game plan' : 'Their game plan') + '</button>' : '') + teamSelect('teamView', t.id, 'View another team') + '</div></section>' +
-    '<div class="tiles">' + tiles.map(x => '<div class="tile"><div class="tile-k">' + x[0] + '</div><div class="tile-v">' + esc(x[1]) + '</div><div class="tile-s">' + esc(x[2]) + '</div></div>').join('') + '</div>' +
-    '<div class="grid2"><section class="card"><h3>Starter strength by position</h3><p class="muted small">Total trade value of the starters at each spot, ranked against the league. The tick mark is the league average.</p>' + bars + '</section>' +
-    '<section class="card"><h3>Best lineup by trade value</h3><p class="muted small">Tap any value to change it. “est. value” marks players FantasyCalc doesn’t value, so the app estimated one.</p><table class="roster"><tbody>' + starters + '</tbody></table><h3 class="mt">Bench</h3><table class="roster"><tbody>' + bench + '</tbody></table></section></div>' +
-    (dyn ? picksCard(m, t) : '') + valueChart(m, t) + (isMe ? offseasonCard(m, t) : '') +
-    (isMe ? '' : '<p class="mt"><button class="btn" data-act="tradeWith" data-id="' + t.id + '">Find trades with ' + teamName(t) + '</button></p>');
+  const sec = ui.teamSection === 'picks' || ui.teamSection === 'value' ? ui.teamSection : 'roster';
+  const secNav = '<nav class="subtabs teamnav" aria-label="Team sections">' + [['roster', 'Roster'], ['picks', 'Picks'], ['value', 'Value']].map(([k, l]) => '<button class="' + (sec === k ? 'on' : '') + '" data-act="teamSection" data-tab="' + k + '"' + (sec === k ? ' aria-current="page"' : '') + '>' + l + '</button>').join('') + '</nav>';
+  const header = '<section class="head-row"><div class="tcell">' + fteamAvatar(t, 'lg') + '<div><h2>' + teamName(t) + '</h2><div class="muted small">' + (isMe ? 'Your team' : esc(t.owner || '')) + ' · ' + t.w + '–' + t.l + (t.t ? '–' + t.t : '') + '</div></div></div><div class="ctrl">' + (dyn ? '<button class="btn ghost" data-act="plan" data-id="' + t.id + '">' + (isMe ? 'Your game plan' : 'Their game plan') + '</button>' : '') + teamSelect('teamView', t.id, 'View another team') + '</div></section>';
+  const rosterSec = '<div class="tiles">' + tiles.map(x => '<div class="tile"><div class="tile-k">' + x[0] + '</div><div class="tile-v">' + esc(x[1]) + '</div><div class="tile-s">' + esc(x[2]) + '</div></div>').join('') + '</div>' +
+    '<section class="card mt"><h3>Best lineup by trade value</h3><p class="muted small">Tap any value to change it. “est. value” marks players FantasyCalc doesn’t value, so the app estimated one.</p><table class="roster"><tbody>' + starters + '</tbody></table><h3 class="mt">Bench</h3><table class="roster"><tbody>' + bench + '</tbody></table></section>' +
+    (isMe ? offseasonCard(m, t) : '<p class="mt"><button class="btn" data-act="tradeWith" data-id="' + t.id + '">Find trades with ' + teamName(t) + '</button></p>');
+  const picksSec = dyn ? picksCard(m, t) : '<section class="card"><p class="muted">Draft picks show in dynasty leagues.</p></section>';
+  const valueSec = '<section class="card"><h3>Starter strength by position</h3><p class="muted small">Total trade value of the starters at each spot, ranked against the league. The tick mark is the league average.</p>' + bars + '</section>' + valueChart(m, t);
+  return header + secNav + (sec === 'picks' ? picksSec : sec === 'value' ? valueSec : rosterSec);
 }
 
 function viewIdeas(m) {
@@ -680,8 +683,8 @@ function render() {
   try {
     html = v === 'weekly' ? viewWeekly(m) : v === 'scout' ? viewScout() : v === 'sync' ? viewSync() : v === 'ideas' ? viewIdeas(m) : v === 'calc' ? viewCalc(m) : v === 'league' ? viewLeague(m) : v === 'history' ? viewHistory(m) : v === 'outlook' ? viewOutlook(m) : viewTeam(m);
   } catch (e) { html = '<section class="card"><h2>Something went wrong</h2><p>' + esc(e.message) + '</p><p>Try syncing the league again.</p></section>'; }
-  if (v === 'team' && m && (ui.teamView == null || +ui.teamView === m.lg.myTeamId)) { try { html = changesCard(m) + html; } catch (e) {} }
-  if (m && v === 'team' && (ui.teamView == null || +ui.teamView === m.lg.myTeamId)) { try { html = wxWatch(m) + html; } catch (e) {} }
+  if (v === 'team' && m && (ui.teamSection || 'roster') === 'roster' && (ui.teamView == null || +ui.teamView === m.lg.myTeamId)) { try { html = changesCard(m) + html; } catch (e) {} }
+  if (m && v === 'team' && (ui.teamSection || 'roster') === 'roster' && (ui.teamView == null || +ui.teamView === m.lg.myTeamId)) { try { html = wxWatch(m) + html; } catch (e) {} }
   if (v === 'ideas' || v === 'calc') html = deadlineBar() + html;
   setTimeout(tickDeadline, 0);
   if (v === 'calc' && ui.sharedNote) { html = '<div class="banner">' + esc(ui.sharedNote) + '</div>' + html; ui.sharedNote = null; }
