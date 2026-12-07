@@ -140,17 +140,6 @@ function offseasonCard(m, t) {
     col('Hold', 'pos-d', op.hold, 'No clear core yet.') + col('Sell', 'neg-d', op.sell, 'Nobody aging out of value.') + col('Cut', 'muted', op.cut, 'No obvious drops.') + '</div></section>';
 }
 
-function mockCard(m) {
-  ui.mockSeed = ui.mockSeed || 0;
-  const mine = ui.board === 'mine' ? rookieOrder() : null;
-  const md = mockDraft(m, ROOKIES, mine, { random: ui.mockSeed > 0, seed: 7 + ui.mockSeed * 101 });
-  if (!md) return '<section class="card"><p>Set a league to Dynasty on the Sync tab to run a mock draft.</p></section>';
-  const n = m.teams.length;
-  let round = 0;
-  return '<section class="card"><div class="head-row" style="margin-bottom:8px"><h3 style="margin:0">' + md.year + ' mock draft</h3><div class="ctrl"><button class="btn ghost" data-act="mockRerun">' + (ui.mockSeed ? 'Run again' : 'Add surprises') + '</button>' + (ui.mockSeed ? '<button class="btn ghost" data-act="mockReset">Straight board</button>' : '') + '</div></div>' +
-    '<p class="muted small">Order from current standings (worst picks first every round), traded picks included. Other teams take the best player left on the consensus board, leaning toward their needs. Your picks follow ' + (mine ? 'your board' : 'the consensus board') + '.</p>' +
-    md.out.map(x => { const head = x.pick.round !== round ? '<div class="tierh">Round ' + (round = x.pick.round) + '</div>' : ''; return head + '<div class="mock' + (x.mine ? ' me' : '') + '"><span class="pk' + (x.mine ? ' mine' : '') + '">' + x.pick.round + '.' + String(x.pick.pickNo).padStart(2, '0') + '</span>' + fteamAvatar(x.team, 'sm') + '<span class="mock-team">' + esc(x.team ? x.team.abbrev || x.team.name : '') + '</span>' + posChip(x.r[1]) + '<b class="mock-name">' + esc(x.r[0]) + '</b><span class="muted small">' + esc(x.r[2]) + '</span>' + (Math.abs(x.reach) >= 4 ? '<span class="small ' + (x.reach > 0 ? 'neg-d' : 'pos-d') + '">' + (x.reach > 0 ? 'reach' : 'value') + '</span>' : '') + '</div>'; }).join('') + '</section>';
-}
 
 function rivalsCard(m) {
   const rivals = m.lg.rivals || [];
@@ -188,7 +177,6 @@ document.addEventListener('click', e => {
   const act = el.dataset.act, lg = S.leagues[S.active];
   if (act === 'unblock') { const b = blockOf(lg); b[el.dataset.kind] = b[el.dataset.kind].filter(x => x !== el.dataset.id); save([lg.id]); render(); }
   else if (act === 'useCounter') { const x = ui._counters[+el.dataset.i]; ui.calc.a = x.give.map(p => p.id); ui.calc.b = x.get.map(p => p.id); render(); }
-  else if (act === 'mockRerun') { ui.mockSeed = (ui.mockSeed || 0) + 1; render(); }
   else if (act === 'mockReset') { ui.mockSeed = 0; render(); }
   else if (act === 'scoutMode') { ui.scoutMode = el.dataset.mode; render(); }
   else if (act === 'weeklyTab') { ui.weeklyTab = el.dataset.tab; render(); }
@@ -444,50 +432,6 @@ function changesCard(m) {
     '<span class="small muted">' + (items.length ? 'since your last check, ' + ago(since) : 'checked ' + ago(since)) + (items.length ? ' · <button class="link small" data-act="seenAll">Mark all seen</button>' : '') + '</span></div>' + body + '</section>';
 }
 
-/* ======================= 3. Live rookie draft ======================= */
-function liveDraftCard(m) {
-  const lg = S.leagues[m.lg.id] || m.lg;
-  const year = m.picks.length ? m.picks[0].year : null;
-  if (!year) return '<section class="card"><p>Set a league to Dynasty on the Sync tab to run draft day.</p></section>';
-  const picks = m.picks.filter(p => p.year === year).sort((a, b) => a.round - b.round || a.pickNo - b.pickNo);
-  const st = lg.liveDraft && lg.liveDraft.year === year ? lg.liveDraft : (lg.liveDraft = { year, made: [] });
-  const made = st.made, i = made.length;
-  const taken = new Set(made.map(x => x.name));
-  const consensus = ROOKIES.filter(r => !taken.has(r[0]));
-  const myOrder = (ui.board === 'mine' ? rookieOrder() : ROOKIES).filter(r => !taken.has(r[0]));
-  const lbl = pk => pk.round + '.' + String(pk.pickNo).padStart(2, '0');
-  const tn = t => t ? esc(t.abbrev || t.name) : '?';
-  const log = made.map((x, k) => { const pk = picks[k], t = pk && m.byId.get(pk.owner); return '<div class="ld-row' + (pk && pk.owner === m.lg.myTeamId ? ' me' : '') + '"><span class="pk">' + (pk ? lbl(pk) : '') + '</span>' + (t ? fteamAvatar(t, 'xs') : '') + '<span class="ld-t">' + tn(t) + '</span>' + (x.pos ? posChip(x.pos) : '') + '<b>' + esc(x.name) + '</b></div>'; }).reverse().join('');
-  const controls = '<div class="row">' + (made.length ? '<button class="btn ghost sm" data-act="ldUndo">Undo last pick</button><button class="btn ghost danger sm" data-act="ldReset">Start over</button>' : '') + '</div>';
-  if (i >= picks.length) {
-    const mineHaul = made.filter((x, k) => picks[k].owner === m.lg.myTeamId);
-    return '<section class="card ld"><h3>Draft complete</h3><p>Your picks: ' + (mineHaul.map(x => '<b>' + esc(x.name) + '</b>').join(', ') || 'none') + '</p>' + controls + '<div class="ld-log">' + log + '</div></section>';
-  }
-  const pk = picks[i], t = m.byId.get(pk.owner), isMe = pk.owner === m.lg.myTeamId;
-  const myNext = picks.findIndex((p, k) => k >= i && p.owner === m.lg.myTeamId);
-  const one = m.lg.qbs !== 2;
-  const pool = isMe ? myOrder : consensus;
-  const rank = new Map(pool.map((r, k) => [r[0], k]));
-  const scored = pool.slice(0, 40).map(r => {
-    let v = 1000 * Math.exp(-rank.get(r[0]) / 16);
-    if (!isMe && t && t.needs.includes(r[1])) v += 45;
-    if (isMe && t && t.needs.includes(r[1])) v += 25;
-    if (one && r[1] === 'QB' && !(t && t.needs.includes('QB'))) v *= 0.85;
-    return { r, v };
-  }).sort((a, b) => b.v - a.v);
-  const why = r => { const bits = []; const cr = ROOKIES.indexOf(r) + 1; bits.push('#' + cr + ' overall'); if (t && t.needs.includes(r[1])) bits.push('fills a ' + r[1] + ' need'); const br = boardRanks(r[0]); if (br.dyn) bits.push('boards avg #' + br.dyn.avg.toFixed(1)); return bits.join(' · '); };
-  const best = scored.slice(0, 4).map((x, k) => '<div class="ld-pick' + (k === 0 ? ' top' : '') + '"><div class="ld-pm">' + posChip(x.r[1]) + '<b class="link" data-act="prospect" data-name="' + esc(x.r[0]) + '">' + esc(x.r[0]) + '</b><div class="small muted">' + esc(x.r[2]) + ' · ' + why(x.r) + '</div></div><button class="btn sm" data-act="ldPick" data-name="' + esc(x.r[0]) + '">Draft</button></div>').join('');
-  const f = ui.ldPos || '';
-  const rest = consensus.filter(r => !f || r[1] === f).map(r => '<div class="ld-av">' + '<span class="num muted">' + (ROOKIES.indexOf(r) + 1) + '</span>' + posChip(r[1]) + '<b class="link" data-act="prospect" data-name="' + esc(r[0]) + '">' + esc(r[0]) + '</b><span class="small muted">' + esc(r[2]) + '</span><button class="btn ghost sm" data-act="ldPick" data-name="' + esc(r[0]) + '">Draft</button></div>').join('');
-  return '<section class="card ld' + (isMe ? ' mine' : '') + '"><div class="ld-clock"><span class="ld-lbl">' + (isMe ? 'You’re on the clock' : 'On the clock') + '</span><div class="ld-team">' + fteamAvatar(t, 'lg') + '<div><div class="ld-pkno">Pick ' + lbl(pk) + ' <span class="muted small">(' + (i + 1) + ' of ' + picks.length + ')</span></div><h2>' + (t ? esc(t.name) : '?') + '</h2>' +
-    (t && t.needs.length ? '<div class="small muted">Needs ' + t.needs.join(', ') + '</div>' : '') + '</div></div>' +
-    (!isMe ? '<div class="small">' + (myNext >= 0 ? 'Your next pick: <b>' + lbl(picks[myNext]) + '</b>, ' + (myNext - i === 1 ? 'right after this one' : (myNext - i) + ' picks away') : 'You have no picks left in this draft.') + '</div>' : '') + '</div>' +
-    '<h3 class="mt">' + (isMe ? 'Best for you' + (ui.board === 'mine' ? ' (your board)' : '') : 'Most likely picks') + '</h3>' + best +
-    '<div class="row mt" style="gap:6px"><input id="ldOther" type="text" placeholder="Picked someone not listed? Type the name" style="flex:1;min-width:160px"><button class="btn ghost sm" data-act="ldOther">Add</button></div>' +
-    controls + '</section>' +
-    '<section class="card mt"><div class="row" style="justify-content:space-between;margin:0 0 6px"><h3 style="margin:0">Best available</h3><div class="ctrl">' + ['', 'QB', 'RB', 'WR', 'TE'].map(p => '<button class="chip sm' + (f === p ? ' on' : '') + '" data-act="ldPos" data-pos="' + p + '">' + (p || 'All') + '</button>').join('') + '</div></div><div class="ld-list">' + (rest || '<p class="muted small">Nobody left at that position.</p>') + '</div></section>' +
-    (log ? '<section class="card mt"><h3>Picks so far</h3><div class="ld-log">' + log + '</div></section>' : '');
-}
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
@@ -495,17 +439,6 @@ document.addEventListener('click', e => {
   const a = el.dataset.act;
   if (a === 'shareTrade') shareTrade();
   else if (a === 'seenAll') { const m = model(); const lg = S.leagues[S.active]; lg.seen = seenSnapshot(m); save([lg.id]); render(); }
-  else if (a === 'ldPos') { ui.ldPos = el.dataset.pos; render(); }
-  else if (a === 'ldPick' || a === 'ldOther') {
-    const lg = S.leagues[S.active]; const m = model();
-    const name = a === 'ldOther' ? ($('#ldOther').value || '').trim() : el.dataset.name;
-    if (!name || !lg.liveDraft) return;
-    const r = ROOKIES.find(x => nk(x[0]) === nk(name));
-    lg.liveDraft.made.push({ name: r ? r[0] : name, pos: r ? r[1] : '' });
-    save([lg.id]); render();
-  }
-  else if (a === 'ldUndo') { const lg = S.leagues[S.active]; if (lg.liveDraft) { lg.liveDraft.made.pop(); save([lg.id]); render(); } }
-  else if (a === 'ldReset') { const lg = S.leagues[S.active]; if (lg.liveDraft && confirmReset(el)) { lg.liveDraft.made = []; save([lg.id]); render(); } }
 });
 /* Two-tap confirm instead of a browser dialog. */
 function confirmReset(el) {

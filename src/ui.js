@@ -577,7 +577,7 @@ function rookieOrder() {
 }
 /* Scouting modes, shown as the same segmented bar as the league page's sub-tabs. */
 function scoutNav(sm) {
-  return '<nav class="subtabs scoutnav" aria-label="Scouting views">' + [['board', 'Board'], ['mock', 'Mock draft'], ['live', 'Draft day'], ['ppg', 'Rookie points']].map(([k, l]) => '<button class="' + (sm === k ? 'on' : '') + '" data-act="scoutMode" data-mode="' + k + '"' + (sm === k ? ' aria-current="page"' : '') + '>' + l + '</button>').join('') + '</nav>';
+  return '<nav class="subtabs scoutnav" aria-label="Scouting views">' + [['board', 'Board'], ['lineup', 'Lineup'], ['ppg', 'Rookie points']].map(([k, l]) => '<button class="' + (sm === k ? 'on' : '') + '" data-act="scoutMode" data-mode="' + k + '"' + (sm === k ? ' aria-current="page"' : '') + '>' + l + '</button>').join('') + '</nav>';
 }
 
 /* Scouting sub-page: this season's NFL rookies ranked by PPR points per game. */
@@ -597,8 +597,37 @@ function ppgView() {
     '<section class="card">' + body + '</section>';
 }
 
+/* Scouting > Lineup: your best lineup after your projected picks turn into rookies, using your own board. */
+function lineupView(m) {
+  const nav = scoutNav('lineup');
+  if (!m || m.lg.type !== 'dynasty') return nav + '<section class="card"><p class="muted">Set a league to Dynasty on the Sync tab to see a projected lineup.</p></section>';
+  const me = m.byId.get(m.lg.myTeamId);
+  if (!me) return nav + '<section class="card"><p class="muted">Pick your team on the Sync tab to see a projected lineup.</p></section>';
+  const prev = ui.board; ui.board = 'mine';
+  let order; try { order = rookieOrder(); } finally { ui.board = prev; }
+  const md = mockDraft(m, ROOKIES, order, { seed: 7 });
+  const mine = md ? md.out.filter(x => x.mine) : [];
+  if (!mine.length) return nav + '<section class="card"><p class="muted">You don’t own any picks in the next draft, so there are no rookies to add.</p></section>';
+  const rookies = mine.map(x => ({ id: 'rk:' + x.r[0], name: x.r[0], pos: x.r[1], value: x.pick.value, slot: 20, rookie: x.pick.round + '.' + String(x.pick.pickNo).padStart(2, '0') }));
+  const before = lineup(me.players, m.lg.slots), after = lineup(me.players.concat(rookies), m.lg.slots);
+  const gain = after.value - before.value;
+  const dyn = true;
+  const row = s => '<tr><td class="slot">' + esc(SLOT_NAME[s.slot]) + '</td><td>' + (!s.p ? '<span class="muted">Empty</span>' : s.p.rookie
+    ? '<div class="pl"><span class="av fa" aria-hidden="true">R</span><div class="pl-text"><div class="pl-main"><span class="pl-name">' + esc(s.p.name) + '</span></div><div class="pl-sub">' + posChip(s.p.pos) + ' <span class="estb">rookie · pick ' + esc(s.p.rookie) + '</span></div></div></div>'
+    : playerLine(s.p, { dyn })) + '</td><td class="num">' + (s.p ? fmt(s.p.value) : '') + '</td></tr>';
+  const pushed = before.starters.map(x => x.p).filter(p => p && !after.used.has(p.id));
+  const note = ui.board === 'mine' || Array.isArray(S.rookieBoard) ? 'your board' : 'the consensus board, since you haven’t built your own yet';
+  return nav + '<section class="head-row"><h2>Projected lineup</h2></section>' +
+    '<p class="muted small lead">Your best lineup if every pick you own in the ' + md.year + ' draft goes the way ' + note + ' says. A rookie counts at the value of the pick that takes him. Build your board on the Board tab.</p>' +
+    '<section class="card"><div class="row" style="justify-content:space-between;margin:0 0 8px"><b>Lineup value</b><span class="num">' + fmt(before.value) + ' → <b>' + fmt(after.value) + '</b> <span class="' + (gain > 0 ? 'pos-d' : 'muted') + '">' + (gain > 0 ? '+' : '') + fmt(gain) + '</span></span></div>' +
+    '<table class="roster"><tbody>' + after.starters.map(row).join('') + '</tbody></table>' +
+    (pushed.length ? '<p class="small muted" style="margin:10px 0 0">Moves to the bench: ' + pushed.map(p => esc(p.name)).join(', ') + '.</p>' : '<p class="small muted" style="margin:10px 0 0">None of your projected rookies would crack the lineup right away. They\u2019d be bench depth and trade value.</p>') + '</section>' +
+    '<section class="card mt"><h3>Your picks</h3><ul class="why">' + mine.map(x => '<li><b>' + x.pick.round + '.' + String(x.pick.pickNo).padStart(2, '0') + '</b>: ' + esc(x.r[0]) + ' (' + x.r[1] + '), ' + fmt(x.pick.value) + ' <span class="muted">\u00b7 ' + (after.used.has('rk:' + x.r[0]) ? 'would start' : 'bench') + '</span></li>').join('') + '</ul></section>';
+}
+
 function viewScout() {
   if (ui.scoutMode === 'ppg') return ppgView();
+  if (ui.scoutMode === 'lineup') return lineupView(model());
   const act = S.leagues[S.active];
   const lg = act && act.type === 'dynasty' ? act : S.order.map(id => S.leagues[id]).find(l => l.type === 'dynasty');
   const m = lg ? modelFor(lg) : null;
@@ -639,15 +668,15 @@ function viewScout() {
     return '<li><b>' + esc(p.name) + '</b> (overall pick ' + k + '): ' + (r ? 'your board says ' + esc(r[0]) + '. Likely range: ' + range : 'past the end of this board') + '</li>';
   }).join('');
   const chips = ['', 'QB', 'RB', 'WR', 'TE'].map(p => '<button class="chip' + (f === p ? ' on' : '') + '" data-act="scoutPos" data-pos="' + p + '">' + (p || 'All') + '</button>').join('');
-  const sm = ui.scoutMode || 'board';
+  const sm = ['lineup', 'ppg'].includes(ui.scoutMode) ? ui.scoutMode : 'board';
   const modeChips = scoutNav(sm);
   const boardChips = '<button class="chip' + (!mineBoard ? ' on' : '') + '" data-act="board" data-b="consensus">Consensus</button><button class="chip' + (mineBoard ? ' on' : '') + '" data-act="board" data-b="mine">My board</button>';
   return modeChips + '<section class="head-row"><h2>' + year + ' rookie scouting</h2><div class="ctrl">' + boardChips + '</div></section>' +
-    (sm === 'live' ? '<p class="muted small lead">Draft day: tap <b>Draft</b> as each pick comes in. The order comes from the final standings with every traded pick, and suggestions lean toward each team\u2019s needs.' + (ui.board === 'mine' ? ' Your picks follow your board.' : '') + '</p>' : '<p class="muted small lead">' + ROOKIES.length + ' prospects for next spring\u2019s 1QB dynasty draft. Rankings as of ' + ROOKIE_ASOF + (ROOKIE_STATS_ASOF ? '; stats updated ' + when(ROOKIE_STATS_ASOF + 'T12:00:00') : '') + ', with size and 2026 stats from ESPN and ages from Wikipedia birth dates (green = young for the class, which dynasty players prize). Each player is matched to the pick where he\u2019d go in ' + (lg ? esc(lg.name) + '\u2019s' : 'a 12-team') + ' ' + rounds + '-round linear draft, and your picks are highlighted. ' +
+    ('<p class="muted small lead">' + ROOKIES.length + ' prospects for next spring\u2019s 1QB dynasty draft. Rankings as of ' + ROOKIE_ASOF + (ROOKIE_STATS_ASOF ? '; stats updated ' + when(ROOKIE_STATS_ASOF + 'T12:00:00') : '') + ', with size and 2026 stats from ESPN and ages from Wikipedia birth dates (green = young for the class, which dynasty players prize). Each player is matched to the pick where he\u2019d go in ' + (lg ? esc(lg.name) + '\u2019s' : 'a 12-team') + ' ' + rounds + '-round linear draft, and your picks are highlighted. ' +
     (mineBoard ? 'Use the arrows to build your own board. Arrows next to the rank show how far you moved a player from consensus.' : 'Switch to My board to rank them your way.') + '</p>') +
-    (sm === 'live' ? '' : lg ? (myTargets ? '<section class="card"><h3>Your ' + year + ' picks</h3><ul class="why">' + myTargets + '</ul></section>' : (mine == null ? '<section class="card"><p>Pick your team on the Sync tab to see where your picks land.</p></section>' : '')) : '<section class="card"><p>Set one of your leagues to Dynasty on the Sync tab to match this board to your picks.</p></section>') +
-    (sm === 'live' ? '' : '<div class="row mt">' + chips + (mineBoard ? '<button class="btn ghost" data-act="resetBoard">Reset to consensus</button>' : '') + '</div>') +
-    (sm === 'mock' && m ? '<div class="mt">' + mockCard(m) + '</div>' : sm === 'live' && m ? '<div class="mt">' + liveDraftCard(m) + '</div>' : '<div class="prospects mt">' + rows + '</div>') +
+    (lg ? (myTargets ? '<section class="card"><h3>Your ' + year + ' picks</h3><ul class="why">' + myTargets + '</ul></section>' : (mine == null ? '<section class="card"><p>Pick your team on the Sync tab to see where your picks land.</p></section>' : '')) : '<section class="card"><p>Set one of your leagues to Dynasty on the Sync tab to match this board to your picks.</p></section>') +
+    ('<div class="row mt">' + chips + (mineBoard ? '<button class="btn ghost" data-act="resetBoard">Reset to consensus</button>' : '') + '</div>') +
+    '<div class="prospects mt">' + rows + '</div>' +
     '<p class="muted small mt">Rankings blend these boards, adjusted for 1QB scoring and 2026 production: ' + ROOKIE_SOURCES.map(s => '<a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>').join(' · ') + '. Official 40 times come at the NFL Combine in late February. Ask Claude to refresh the board after bowl season and the Combine.</p>';
 }
 
