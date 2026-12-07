@@ -152,6 +152,12 @@ function analyzeTeam(t, slots) {
   SKILL.forEach(p => { t.pos[p] = 0; t.depth[p] = 0; });
   lu.starters.forEach(s => { if (s.p && t.pos[s.p.pos] !== undefined) t.pos[s.p.pos] += s.p.value; });
   t.players.forEach(p => { if (!lu.used.has(p.id) && t.depth[p.pos] !== undefined) t.depth[p.pos] += p.value; });
+  // Players on the roster per skill position, and the starter slots each position fills.
+  // A position is only "deep" if there is a player behind its starters.
+  const SLOT_IDX = { QB: 0, RB: 2, WR: 4, TE: 6 };
+  t.count = {}; t.need = {};
+  SKILL.forEach(p => { t.count[p] = 0; t.need[p] = +((slots && slots[SLOT_IDX[p]]) || 0); });
+  t.players.forEach(p => { if (t.count[p.pos] !== undefined) t.count[p.pos]++; });
 }
 
 function rankTeams(teams) {
@@ -170,7 +176,9 @@ function rankTeams(teams) {
     t.rank = {};
     for (const k in ranks) t.rank[k] = ranks[k].get(t.id);
     t.needs = SKILL.filter(p => t.rank[p] > Math.ceil(n * 0.6));
-    t.surplus = SKILL.filter(p => !t.needs.includes(p) && (t.rank[p] <= Math.ceil(n * 0.35) || t.rank['d' + p] <= Math.ceil(n * 0.25)));
+    // Deep only with a backup behind the starters: trading your only QB is not a surplus move.
+    t.surplus = SKILL.filter(p => !t.needs.includes(p) && t.count[p] > t.need[p] &&
+      (t.rank[p] <= Math.ceil(n * 0.35) || (t.rank['d' + p] <= Math.ceil(n * 0.25) && t.depth[p] > 0)));
   });
 }
 
@@ -493,13 +501,19 @@ function waiverTargets(m, t) {
   const drop = bench[0] || null;
   const pool = m.freeAgents.filter(p => p.value > 0 && SKILL.concat(['K', 'D/ST']).includes(p.pos)).sort((a, b) => b.value - a.value).slice(0, 80);
   const out = pool.map(p => {
-    const roster = drop ? swapPlayers(t.players, [drop], [p]) : t.players.concat([p]);
-    const gain = lineup(roster, m.lg.slots).value - t.starterValue;
+    // Each pickup gets its own drop: the bench player whose swap helps the lineup most.
+    let dp = null, roster = null, gain = -Infinity;
+    for (const d of bench) {
+      const r = swapPlayers(t.players, [d], [p]);
+      const g = lineup(r, m.lg.slots).value - t.starterValue;
+      if (g > gain) { dp = d; gain = g; roster = r; }
+    }
+    if (!roster) { roster = t.players.concat([p]); gain = lineup(roster, m.lg.slots).value - t.starterValue; }
     const projGain = p.proj != null ? lineup(roster, m.lg.slots, 'proj').value - lineup(t.players, m.lg.slots, 'proj').value : null;
-    const upgrade = p.value - (drop ? drop.value : 0);
-    const youth = dyn && p.age && drop && drop.age ? (drop.age - p.age) : 0;
+    const upgrade = p.value - (dp ? dp.value : 0);
+    const youth = dyn && p.age && dp && dp.age ? (dp.age - p.age) : 0;
     const score = dyn ? upgrade + youth * 60 + gain * 0.5 : gain + upgrade * 0.25 + (projGain || 0) * 40;
-    return { p, gain, projGain, upgrade, score };
+    return { p, gain, projGain, upgrade, score, drop: dp };
   }).filter(x => x.upgrade > 0 || x.gain > 0).sort((a, b) => b.score - a.score);
   return { drop, list: out.slice(0, 10) };
 }

@@ -100,7 +100,7 @@ function modelFor(lg) {
   const key = [lg.id, lg.mode || '', JSON.stringify(lg.valueOverrides || {}), lg.type, lg.syncedAt, vs.src.asOf, vs.src.txt.length, lg.myTeamId, lg.pickRounds || 3, JSON.stringify(lg.pickOwners || {}), JSON.stringify(lg.manualTrades || [])].join('|');
   WAIVER_DYNASTY = lg.type === 'dynasty';
   let c = modelCache.get(lg.id);
-  if (!c || c.key !== key) { c = { key, m: buildModel(lg, vs) }; modelCache.set(lg.id, c); }
+  if (!c || c.key !== key) { c = { key, m: buildModel(lg, vs) }; annotatePicks(c.m); modelCache.set(lg.id, c); }
   return c.m;
 }
 function ensureLeague() {
@@ -233,7 +233,7 @@ function playerLine(p, opts) {
   opts = opts || {};
   const dyn = opts.dyn && p.age ? '<span class="age">' + p.age.toFixed(1) + ' yrs</span>' : '';
   const est = p.est ? '<span class="estb' + (p.est === 'manual' ? ' man' : '') + '" title="' + esc(p.estWhy || '') + '">' + (p.est === 'manual' ? 'your value' : p.est === 'season' ? 'out for season' : 'est.') + '</span>' : '';
-  return '<div class="pl" data-act="player" data-id="' + esc(p.id) + '" role="button" tabindex="0">' + avatar(p, opts.size) + '<div class="pl-text"><div class="pl-main"><span class="pl-name">' + esc(p.name) + '</span>' +
+  return '<div class="pl" data-act="player" data-id="' + esc(p.id) + '" role="button" tabindex="0">' + avatar(p, opts.size) + '<div class="pl-text"><div class="pl-main"><span class="pl-name">' + esc(p.name) + '</span>' + (p.projPick ? ' <span class="muted small">(Proj: ' + esc(p.projPick) + ')</span>' : '') +
     (p.inj ? '<span class="inj" title="' + esc(p.inj.replace('_', ' ').toLowerCase()) + '">' + esc(INJ_SHORT[p.inj] || p.inj.slice(0, 3)) + '</span>' : '') + '</div>' +
     '<div class="pl-meta">' + posChip(p.pos) + (p.pos === 'PICK' ? '<span>' + esc(p.team || 'Draft pick') + '</span>' : teamBadge(p.team)) + dyn + trendTag(p.trend, p.value) + est + (p.news ? '<span class="newsb" title="' + esc(p.news.note) + '">news</span>' : '') + '</div></div></div>';
 }
@@ -505,8 +505,8 @@ function viewWeekly(m) {
   // Waivers
   const wv = waiverTargets(m, me);
   const wvHtml = (m.faSource === 'fc' ? '<p class="muted small">Using FantasyCalc players who aren\u2019t on any roster in your league. Reinstall the sync bookmark to pull ESPN\u2019s real free-agent list, including who\u2019s on waivers.</p>' : '') +
-    (wv.list.length ? '<table class="roster"><tbody>' + wv.list.map(x => '<tr><td>' + playerLine(x.p, { dyn }) + (x.p.waivers ? '<span class="estb">on waivers</span>' : '') + '</td><td class="num">' + fmt(x.p.value) + '</td><td class="num small ' + (x.gain > 0 ? 'pos-d' : 'muted') + '">' + (x.gain > 0 ? 'starters ' + sgn(x.gain) : dyn ? 'stash' : 'depth') + (x.projGain ? '<br>' + (x.projGain > 0 ? '+' : '') + x.projGain.toFixed(1) + ' pts' : '') + '</td></tr>').join('') + '</tbody></table>' +
-      (wv.drop ? '<p class="small muted">Suggested drop: <b>' + esc(wv.drop.name) + '</b> (' + fmt(wv.drop.value) + '), your lowest-value bench player.</p>' : '') : '<p class="muted">No available player beats your bench right now.</p>');
+    (wv.list.length ? '<table class="roster"><tbody>' + wv.list.map(x => '<tr><td>' + playerLine(x.p, { dyn }) + (x.p.waivers ? '<span class="estb">on waivers</span>' : '') + (x.drop ? '<div class="small muted">Drop <b>' + esc(x.drop.name) + '</b> (' + fmt(x.drop.value) + ')</div>' : '') + '</td><td class="num">' + fmt(x.p.value) + '</td><td class="num small"><div class="' + (x.gain > 0 ? 'pos-d' : 'muted') + '">' + (x.gain > 0 ? 'season ' + sgn(x.gain) : dyn ? 'stash' : 'depth') + '</div>' + (x.projGain != null ? '<div class="' + (x.projGain > 0 ? 'pos-d' : 'muted') + '">this week ' + sgn(x.projGain) + '</div>' : '') + '</td></tr>').join('') + '</tbody></table>'
+      : '<p class="muted">No available player beats your bench right now.</p>');
   // Playoff schedule
   const sc = scheduleStrength(m);
   let scHtml;
@@ -538,8 +538,11 @@ function viewWeekly(m) {
       (wp != null ? '<div class="wp" role="img" aria-label="Win chance ' + wp + ' percent"><i style="width:' + wp + '%"></i></div><div class="row small" style="justify-content:space-between;margin-top:0"><b>' + wp + '% to win</b><span class="muted">' + (100 - wp) + '%</span></div>' : '<p class="small muted">Projections come with the updated sync bookmark.</p>') +
       (mu.havePj ? '<div class="mu-lines">' + slotRows(mu.myLine, mu.oppLine) + '</div><p class="small muted">Projected points from the lineups set on ESPN at your last sync. Win chance assumes normal week-to-week swings.</p>' : '') + '</section>';
   }
-  return '<section class="head-row"><h2>Weekly</h2></section>' + (muHtml ? muHtml + '<div class="mt"></div>' : '') +
-    '<div class="grid2"><section class="card"><h3>Start / sit</h3>' + ssHtml + '</section><section class="card"><h3>Waiver pickups</h3><p class="muted small">Best available players compared with your bench' + (dyn ? ', weighted toward younger stashes' : ', ranked by how much they\u2019d help your lineup') + '.</p>' + wvHtml + '</section></div>' +
+  const wkTab = ui.weeklyTab === 'lineup' ? 'lineup' : 'pickups';
+  const wkNav = '<nav class="subtabs scoutnav" aria-label="Weekly views">' + [['pickups', 'Pickups'], ['lineup', 'Lineup']].map(([k, l]) => '<button class="' + (wkTab === k ? 'on' : '') + '" data-act="weeklyTab" data-tab="' + k + '"' + (wkTab === k ? ' aria-current="page"' : '') + '>' + l + '</button>').join('') + '</nav>';
+  if (wkTab === 'pickups') return wkNav + '<section class="head-row"><h2>Weekly</h2></section><section class="card"><h3>Waiver pickups</h3><p class="muted small">Best available players compared with your bench' + (dyn ? ', weighted toward younger stashes' : ', ranked by how much they\u2019d help your lineup') + '. Each shows the bench player to drop and its gain this week and for the season.</p>' + wvHtml + '</section>';
+  return wkNav + '<section class="head-row"><h2>Weekly</h2></section>' + (muHtml ? muHtml + '<div class="mt"></div>' : '') +
+    '<div class="grid2"><section class="card"><h3>Start / sit</h3>' + ssHtml + '</section></div>' +
     '<section class="card mt"><h3>Playoff schedule</h3>' + scHtml + '</section>' + plannerCard(m, me);
 }
 

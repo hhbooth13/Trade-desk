@@ -191,6 +191,7 @@ document.addEventListener('click', e => {
   else if (act === 'mockRerun') { ui.mockSeed = (ui.mockSeed || 0) + 1; render(); }
   else if (act === 'mockReset') { ui.mockSeed = 0; render(); }
   else if (act === 'scoutMode') { ui.scoutMode = el.dataset.mode; render(); }
+  else if (act === 'weeklyTab') { ui.weeklyTab = el.dataset.tab; render(); }
   else if (act === 'rival') { const id = +el.dataset.id; lg.rivals = lg.rivals || []; lg.rivals = lg.rivals.includes(id) ? lg.rivals.filter(x => x !== id) : lg.rivals.concat(id); save([lg.id]); render(); }
 });
 

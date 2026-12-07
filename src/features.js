@@ -377,3 +377,10 @@ function gamePlan(m, o, teamId) {
   if (hold.length) steps.push(hold.slice(0, 2).map(p => p.name).join(' and ') + ': hold, or sell to a rebuilding team' + (holdInfo[0].buyers.length ? ' (' + holdInfo[0].buyers.map(b => b.abbrev || b.name).join(', ') + ')' : '') + '. Contenders won\u2019t pay for an injured player, but ' + (hold.length > 1 ? 'their' : 'his') + ' value climbs as ' + (hold.length > 1 ? 'they heal' : 'he heals') + '.');
   return { r, dir, hold: holdInfo, head: HEAD[dir][0], why: HEAD[dir][1], steps, sell: sell.map(p => ({ p, loss: loss(p), buyers: buyersFor(p), out: outNow(p) })), buy, picks };
 }
+
+/* Name each projected pick after the player the mock draft has there, e.g. "2027 1.01 (Proj: Jeremiah Smith)". */
+function annotatePicks(m) {
+  const md = mockDraft(m, ROOKIES, null, { seed: 7 });
+  const at = new Map(md ? md.out.map(x => [x.pick.id, x.r[0]]) : []);
+  m.picks.forEach(pk => { pk.projPick = (pk.pickNo && at.get(pk.id)) || null; });
+}
