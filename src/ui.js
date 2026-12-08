@@ -4,6 +4,7 @@ const SEED = { redraft: __SEED_R__, dynasty: __SEED_D__ };
 const BOOKMARKLET = __BM__;
 const LS = 'ftd.v1';
 const NEWS = __NEWS__;
+const KTC = __KTC__;
 const PWA = __PWA__;
 
 let S = { leagues: {}, order: [], active: null, values: null, updated: 0 };
@@ -83,15 +84,19 @@ function valueSource(lg) {
   if (S.values && S.values[type]) return { type, txt: S.values[type], asOf: S.values.asOf, desc: '12-team PPR' };
   return { type, txt: SEED[type], asOf: SEED_ASOF, desc: '12-team PPR', seed: true };
 }
-function idx(txt) {
-  let v = vsCache.get(txt);
-  if (!v) { v = indexValues(parseValues(txt)); vsCache.set(txt, v); }
+/* blend: 0 = FantasyCalc only; 1 or 2 = dynasty text blended with KeepTradeCut's 1QB or superflex values. */
+function idx(txt, blend) {
+  const key = blend ? 'ktc' + blend + '|' + txt : txt;
+  let v = vsCache.get(key);
+  if (!v) { v = indexValues(parseValues(blend ? blendKTC(txt, KTC, blend) : txt)); vsCache.set(key, v); }
   return v;
 }
+function ktcBlend(lg, type) { return type === 'dynasty' && KTC && KTC.players ? ((lg && lg.values && lg.values.qbs) === 2 ? 2 : 1) : 0; }
+function valueLabel(type) { return type === 'dynasty' && KTC && KTC.players ? 'FantasyCalc + KeepTradeCut dynasty' : 'FantasyCalc ' + type; }
 function getVS(lg) {
   const src = valueSource(lg);
   const other = valueSource(Object.assign({}, lg, { type: src.type === 'dynasty' ? 'redraft' : 'dynasty' }));
-  return Object.assign({ src, alt: idx(other.txt) }, idx(src.txt));
+  return Object.assign({ src, alt: idx(other.txt, ktcBlend(lg, other.type)) }, idx(src.txt, ktcBlend(lg, src.type)));
 }
 function model() { return modelFor(S.leagues[S.active]); }
 function modelFor(lg) {
@@ -257,7 +262,7 @@ function renderHeader() {
   }).join('') + (PWA && S.order.some(id => !S.leagues[id].demo) ? syncButton() : '') + '<a class="ltab add" href="#sync">' + (PWA && S.order.some(id => !S.leagues[id].demo) ? '+ League' : '+ Sync league') + '</a>';
   if (lg) {
     const src = valueSource(lg);
-    $('#valuesNote').innerHTML = 'FantasyCalc ' + esc(src.type) + ' values · ' + esc(src.desc) + ' · ' + when(src.asOf) +
+    $('#valuesNote').innerHTML = esc(valueLabel(src.type)) + ' values · ' + esc(src.desc) + ' · ' + when(src.asOf) +
       ' · <span class="savemode">' + (store.mode === 'account' ? 'Saved to your Claude account' : 'Saved in this browser') + '</span>';
   }
   const parent = ['outlook', 'league', 'history'].includes(ui.view) ? 'league' : (subtabGroups().find(g => g.some(x => x[0] === ui.view)) || [[ui.view]])[0][0];
@@ -411,7 +416,7 @@ function viewCalc(m) {
   } else {
     verdict = '<section class="card verdict"><div class="v-head">Build a trade<small>Add what each side sends. Put players on the right only and the app will suggest what you could offer.</small></div></section>';
   }
-  return '<section class="head-row"><h2>Trade calculator</h2><div class="ctrl"><span class="muted small">Values: FantasyCalc ' + esc(m.lg.type) + '</span></div></section>' +
+  return '<section class="head-row"><h2>Trade calculator</h2><div class="ctrl"><span class="muted small">Values: ' + esc(valueLabel(m.lg.type)) + '</span></div></section>' +
     '<div class="calc">' + side('a', A, tA, tA && tA.id === m.lg.myTeamId ? 'You give' : (tA ? teamName(tA) + ' gives' : 'Side A gives')) + side('b', B, tB, tB ? teamName(tB) + ' gives' : 'Side B gives') + '</div>' + verdict + counterCard(m, A, B, tA, tB) + extra;
 }
 
@@ -916,7 +921,7 @@ function editValue(id) {
   const d = $('#modal');
   const base = p.est === 'manual' ? null : p.value;
   d.innerHTML = '<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="evh"><h3 id="evh">' + esc(p.name) + '</h3>' +
-    '<p class="small muted">' + (p.est ? esc(p.estWhy || '') : 'FantasyCalc ' + esc(lg.type) + ' value: ' + fmt(p.fcValue)) + '</p>' +
+    '<p class="small muted">' + (p.est ? esc(p.estWhy || '') : p.ktc ? 'Blended dynasty value: ' + fmt(p.fcValue) + ' (FantasyCalc ' + fmt(p.fcRaw) + ', KeepTradeCut ' + fmt(p.ktc) + ' on the same scale)' : 'FantasyCalc ' + esc(lg.type) + ' value: ' + fmt(p.fcValue)) + '</p>' +
     '<label class="small" for="evIn">Value used everywhere in the app</label><input id="evIn" type="number" inputmode="numeric" min="0" step="10" value="' + Math.round(p.value) + '">' +
     '<div class="row"><button class="btn" id="evSave">Save</button>' + (lg.type === 'redraft' ? '<button class="btn ghost" id="evOut">Out for season</button>' : '') + (p.est === 'manual' ? '<button class="btn ghost" id="evReset">Reset</button>' : '') + '<button class="btn ghost" id="evNo">Cancel</button></div></div>';
   d.hidden = false;

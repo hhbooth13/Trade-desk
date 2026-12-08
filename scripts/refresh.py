@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Daily data refresh for Trade Desk.
 
-Pulls fresh FantasyCalc values (the app's starting values before a league sync)
+Pulls fresh FantasyCalc values (the app's starting values before a league sync),
+KeepTradeCut dynasty values (blended with FantasyCalc's in dynasty leagues)
 and every scouting prospect's current size, class and season stats from ESPN,
 then writes them into src/. The build step turns src/ into index.html.
 Each source is optional: if one is down, the last good data stays in place.
@@ -43,6 +44,49 @@ def refresh_values():
                                                    x['value'], p.get('maybeAge') or '', x.get('trend30Day') or 0]))
         open(os.path.join(SRC, fname), 'w').write('\n'.join(lines) + '\n')
         print('FantasyCalc', fname, len(lines), 'players')
+
+
+KTC_PICK = re.compile(r'^(\d{4}) (Early|Mid|Late) (1st|2nd|3rd|4th)$')
+
+
+def refresh_ktc():
+    """KeepTradeCut dynasty values (1QB and superflex) for players and rookie picks.
+    The app blends these with FantasyCalc's dynasty values. Picks are renamed to FantasyCalc's style
+    ("2027 1st (Early)"), and the Mid value also stands in for the generic "2027 1st"."""
+    url = 'https://keeptradecut.com/dynasty-rankings?page=0&filters=QB|WR|RB|TE|RDP&format=1'
+    hdr = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
+           'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'en-US,en;q=0.9'}
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=45) as r:
+            html = r.read().decode('utf-8', 'replace')
+        m = re.search(r'playersArray\s*=\s*', html)
+        arr, _ = json.JSONDecoder().raw_decode(html, m.end())
+    except Exception as e:  # noqa: BLE001
+        print('KeepTradeCut unavailable; keeping previous file', e)
+        return
+    rows, picks = [], {}
+    for x in arr:
+        name, pos = (x.get('playerName') or '').strip(), x.get('position') or ''
+        one = ((x.get('oneQBValues') or {}).get('value')) or 0
+        sf = ((x.get('superflexValues') or {}).get('value')) or 0
+        if not name or not (one or sf):
+            continue
+        if pos == 'RDP':
+            pm = KTC_PICK.match(name)
+            if pm:
+                yr, tier, rnd = pm.groups()
+                picks['%s %s (%s)' % (yr, rnd, tier)] = (one, sf)
+                if tier == 'Mid':
+                    picks.setdefault('%s %s' % (yr, rnd), (one, sf))
+            continue
+        if pos in ('QB', 'RB', 'WR', 'TE'):
+            rows.append([name, pos, x.get('team') or '', one, sf, x.get('age') or ''])
+    rows += [[k, 'PICK', '', v[0], v[1], ''] for k, v in picks.items()]
+    if len(rows) < 150:
+        print('KeepTradeCut list looks incomplete (%d); keeping previous file' % len(rows))
+        return
+    json.dump({'asOf': date.today().isoformat(), 'players': rows}, open(os.path.join(SRC, 'ktc.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+    print('KeepTradeCut:', len(rows), 'players and picks')
 
 
 def num(s):
@@ -253,6 +297,7 @@ def refresh_rookie_ppg(fetch=get_json, path=None):
 
 if __name__ == '__main__':
     refresh_values()
+    refresh_ktc()
     refresh_players()
     refresh_jerseys()
     refresh_prospects()
