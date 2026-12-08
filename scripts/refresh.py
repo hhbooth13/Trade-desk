@@ -64,6 +64,9 @@ def refresh_ktc():
     except Exception as e:  # noqa: BLE001
         print('KeepTradeCut unavailable; keeping previous file', e)
         return
+    print('KeepTradeCut page: %d entries' % len(arr) + ('; first entry keys: ' + ', '.join(sorted(arr[0].keys())) if arr and isinstance(arr[0], dict) else ''))
+    if arr and isinstance(arr[0], dict):
+        print('  sample:', json.dumps({k: v for k, v in arr[0].items() if k in ('playerName', 'position', 'team', 'age', 'oneQBValues', 'superflexValues')})[:600])
     rows, picks = [], {}
     for x in arr:
         name, pos = (x.get('playerName') or '').strip(), x.get('position') or ''
