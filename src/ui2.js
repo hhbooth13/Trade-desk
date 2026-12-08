@@ -235,7 +235,7 @@ function globalPlayer(m, id) {
   const [espn, name, posId, pro, owned] = row;
   const pos = POS[posId] || '?';
   const fc = m.vs.byEspn.get(String(espn)) || m.vs.byKey.get(nk(name) + '|' + pos);
-  const p = { id: 'e' + espn, espn: String(espn), name, pos, team: (fc && fc.team) || PRO[pro] || 'FA', proTeam: pro, slot: 20, inj: '', value: fc ? fc.value : 0, fcValue: fc ? fc.value : 0, age: fc ? fc.age : null, ktc: fc ? fc.ktc : 0, fcRaw: fc ? (fc.fcRaw || fc.value) : 0, trend: fc ? fc.trend : 0, owner: null, owned, est: fc ? '' : null };
+  const p = { id: 'e' + espn, espn: String(espn), name, pos, team: (fc && fc.team) || PRO[pro] || 'FA', proTeam: pro, slot: 20, inj: '', value: fc ? fc.value : 0, fcValue: fc ? fc.value : 0, age: fc ? fc.age : null, trend: fc ? fc.trend : 0, owner: null, owned, est: fc ? '' : null };
   if (!fc) { p.est = 'floor'; p.estWhy = 'Not valued by FantasyCalc; deep depth player.'; p.value = pos === 'K' || pos === 'D/ST' ? Math.round(30 + 1.5 * (owned || 0)) : Math.round(10 + (owned || 0) * 4); }
   applyNews([p], NEWS, m.lg.type === 'dynasty' ? 'dynasty' : 'redraft');
   return p;

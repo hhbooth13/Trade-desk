@@ -11,10 +11,9 @@ const nk = s => String(s || '').toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.
 
 function parseValues(txt) {
   return String(txt || '').trim().split('\n').filter(Boolean).map(l => {
-    const [name, pos, team, espn, value, age, trend, ktc, fcRaw] = l.split('|');
+    const [name, pos, team, espn, value, age, trend] = l.split('|');
     const key = nk(name);
     return {
-      ktc: +ktc || 0, fcRaw: +fcRaw || 0,
       id: pos === 'PICK' ? 'k' + key : (espn ? 'e' + espn : 'n' + key + pos),
       name, pos, team: team || '', espn: espn || '', value: +value || 0,
       age: age ? +age : null, trend: +trend || 0, key, fa: true
@@ -32,40 +31,6 @@ function indexValues(list) {
   return { list, byEspn, byKey, byId };
 }
 
-/* ---------- KeepTradeCut blend (dynasty only) ----------
-   KTC values (0-9999) are first put on FantasyCalc's scale by rank: a player KTC ranks Nth among the players
-   both sites value gets FantasyCalc's Nth-highest value. The dynasty value is then w * FantasyCalc + (1 - w) * KTC.
-   Lines gain two extra fields: the converted KTC value and the raw FantasyCalc value. */
-const KTC_WEIGHT_FC = 0.5;
-function blendKTC(txt, ktc, qbs, w) {
-  if (!ktc || !Array.isArray(ktc.players) || !ktc.players.length) return txt;
-  w = w == null ? KTC_WEIGHT_FC : w;
-  const col = qbs === 2 ? 4 : 3;
-  const km = new Map();
-  ktc.players.forEach(r => { const v = +r[col]; if (v > 0) km.set(nk(r[0]) + '|' + r[1], v); });
-  const rows = String(txt || '').trim().split('\n').filter(Boolean).map(l => { const f = l.split('|'); return { f, k: km.get(nk(f[0]) + '|' + f[1]) }; });
-  const both = rows.filter(r => r.k && +r.f[4] > 0);
-  if (both.length < 50) return txt;
-  const fcS = both.map(r => +r.f[4]).sort((a, b) => b - a), kS = both.map(r => r.k).sort((a, b) => b - a);
-  const last = kS.length - 1;
-  const toFC = v => {
-    if (v >= kS[0]) return fcS[0] * v / kS[0];
-    if (v <= kS[last]) return fcS[last] * v / kS[last];
-    let lo = 0, hi = last;
-    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (kS[mid] >= v) lo = mid; else hi = mid; }
-    const t = (kS[lo] - v) / ((kS[lo] - kS[hi]) || 1);
-    return fcS[lo] + t * (fcS[hi] - fcS[lo]);
-  };
-  return rows.map(r => {
-    const fc = +r.f[4];
-    if (!r.k || !(fc > 0)) return r.f.join('|');
-    const kv = Math.round(toFC(r.k)), f = r.f.slice(0, 7);
-    while (f.length < 7) f.push('');
-    f[4] = Math.max(1, Math.round(w * fc + (1 - w) * kv)); f[7] = kv; f[8] = fc;
-    return f.join('|');
-  }).join('\n');
-}
-
 function mkPlayer(r, vs, teamId) {
   const [pid, name, posId, pro, slot, inj, owned, proj, avg] = r;
   const pos = POS[posId] || '?';
@@ -75,7 +40,6 @@ function mkPlayer(r, vs, teamId) {
     id: 'e' + pid, espn: String(pid), name, pos,
     team: (fc && fc.team) || (alt && alt.team) || PRO[pro] || 'FA', slot, inj: inj && inj !== 'ACTIVE' ? inj : '',
     value: fc ? fc.value : 0, fcValue: fc ? fc.value : 0, age: (fc || alt || {}).age || null, trend: fc ? fc.trend : 0, owner: teamId,
-    ktc: fc ? fc.ktc : 0, fcRaw: fc ? (fc.fcRaw || fc.value) : 0,
     altValue: alt ? alt.value : 0, owned: owned != null ? +owned : null, est: fc ? '' : null,
     proTeam: pro, proj: proj != null ? +proj : null, avg: avg != null ? +avg : null
   };
@@ -271,7 +235,7 @@ function buildModel(lg, vs) {
     const rostered = new Set(everyone.map(p => p.espn));
     const keys = new Set(everyone.map(p => nk(p.name) + '|' + p.pos));
     freeAgents = vs.list.filter(x => SKILL.includes(x.pos) && !(x.espn && rostered.has(x.espn)) && !keys.has(x.key + '|' + x.pos))
-      .map(x => ({ id: x.id, espn: x.espn, name: x.name, pos: x.pos, team: x.team, slot: 20, inj: '', value: x.value, fcValue: x.value, ktc: x.ktc, fcRaw: x.fcRaw || x.value, age: x.age, trend: x.trend, owner: null, est: '' }));
+      .map(x => ({ id: x.id, espn: x.espn, name: x.name, pos: x.pos, team: x.team, slot: 20, inj: '', value: x.value, fcValue: x.value, age: x.age, trend: x.trend, owner: null, est: '' }));
     faSource = 'fc';
   }
   return { lg, vs, teams, byId, players, picks, freeAgents, faSource, bakedTrades: baked.trades };
@@ -783,4 +747,4 @@ function demoLeague(seedTxt) {
   };
 }
 
-if (typeof module !== 'undefined') module.exports = { blendKTC, applyNews, matchup, playoffOdds, playerSchedule, startSit, waiverTargets, playoffWeeks, scheduleStrength, managerProfiles, teamMode, draftPicks, draftOrder, parseValues, indexValues, buildModel, lineup, tv, fairness, tradeIdeas, ideaReasons, findPackages, balancers, demoLeague, swapPlayers, ord, nk };
+if (typeof module !== 'undefined') module.exports = { applyNews, matchup, playoffOdds, playerSchedule, startSit, waiverTargets, playoffWeeks, scheduleStrength, managerProfiles, teamMode, draftPicks, draftOrder, parseValues, indexValues, buildModel, lineup, tv, fairness, tradeIdeas, ideaReasons, findPackages, balancers, demoLeague, swapPlayers, ord, nk };
