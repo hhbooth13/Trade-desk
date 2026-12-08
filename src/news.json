@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-26",
+ "updated": "2026-12-08",
  "items": [
   {
    "name": "De'Von Achane",
@@ -58,11 +58,65 @@
   {
    "name": "J.K. Dobbins",
    "espn": "4241985",
-   "redraft": 0.9,
+   "redraft": 0.5,
+   "dynasty": 0.85,
+   "note": "Denver waived him after his one-game suspension, and he went unclaimed, so he is a free agent. Jonah Coleman had already taken over the Broncos backfield.",
+   "date": "2026-12-08",
+   "until": "2027-01-10"
+  },
+  {
+   "name": "Jahmyr Gibbs",
+   "espn": "4429795",
+   "redraft": 0.92,
    "dynasty": 1.0,
-   "note": "Sean Payton suspended him for one game for conduct detrimental to the team. He should be back for the following week.",
-   "date": "2026-11-26",
-   "until": "2026-12-11"
+   "note": "Carted off late in Week 13 with a low-ankle sprain. He is considered day-to-day and could sit Week 14.",
+   "date": "2026-12-08",
+   "until": "2026-12-21"
+  },
+  {
+   "name": "Michael Penix Jr.",
+   "espn": "4360423",
+   "redraft": 0.5,
+   "dynasty": 0.97,
+   "note": "Hurt his left (throwing) shoulder in Week 13 and is ruled out for Week 14. He is getting more opinions and the Falcons gave no timeline, so Andy Dalton starts for now.",
+   "date": "2026-12-08",
+   "until": "2026-12-28"
+  },
+  {
+   "name": "Jadarian Price",
+   "espn": "4685512",
+   "redraft": 0.01,
+   "dynasty": 0.95,
+   "note": "The Seahawks rookie tore his ACL in practice and needs season-ending surgery. A December tear leaves some risk to the start of 2027.",
+   "date": "2026-12-08",
+   "until": "2027-02-15"
+  },
+  {
+   "name": "Deshaun Watson",
+   "espn": "3122840",
+   "redraft": 0.01,
+   "dynasty": 0.9,
+   "note": "His season is over after a knee injury in Week 12, and reports say it could affect 2027 as well.",
+   "date": "2026-12-08",
+   "until": "2027-02-15"
+  },
+  {
+   "name": "Shedeur Sanders",
+   "espn": "4432762",
+   "redraft": 1.1,
+   "dynasty": 1.03,
+   "note": "Takes over as Cleveland's starting quarterback with Deshaun Watson done for the season.",
+   "date": "2026-12-08",
+   "until": "2027-01-10"
+  },
+  {
+   "name": "A.J. Brown",
+   "espn": "4047646",
+   "redraft": 0.5,
+   "dynasty": 1.0,
+   "note": "The Patriots put him on injured reserve with a hamstring injury, so he misses at least four games and most of the fantasy playoffs.",
+   "date": "2026-12-08",
+   "until": "2027-01-10"
   }
  ]
 }
