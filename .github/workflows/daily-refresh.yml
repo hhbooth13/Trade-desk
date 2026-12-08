@@ -23,6 +23,8 @@ jobs:
           python-version: '3.12'
       - name: Pull FantasyCalc values and prospect stats
         run: python3 scripts/refresh.py
+        env:
+          KTC_DEBUG: '1'
       - name: Rebuild the app
         run: python3 src/build.py
       - name: Commit if anything changed

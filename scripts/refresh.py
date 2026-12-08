@@ -59,6 +59,14 @@ def refresh_ktc():
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=45) as r:
             html = r.read().decode('utf-8', 'replace')
+        if os.environ.get('KTC_DEBUG'):
+            t = re.search(r'<title>(.*?)</title>', html, re.S)
+            print('KTC debug: %d chars; title=%r' % (len(html), t.group(1).strip() if t else None))
+            print('KTC debug vars:', sorted(set(re.findall(r'(?:var|let|const)\s+(\w+)\s*=', html)))[:80])
+            print('KTC debug urls:', sorted(set(re.findall(r'["\'](/[\w/.-]*(?:api|json|values|rankings)[\w/.?=&-]*)["\']', html, re.I)))[:40])
+            i = html.find('playersArray'); print('KTC debug around:', html[max(0, i - 300):i + 500].replace('\n', ' ') if i >= 0 else 'none')
+            for k in ('oneQBValues', 'superflexValues', 'playerName'):
+                j = html.find(k); print('KTC debug', k, j, html[max(0, j - 200):j + 300].replace('\n', ' ') if j >= 0 else '')
         m = re.search(r'playersArray\s*=\s*', html)
         arr, _ = json.JSONDecoder().raw_decode(html, m.end())
     except Exception as e:  # noqa: BLE001
