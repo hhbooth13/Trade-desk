@@ -59,32 +59,11 @@ def refresh_ktc():
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=45) as r:
             html = r.read().decode('utf-8', 'replace')
-        if os.environ.get('KTC_DEBUG'):
-            t = re.search(r'<title>(.*?)</title>', html, re.S)
-            print('KTC debug: %d chars; title=%r' % (len(html), t.group(1).strip() if t else None))
-            print('KTC debug vars:', sorted(set(re.findall(r'(?:var|let|const)\s+(\w+)\s*=', html)))[:80])
-            print('KTC debug urls:', sorted(set(re.findall(r'["\'](/[\w/.-]*(?:api|json|values|rankings)[\w/.?=&-]*)["\']', html, re.I)))[:40])
-            i = html.find('playersArray'); print('KTC debug around:', html[max(0, i - 300):i + 500].replace('\n', ' ') if i >= 0 else 'none')
-            for var in ('oneQBPlayers', 'superflexPlayers'):
-                mm = re.search(var + r'\s*=\s*', html)
-                if mm:
-                    a, _ = json.JSONDecoder().raw_decode(html, mm.end())
-                    pos = {}
-                    for e in a: pos[e.get('position')] = pos.get(e.get('position'), 0) + 1
-                    print('KTC debug', var, len(a), pos, 'top:', [(e.get('playerName'), (e.get('oneQBValues') or {}).get('value'), (e.get('superflexValues') or {}).get('value')) for e in sorted(a, key=lambda e: -((e.get('oneQBValues') or {}).get('value') or 0))[:5]])
-                    print('KTC debug picks:', [e.get('playerName') for e in a if e.get('position') == 'RDP'][:20])
-            print('KTC debug scripts:', re.findall(r'<script[^>]+src=["\']([^"\']+)', html)[:40])
-            j = html.find('function ktcFetchPlayerPool'); print('KTC debug pool fn:', html[j:j + 1500].replace('\n', ' ') if j >= 0 else 'external')
-            for k in ('oneQBValues', 'superflexValues', 'playerName'):
-                j = html.find(k); print('KTC debug', k, j, html[max(0, j - 200):j + 300].replace('\n', ' ') if j >= 0 else '')
         m = re.search(r'playersArray\s*=\s*', html)
         arr, _ = json.JSONDecoder().raw_decode(html, m.end())
     except Exception as e:  # noqa: BLE001
         print('KeepTradeCut unavailable; keeping previous file', e)
         return
-    print('KeepTradeCut page: %d entries' % len(arr) + ('; first entry keys: ' + ', '.join(sorted(arr[0].keys())) if arr and isinstance(arr[0], dict) else ''))
-    if arr and isinstance(arr[0], dict):
-        print('  sample:', json.dumps({k: v for k, v in arr[0].items() if k in ('playerName', 'position', 'team', 'age', 'oneQBValues', 'superflexValues')})[:600])
     rows, picks = [], {}
     for x in arr:
         name, pos = (x.get('playerName') or '').strip(), x.get('position') or ''
