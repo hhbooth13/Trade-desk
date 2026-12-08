@@ -65,6 +65,16 @@ def refresh_ktc():
             print('KTC debug vars:', sorted(set(re.findall(r'(?:var|let|const)\s+(\w+)\s*=', html)))[:80])
             print('KTC debug urls:', sorted(set(re.findall(r'["\'](/[\w/.-]*(?:api|json|values|rankings)[\w/.?=&-]*)["\']', html, re.I)))[:40])
             i = html.find('playersArray'); print('KTC debug around:', html[max(0, i - 300):i + 500].replace('\n', ' ') if i >= 0 else 'none')
+            for var in ('oneQBPlayers', 'superflexPlayers'):
+                mm = re.search(var + r'\s*=\s*', html)
+                if mm:
+                    a, _ = json.JSONDecoder().raw_decode(html, mm.end())
+                    pos = {}
+                    for e in a: pos[e.get('position')] = pos.get(e.get('position'), 0) + 1
+                    print('KTC debug', var, len(a), pos, 'top:', [(e.get('playerName'), (e.get('oneQBValues') or {}).get('value'), (e.get('superflexValues') or {}).get('value')) for e in sorted(a, key=lambda e: -((e.get('oneQBValues') or {}).get('value') or 0))[:5]])
+                    print('KTC debug picks:', [e.get('playerName') for e in a if e.get('position') == 'RDP'][:20])
+            print('KTC debug scripts:', re.findall(r'<script[^>]+src=["\']([^"\']+)', html)[:40])
+            j = html.find('function ktcFetchPlayerPool'); print('KTC debug pool fn:', html[j:j + 1500].replace('\n', ' ') if j >= 0 else 'external')
             for k in ('oneQBValues', 'superflexValues', 'playerName'):
                 j = html.find(k); print('KTC debug', k, j, html[max(0, j - 200):j + 300].replace('\n', ' ') if j >= 0 else '')
         m = re.search(r'playersArray\s*=\s*', html)
