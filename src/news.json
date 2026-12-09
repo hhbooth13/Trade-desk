@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "items": [
   {
    "name": "De'Von Achane",
@@ -58,20 +58,20 @@
   {
    "name": "J.K. Dobbins",
    "espn": "4241985",
-   "redraft": 0.5,
-   "dynasty": 0.85,
-   "note": "Denver waived him after his one-game suspension, and he went unclaimed, so he is a free agent. Jonah Coleman had already taken over the Broncos backfield.",
-   "date": "2026-12-08",
-   "until": "2027-01-10"
+   "redraft": 1.0,
+   "dynasty": 0.95,
+   "note": "Signed a one-year deal with Jacksonville after Denver waived him. He could see early work while Bhayshul Tuten is hurt, but his long-term role is unclear.",
+   "date": "2026-12-09",
+   "until": "2026-12-28"
   },
   {
    "name": "Jahmyr Gibbs",
    "espn": "4429795",
-   "redraft": 0.92,
+   "redraft": 0.96,
    "dynasty": 1.0,
-   "note": "Carted off late in Week 13 with a low-ankle sprain. He is considered day-to-day and could sit Week 14.",
-   "date": "2026-12-08",
-   "until": "2026-12-21"
+   "note": "Tests confirmed a low-ankle sprain after he was carted off in Week 13. He says he could have returned to that game and is day-to-day for Week 14 against Tennessee.",
+   "date": "2026-12-09",
+   "until": "2026-12-16"
   },
   {
    "name": "Michael Penix Jr.",
