@@ -546,6 +546,19 @@ tr.me td { background: rgba(56, 200, 245, .08); }
 @media (prefers-reduced-transparency: reduce) {
   .card, .tile, .top, .tabs, .modal-card { backdrop-filter: none; -webkit-backdrop-filter: none; background-color: #1d2639; }
 }
+
+/* Trade deadline countdown */
+.dl-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line-hi, var(--line)); background: var(--accent-soft); --dl: var(--accent); box-shadow: inset 4px 0 0 var(--dl); }
+.dl-bar[data-state="soon"] { --dl: var(--mid); background: var(--mid-soft); border-color: var(--mid); }
+.dl-bar[data-state="hot"] { --dl: var(--bad); background: var(--bad-soft); border-color: var(--bad); animation: dlpulse 1.4s ease-in-out infinite; }
+.dl-bar[data-state="closed"] { --dl: var(--bad); background: var(--surface); border-color: var(--line); }
+.dl-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dl-k { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--dl); }
+.dl-when { font-size: 12px; color: var(--muted); }
+.dl-clock { font-family: var(--mono); font-size: 26px; line-height: 1; font-weight: 700; letter-spacing: -.01em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+@keyframes dlpulse { 0%, 100% { box-shadow: inset 4px 0 0 var(--dl), 0 0 0 0 rgba(255, 90, 95, .0); } 50% { box-shadow: inset 4px 0 0 var(--dl), 0 0 18px 2px rgba(255, 90, 95, .35); } }
+@media (prefers-reduced-motion: reduce) { .dl-bar[data-state="hot"] { animation: none; } }
 .top { padding-top: calc(12px + env(safe-area-inset-top)); padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right)); }
 </style>
 </head>
@@ -3393,16 +3406,36 @@ function subtabGroups() {
 }
 /* Trade deadline: a live countdown shown on the trade tabs. */
 const TRADE_DEADLINE = Date.parse('2026-12-02T12:00:00-05:00');
+/* Trades close at the deadline and reopen once Week 17 is over (Monday night, Jan 4 2027), so the bar counts to whichever comes next. */
+const TRADE_REOPEN = Date.parse('2027-01-05T00:00:00-05:00');
+const dlWhen = t => new Date(t).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York', timeZoneName: 'short' });
+function dlPhase() {
+  const n = Date.now();
+  return n < TRADE_DEADLINE ? 'open' : n < TRADE_REOPEN ? 'closed' : 'done';
+}
 function deadlineBar() {
-  return '<div class="dl-bar"><span class="muted small">Trade deadline · ' + esc(new Date(TRADE_DEADLINE).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York', timeZoneName: 'short' })) + '</span> <b id="dl-clock"></b></div>';
+  setTimeout(tickDeadline, 0);
+  const ph = dlPhase();
+  const k = ph === 'open' ? 'Trade deadline' : ph === 'closed' ? 'Trades reopen' : 'Trades are open';
+  const when = ph === 'open' ? dlWhen(TRADE_DEADLINE) : ph === 'closed' ? 'After Week 17 · deadline passed ' + new Date(TRADE_DEADLINE).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : 'Reopened ' + dlWhen(TRADE_REOPEN);
+  return '<div class="dl-bar" id="dl-bar" role="timer"><div class="dl-l"><span class="dl-k" id="dl-k">' + k + '</span><span class="dl-when" id="dl-when">' + esc(when) + '</span></div><b id="dl-clock" class="dl-clock"></b></div>';
 }
 function tickDeadline() {
-  const el = document.getElementById('dl-clock');
+  const el = document.getElementById('dl-clock'), bar = document.getElementById('dl-bar');
   if (!el) return;
-  const ms = TRADE_DEADLINE - Date.now();
-  if (ms <= 0) { el.textContent = 'passed'; return; }
-  const s = Math.floor(ms / 1000), hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
-  el.textContent = hh + 'h ' + String(mm).padStart(2, '0') + 'm ' + String(ss).padStart(2, '0') + 's';
+  const ph = dlPhase(), target = ph === 'open' ? TRADE_DEADLINE : TRADE_REOPEN;
+  const k = document.getElementById('dl-k'), w = document.getElementById('dl-when');
+  if (ph === 'done') { el.textContent = 'Open'; if (bar) bar.dataset.state = 'ok'; return; }
+  const ms = target - Date.now();
+  const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), hh = Math.floor((s % 86400) / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
+  const p2 = n => String(n).padStart(2, '0');
+  el.textContent = (d ? d + 'd ' : '') + p2(hh) + ':' + p2(mm) + ':' + p2(ss);
+  if (ph === 'closed') {
+    if (bar) bar.dataset.state = 'closed';
+    if (k && k.textContent !== 'Trades reopen') { k.textContent = 'Trades reopen'; if (w) w.textContent = 'After Week 17 · deadline passed ' + new Date(TRADE_DEADLINE).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }); }
+    return;
+  }
+  if (bar) bar.dataset.state = ms < 3600e3 ? 'hot' : ms < 86400e3 ? 'soon' : 'ok';
 }
 setInterval(tickDeadline, 1000);
 
