@@ -581,14 +581,18 @@ function scoutNav(sm) {
 }
 
 /* Scouting sub-page: this season's NFL rookies ranked by PPR points per game. */
-function ppgView() {
+function ppgView(m) {
   const chips = scoutNav('ppg');
+  /* Who owns each rookie in the active league; anyone not on a roster is a free agent. */
+  const own = new Map();
+  if (m) m.teams.forEach(t => t.players.forEach(p => own.set(nk(p.name), t)));
+  const ownCell = r => { if (!m) return ''; const t = own.get(nk(r.n)); return t ? '<td class="small' + (t.id === m.lg.myTeamId ? ' pos-d' : '') + '">' + esc(t.abbrev || t.name) + '</td>' : '<td class="small muted">FA</td>'; };
   const P = typeof ROOKIE_PPG !== 'undefined' && ROOKIE_PPG && ROOKIE_PPG.players ? ROOKIE_PPG : null;
   const body = P && P.players.length
-    ? '<table class="roster"><thead><tr><th>#</th><th>Player</th><th>Pos</th><th>G</th><th>PPR</th><th>PPG</th></tr></thead><tbody>' +
+    ? '<table class="roster"><thead><tr><th>#</th><th>Player</th><th>Pos</th>' + (m ? '<th>Owner</th>' : '') + '<th>G</th><th>PPR</th><th>PPG</th></tr></thead><tbody>' +
       P.players.map((r, i) => {
         const low = r.tg > 0 && r.g / r.tg < 0.35;
-        return '<tr class="' + (low ? 'lowgp' : '') + '" title="' + (low ? 'Played in ' + r.g + ' of ' + r.tg + ' team games (under 35%)' : '') + '"><td class="num">' + (i + 1) + '</td><td>' + esc(r.n) + ' <span class="muted small">' + esc(r.team) + '</span></td><td>' + esc(r.pos) + '</td><td>' + r.g + (r.tg ? ' <span class="muted small">/ ' + r.tg + '</span>' : '') + '</td><td>' + r.t.toFixed(1) + '</td><td><b>' + r.ppg.toFixed(1) + '</b></td></tr>';
+        return '<tr class="' + (low ? 'lowgp' : '') + '" title="' + (low ? 'Played in ' + r.g + ' of ' + r.tg + ' team games (under 35%)' : '') + '"><td class="num">' + (i + 1) + '</td><td>' + esc(r.n) + ' <span class="muted small">' + esc(r.team) + '</span></td><td>' + esc(r.pos) + '</td>' + ownCell(r) + '<td>' + r.g + (r.tg ? ' <span class="muted small">/ ' + r.tg + '</span>' : '') + '</td><td>' + r.t.toFixed(1) + '</td><td><b>' + r.ppg.toFixed(1) + '</b></td></tr>';
       }).join('') +
       '</tbody></table>'
     : '<p class="muted small">Rookie points appear after the next data refresh.</p>';
@@ -628,7 +632,7 @@ function lineupView(m) {
 }
 
 function viewScout() {
-  if (ui.scoutMode === 'ppg') return ppgView();
+  if (ui.scoutMode === 'ppg') return ppgView(model());
   if (ui.scoutMode === 'lineup') return lineupView(model());
   const act = S.leagues[S.active];
   const lg = act && act.type === 'dynasty' ? act : S.order.map(id => S.leagues[id]).find(l => l.type === 'dynasty');
