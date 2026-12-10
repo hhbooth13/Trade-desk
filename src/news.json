@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "items": [
   {
    "name": "De'Von Achane",
@@ -33,8 +33,8 @@
    "espn": "3917792",
    "redraft": 0.5,
    "dynasty": 0.88,
-   "note": "Released by the Colts and went unclaimed on waivers, so he is a free agent with no starting job lined up.",
-   "date": "2026-11-24",
+   "note": "After the Colts released him, he signed with Atlanta's practice squad. With Michael Penix Jr. on IR he is now Andy Dalton's backup, not a starter.",
+   "date": "2026-12-10",
    "until": "2027-01-10"
   },
   {
@@ -76,11 +76,11 @@
   {
    "name": "Michael Penix Jr.",
    "espn": "4360423",
-   "redraft": 0.5,
+   "redraft": 0.15,
    "dynasty": 0.97,
-   "note": "Hurt his left (throwing) shoulder in Week 13 and is ruled out for Week 14. He is getting more opinions and the Falcons gave no timeline, so Andy Dalton starts for now.",
-   "date": "2026-12-08",
-   "until": "2026-12-28"
+   "note": "The Falcons moved him to injured reserve with his left (throwing) shoulder injury, so he misses at least four games, covering the fantasy playoffs. Andy Dalton starts in his place.",
+   "date": "2026-12-10",
+   "until": "2027-01-10"
   },
   {
    "name": "Jadarian Price",
@@ -117,6 +117,33 @@
    "note": "The Patriots put him on injured reserve with a hamstring injury, so he misses at least four games and most of the fantasy playoffs.",
    "date": "2026-12-08",
    "until": "2027-01-10"
+  },
+  {
+   "name": "David Montgomery",
+   "espn": "4035538",
+   "redraft": 0.01,
+   "dynasty": 0.95,
+   "note": "The Texans put him on injured reserve with a foot injury that ends his season. He turns 30 next year, which adds some doubt about 2027.",
+   "date": "2026-12-10",
+   "until": "2027-02-15"
+  },
+  {
+   "name": "Woody Marks",
+   "espn": "4429059",
+   "redraft": 1.15,
+   "dynasty": 1.03,
+   "note": "Becomes Houston's lead running back with David Montgomery out for the season. He handled the job earlier this year but produced modest numbers, and the remaining schedule is tough.",
+   "date": "2026-12-10",
+   "until": "2027-01-10"
+  },
+  {
+   "name": "Malik Washington",
+   "espn": "4569603",
+   "redraft": 0.01,
+   "dynasty": 0.97,
+   "note": "Tore his ACL against the Jets and is on injured reserve for the rest of the season. A late-season tear could cut into the start of 2027.",
+   "date": "2026-12-10",
+   "until": "2027-02-15"
   }
  ]
 }
