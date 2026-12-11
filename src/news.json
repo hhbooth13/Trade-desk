@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "items": [
   {
    "name": "De'Von Achane",
@@ -67,10 +67,10 @@
   {
    "name": "Jahmyr Gibbs",
    "espn": "4429795",
-   "redraft": 0.96,
+   "redraft": 0.9,
    "dynasty": 1.0,
-   "note": "Tests confirmed a low-ankle sprain after he was carted off in Week 13. He says he could have returned to that game and is day-to-day for Week 14 against Tennessee.",
-   "date": "2026-12-09",
+   "note": "Low-ankle sprain from Week 13. He sat out practice Wednesday and Thursday, so his status for Week 14 against Tennessee is uncertain.",
+   "date": "2026-12-11",
    "until": "2026-12-16"
   },
   {
@@ -143,6 +143,15 @@
    "dynasty": 0.97,
    "note": "Tore his ACL against the Jets and is on injured reserve for the rest of the season. A late-season tear could cut into the start of 2027.",
    "date": "2026-12-10",
+   "until": "2027-02-15"
+  },
+  {
+   "name": "Tyreek Hill",
+   "espn": "3116406",
+   "redraft": 0.01,
+   "dynasty": 0.85,
+   "note": "The NFL suspended the free-agent receiver for the rest of the 2026 season under the personal conduct policy. He can sign with a team but can't play until 2027, when he'll be 33.",
+   "date": "2026-12-11",
    "until": "2027-02-15"
   }
  ]
