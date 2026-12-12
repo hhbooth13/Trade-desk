@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "items": [
   {
    "name": "De'Von Achane",
@@ -67,10 +67,10 @@
   {
    "name": "Jahmyr Gibbs",
    "espn": "4429795",
-   "redraft": 0.9,
+   "redraft": 0.95,
    "dynasty": 1.0,
-   "note": "Low-ankle sprain from Week 13. He sat out practice Wednesday and Thursday, so his status for Week 14 against Tennessee is uncertain.",
-   "date": "2026-12-11",
+   "note": "Low-ankle sprain from Week 13. He returned to practice Friday and Dan Campbell said he has a chance to play Sunday against Tennessee.",
+   "date": "2026-12-12",
    "until": "2026-12-16"
   },
   {
@@ -153,6 +153,15 @@
    "note": "The NFL suspended the free-agent receiver for the rest of the 2026 season under the personal conduct policy. He can sign with a team but can't play until 2027, when he'll be 33.",
    "date": "2026-12-11",
    "until": "2027-02-15"
+  },
+  {
+   "name": "Quinshon Judkins",
+   "espn": "4685702",
+   "redraft": 0.92,
+   "dynasty": 1.0,
+   "note": "Entered the concussion protocol after Week 13 and has been ruled out for Sunday against Atlanta. Dylan Sampson and Raheim Sanders should handle the backfield while he's out.",
+   "date": "2026-12-12",
+   "until": "2026-12-27"
   }
  ]
 }
