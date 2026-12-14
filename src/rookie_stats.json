@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-13",
+ "asOf": "2026-12-14",
  "season": 2026,
  "players": {
   "Jeremiah Smith": {
@@ -973,27 +973,6 @@
    "wt": 190,
    "cls": "Sr"
   },
-  "Julian Sayin": {
-   "espn": "5079712",
-   "stats": "2,007 yds · 19 TD · 4 INT",
-   "career": [
-    [
-     2024,
-     "84 yds · 1 TD · 0 INT"
-    ],
-    [
-     2025,
-     "3,610 yds · 32 TD · 8 INT"
-    ],
-    [
-     2026,
-     "2,007 yds · 19 TD · 4 INT"
-    ]
-   ],
-   "ht": "6'1\"",
-   "wt": 214,
-   "cls": "Jr"
-  },
   "LaNorris Sellers": {
    "espn": "4875127",
    "stats": "2,312 yds · 18 TD · 8 INT · 777 rush yds · 8 rush TD",
@@ -1068,27 +1047,6 @@
    "ht": "5'10\"",
    "wt": 185,
    "cls": "Sr"
-  },
-  "Fluff Bothwell": {
-   "espn": "5220197",
-   "stats": "152 car · 778 yds · 4 TD · 23 rec",
-   "career": [
-    [
-     2024,
-     "111 car · 832 yds · 13 TD"
-    ],
-    [
-     2025,
-     "142 car · 677 yds · 6 TD"
-    ],
-    [
-     2026,
-     "152 car · 778 yds · 4 TD · 23 rec"
-    ]
-   ],
-   "ht": "5'10\"",
-   "wt": 230,
-   "cls": "Jr"
   },
   "A'Marion Peterson": {
    "espn": "4918111",
