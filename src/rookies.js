@@ -1,11 +1,13 @@
-/* ---------- 2027 rookie board (1QB dynasty), as of Dec 7, 2026 ----------
-   Order leans on rankings from the past week only (TheBigBoard 1QB and Mel Kiper, both Dec 4),
+/* ---------- 2027 rookie board (1QB dynasty), as of Dec 14, 2026 ----------
+   Order leans on rankings from the past two weeks (TheBigBoard 1QB Dec 11, SI top 50 Dec 8, Mel Kiper Dec 4),
    adjusted for 1QB scoring and 2026 production.
    Size, class and 2026 stats come from ESPN's college player pages. Notes are our own summaries. */
-const ROOKIE_ASOF = 'Dec 7, 2026';
+const ROOKIE_ASOF = 'Dec 14, 2026';
 const ROOKIE_SOURCES = [
   ['TheBigBoard 1QB rookie rankings', 'https://www.thebigboard.gg/dynasty/rookie-rankings-2027'],
   ['Mel Kiper 2027 Big Board (ESPN)', 'https://www.espn.com/nfl/draft2027/story/_/id/50182998/2027-nfl-draft-rankings-kiper-big-board-top-prospects'],
+  ['SI 2027 top 50 prospects (Dec 8)', 'https://www.si.com/nfl/2027-nfl-draft-top-50-prospects-after-college-football-regular-season'],
+  ['PFN draft declarations tracker', 'https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations'],
   ['ESPN college stats', 'https://www.espn.com/college-football/'],
   ['Wikipedia birth dates', 'https://en.wikipedia.org/']
 ];
@@ -20,13 +22,13 @@ const ROOKIES = [
   ['Ahmad Hardy', 'RB', 'Missouri', '5\'10"', 210, 'Jr', 'Round 2', '13 car · 49 yds (returned Nov 1)', '2025 All-American who led the SEC in rushing. Missed most of 2026 recovering from a gunshot wound to the leg. Elite talent with medical questions.', '2005-12-19'],
   ['Nate Frazier', 'RB', 'Georgia', '5\'10"', 205, 'Jr', 'Round 1–2', '100 car · 570 yds · 11 TD (5.7 ypc)', 'Explosive with projected sub-4.4 speed. Shares work in Georgia\'s backfield, and catching passes is the question.', '2005-09-26'],
   ['Kewan Lacy', 'RB', 'Ole Miss', '5\'11"', 205, 'Jr', 'Round 1–2', '78 car · 388 yds · 5 TD', 'RB1 talent in preseason, but a dislocated shoulder and other injuries limited his 2026. Value pick if healthy.', '2006-07-06'],
-  ['Trey\'Dez Green', 'TE', 'LSU', '6\'7"', 237, 'Jr', 'Round 1–2', '41 rec · 478 yds · 3 TD', 'Former basketball player and a matchup nightmare. Still raw as a blocker and route runner.', '2006-02-18'],
-  ['Ryan Coleman-Williams', 'WR', 'Alabama', '6\'0"', 184, 'Jr', 'Round 1', '34 rec · 509 yds · 5 TD', 'NFL-ready speed and route running. His 184-lb frame and a quieter 2026 are the knocks.', '2007-02-09'],
+  ['Trey\'Dez Green', 'TE', 'LSU', '6\'7"', 237, 'Jr', 'Round 1–2', '41 rec · 478 yds · 3 TD', 'Former basketball player and a matchup nightmare. Declared for the draft on Dec. 11. Still raw as a blocker and route runner.', '2006-02-18'],
+  ['Ryan Coleman-Williams', 'WR', 'Alabama', '6\'0"', 184, 'Jr', 'Round 1', '34 rec · 509 yds · 5 TD', 'NFL-ready speed and route running. Declared for the draft on Dec. 7. His 184-lb frame and a quieter 2026 are the knocks.', '2007-02-09'],
   ['Mark Fletcher Jr.', 'RB', 'Miami', '6\'2"', 225, 'Sr', 'Round 2', '131 car · 600 yds · 13 TD', 'Workhorse who ran for 507 yards in Miami\'s 2025 playoff run. Powerful goal-line back.', '2004-10-17'],
   ['Jamari Johnson', 'TE', 'Oregon', '6\'5"', 255, 'Sr', 'Round 1', '37 rec · 444 yds · 3 TD', 'Top TE on most boards, with first-round athleticism. Oregon\'s QB injury hurt his numbers.', ''],
   ['Isaac Brown', 'RB', 'Louisville', '5\'9"', 190, 'Jr', 'Round 2', '120 car · 834 yds · 8 TD (7.0 ypc) · 19 rec', 'Big-play back who catches passes. One of the most efficient runners in the class.', '2005-03-02'],
   ['Darian Mensah', 'QB', 'Miami', '6\'3"', 205, 'Jr', 'Round 1', '3,317 yds · 29 TD · 4 INT · 75% comp', 'The most efficient passer in the class. Gives you little as a runner.', '2005-01-25'],
-  ['Drew Mestemaker', 'QB', 'Oklahoma State', '6\'3"', 215, 'So', 'Top 10', '3,533 yds · 30 TD · 11 INT · 4 rush TD', 'Kiper\'s QB1 and a volume passer. In 1QB, QBs slide, so he\'s a value from the late 2nd round on.', ''],
+  ['Drew Mestemaker', 'QB', 'Oklahoma State', '6\'3"', 215, 'So', 'Top 10', '3,533 yds · 30 TD · 11 INT · 4 rush TD', 'Kiper\'s QB1 and a volume passer who declared on Dec. 12. In 1QB, QBs slide, so he\'s a value from the late 2nd round on.', ''],
   ['Jahiem White', 'RB', 'North Texas', '5\'7"', 190, 'Sr', 'Day 3', '204 car · 1,366 yds · 16 TD · 38 rec', 'Among the nation\'s rushing leaders and a real receiver. Size and Day 3 NFL capital are the risks.', '2005-04-19'],
   ['Mario Craver', 'WR', 'Texas A&M', '5\'9"', 180, 'Jr', 'Round 2', '43 rec · 438 yds · 3 TD', 'Elite speed in a small frame. Gadget and deep-ball weapon.', '2006-01-09'],
   ['Hollywood Smothers', 'RB', 'Texas', '5\'11"', 193, 'Sr', 'Round 3', '69 car · 283 yds · 2 TD', 'Speed back in a crowded Texas backfield. His NFL landing spot will matter.', '2005-02-03'],
@@ -51,14 +53,12 @@ const ROOKIES = [
   ['Amare Thomas', 'WR', 'Houston', '6\'0"', 205, 'Sr', 'Round 2–3', '59 rec · 853 yds · 10 TD', 'Top-70 player on PFN\'s board. A reliable touchdown-scoring receiver.', '2005-11-18'],
   ['Wayshawn Parker', 'RB', 'Utah', '5\'10"', 205, 'Jr', 'Day 2–3', '125 car · 765 yds · 9 TD · 29 rec', 'Efficient (6.1 ypc) with a real receiving role. Rising.', ''],
   ['Makhi Hughes', 'RB', 'Houston', '6\'0"', 210, 'Sr', 'Day 3', '163 car · 870 yds · 8 TD', 'Was a 1,400-yard back at Tulane, and productive again at Houston.', ''],
-  ['Junior Sherrill', 'WR', 'Vanderbilt', '5\'11"', 200, 'Sr', 'Day 2–3', '69 rec · 996 yds · 5 TD', 'Productive all-around receiver who keeps climbing NFL boards.', '2005-06-24'],
+  ['Junior Sherrill', 'WR', 'Vanderbilt', '5\'11"', 200, 'Sr', 'Day 2–3', '69 rec · 996 yds · 5 TD', 'Productive all-around receiver who keeps climbing NFL boards. Declared on Dec. 1.', '2005-06-24'],
   ['Cayden Lee', 'WR', 'Missouri', '5\'11"', 180, 'Sr', 'Day 3', '71 rec · 940 yds · 5 TD', 'High-volume possession receiver.', '2004-11-17'],
   ['Anthony Evans III', 'WR', 'Mississippi State', '5\'11"', 190, 'Sr', 'Day 3', '73 rec · 929 yds · 6 TD', 'Volume slot receiver and returner.', '2005-06-20'],
-  ['Julian Sayin', 'QB', 'Ohio State', '6\'1"', 214, 'Jr', 'Round 1', '2,007 yds · 19 TD · 4 INT (10.5 ypa)', 'Accurate pocket passer throwing to Smith. A better NFL prospect than fantasy QB.', '2005-07-22'],
   ['LaNorris Sellers', 'QB', 'South Carolina', '6\'3"', 238, 'Jr', 'Round 2–3', '2,187 yds · 17 TD · 661 rush yds · 7 rush TD', 'The best rushing QB in the class, which matters for fantasy. Passing is inconsistent.', '2005-06-23'],
-  ['Austin Simmons', 'QB', 'Missouri', '6\'4"', 220, 'Sr', 'Round 1', '2,693 yds · 25 TD · 4 INT', 'A top-15 player on PFN\'s board with a big arm. Not a runner.', '2005-11-08'],
+  ['Austin Simmons', 'QB', 'Missouri', '6\'4"', 220, 'Sr', 'Round 1', '2,693 yds · 25 TD · 4 INT', 'Big-armed passer who declared on Dec. 7. SI ranks him No. 14 overall. Not a runner.', '2005-11-08'],
   ['Isaiah Sategna III', 'WR', 'Oklahoma', '5\'10"', 185, 'Sr', 'Day 3', '56 rec · 722 yds · 5 TD', 'Speedy slot receiver and return man.', '2003-07-11'],
-  ['Fluff Bothwell', 'RB', 'Mississippi State', '5\'10"', 230, 'Jr', 'Day 3', '134 car · 649 yds · 3 TD · 20 rec', 'Thick, tackle-breaking back. A sleeper.', ''],
   ['A\'Marion Peterson', 'RB', 'UTSA', '6\'0"', 215, 'Jr', 'Day 3', '83 car · 689 yds · 16 TD (8.3 ypc)', 'Absurd efficiency and touchdown rate. Late-round dart throw.', ''],
   ['Eric Singleton Jr.', 'WR', 'Florida', '5\'10"', 184, 'Sr', 'Round 2–3', '21 rec · 226 yds · 0 TD', 'Speedy flanker whose production dropped in 2026.', '2005-08-28'],
   ['Luke Reynolds', 'TE', 'Virginia Tech', '6\'4"', 250, 'Jr', 'Day 3', '67 rec · 633 yds · 6 TD', 'High-volume receiving TE. Worth a late stash.', ''],

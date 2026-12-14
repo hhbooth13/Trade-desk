@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-14",
  "items": [
   {
    "name": "De'Von Achane",
@@ -67,11 +67,11 @@
   {
    "name": "Jahmyr Gibbs",
    "espn": "4429795",
-   "redraft": 0.95,
+   "redraft": 0.9,
    "dynasty": 1.0,
-   "note": "Low-ankle sprain from Week 13. He returned to practice Friday and Dan Campbell said he has a chance to play Sunday against Tennessee.",
-   "date": "2026-12-12",
-   "until": "2026-12-16"
+   "note": "Sat out Week 14 against Tennessee with a low-ankle sprain while Isiah Pacheco and Sione Vaki split the work. His Week 15 status depends on how practice goes this week.",
+   "date": "2026-12-14",
+   "until": "2026-12-23"
   },
   {
    "name": "Michael Penix Jr.",
@@ -159,9 +159,18 @@
    "espn": "4685702",
    "redraft": 0.92,
    "dynasty": 1.0,
-   "note": "Entered the concussion protocol after Week 13 and has been ruled out for Sunday against Atlanta. Dylan Sampson and Raheim Sanders should handle the backfield while he's out.",
-   "date": "2026-12-12",
+   "note": "Missed Week 14 against Atlanta while in the concussion protocol, and Raheim Sanders ran well in his place. He has to clear the protocol before returning.",
+   "date": "2026-12-14",
    "until": "2026-12-27"
+  },
+  {
+   "name": "Tucker Kraft",
+   "espn": "4572680",
+   "redraft": 0.35,
+   "dynasty": 1.0,
+   "note": "Carted off with a left knee injury against Buffalo on Sunday night. Matt LaFleur said it isn't an ACL or a long-term injury, but with four games left it could end his season.",
+   "date": "2026-12-14",
+   "until": "2027-01-10"
   }
  ]
 }
