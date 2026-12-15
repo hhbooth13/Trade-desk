@@ -143,15 +143,24 @@ function lineup(players, slots, key) {
   return { starters, used, value };
 }
 
-function analyzeTeam(t, slots) {
+function analyzeTeam(t, slots, dyn) {
   const lu = lineup(t.players, slots);
   t.lineup = lu;
   t.starterValue = lu.value;
   t.totalValue = t.players.reduce((a, p) => a + p.value, 0);
   t.pos = {}; t.depth = {};
   SKILL.forEach(p => { t.pos[p] = 0; t.depth[p] = 0; });
-  lu.starters.forEach(s => { if (s.p && t.pos[s.p.pos] !== undefined) t.pos[s.p.pos] += s.p.value; });
-  t.players.forEach(p => { if (!lu.used.has(p.id) && t.depth[p.pos] !== undefined) t.depth[p.pos] += p.value; });
+  /* Position strength is judged on the whole roster. In dynasty, IR players count at full value because they will be healthy,
+     and the best two bench players at a spot add half their value, so a team stacked at RB is not called thin there
+     just because its best backs are hurt or sitting on the bench. */
+  const hp = dyn ? t.players.map(p => Object.assign({}, p, { slot: p.slot === 21 ? 20 : p.slot, value: p.est ? p.value : (p.fcValue || p.value) })) : t.players;
+  const hl = dyn ? lineup(hp, slots) : lu;
+  hl.starters.forEach(s => { if (s.p && t.pos[s.p.pos] !== undefined) t.pos[s.p.pos] += s.p.value; });
+  hp.forEach(p => { if (!hl.used.has(p.id) && t.depth[p.pos] !== undefined) t.depth[p.pos] += p.value; });
+  if (dyn) SKILL.forEach(pos => {
+    const bench = hp.filter(p => p.pos === pos && !hl.used.has(p.id)).map(p => p.value).sort((x, y) => y - x);
+    t.pos[pos] += 0.5 * ((bench[0] || 0) + (bench[1] || 0));
+  });
   // Players on the roster per skill position, and the starter slots each position fills.
   // A position is only "deep" if there is a player behind its starters.
   const SLOT_IDX = { QB: 0, RB: 2, WR: 4, TE: 6 };
@@ -220,7 +229,7 @@ function buildModel(lg, vs) {
   const picks = lg.type === 'dynasty' ? draftPicks(Object.assign({}, lg, { pickOwners: Object.assign({}, baked.pickOwners, lg.pickOwners || {}) }), vs, teams) : [];
   const byId = new Map(teams.map(t => [t.id, t]));
   picks.forEach(p => { const t = byId.get(p.owner); if (t) t.picks.push(p); });
-  teams.forEach(t => { analyzeTeam(t, lg.slots); t.pickValue = t.picks.reduce((a, p) => a + p.value, 0); t.totalValue += t.pickValue; });
+  teams.forEach(t => { analyzeTeam(t, lg.slots, lg.type === 'dynasty'); t.pickValue = t.picks.reduce((a, p) => a + p.value, 0); t.totalValue += t.pickValue; });
   rankTeams(teams);
   const players = new Map();
   teams.forEach(t => t.players.concat(t.picks).forEach(p => players.set(p.id, p)));
