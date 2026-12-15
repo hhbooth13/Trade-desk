@@ -419,12 +419,10 @@ function changesCard(m) {
     const fits = m.teams.filter(t => t.id !== me.id && t.needs.includes(p.pos) && !seenB.has(p.id + ':' + t.id));
     if (fits.length) items.push({ k: 'block', html: '<b>' + esc(p.name) + '</b> is on your block and ' + fits.length + ' team' + (fits.length > 1 ? 's need' : ' needs') + ' a ' + p.pos + ': ' + fits.slice(0, 4).map(t => esc(t.abbrev || t.name)).join(', ') });
   });
-  /* first visit or quiet: show the month's biggest movers on your roster instead */
+  /* nothing new (or everything marked seen): the card goes away until something changes */
+  if (!items.length) return '';
   let body;
-  if (!items.length) {
-    const tr = me.players.filter(p => p.trend).sort((a, b) => Math.abs(b.trend) - Math.abs(a.trend)).slice(0, 3);
-    body = '<p class="small muted" style="margin:0 0 6px">Nothing new since you last checked.' + (tr.length ? ' Biggest 30-day moves on your roster:' : '') + '</p>' + tr.map(p => '<div class="chg ' + (p.trend > 0 ? 'up' : 'down') + '"><b>' + esc(p.name) + '</b> <span class="' + (p.trend > 0 ? 'pos-d' : 'neg-d') + '">' + (p.trend > 0 ? '+' : '−') + fmt(Math.abs(p.trend)) + '</span> this month</div>').join('');
-  } else {
+  {
     const icon = { up: '▲', down: '▼', news: '!', trade: '⇄', block: '★' };
     body = items.slice(0, 10).map(x => '<div class="chg ' + x.k + '"' + (x.id ? ' data-act="player" data-id="' + esc(x.id) + '"' : '') + '><i>' + icon[x.k] + '</i><span>' + x.html + '</span></div>').join('');
   }

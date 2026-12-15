@@ -327,7 +327,7 @@ function viewIdeas(m) {
       '<div class="arrow" aria-hidden="true">⇄</div><div><div class="side-k">You get</div>' + x.get.map(p => playerLine(p, { dyn: m.lg.type === 'dynasty' })).join('') + '<div class="side-v">' + fmt(x.ra) + '</div></div></div>' +
       '<div class="impact"><span class="' + (x.dMe >= 0 ? 'pos-d' : 'neg-d') + '">Your starters ' + sgn(x.dMe) + '</span><span class="' + (x.dT >= 0 ? 'pos-d' : 'neg-d') + '">Theirs ' + sgn(x.dT) + '</span></div>' +
       '<ul class="why">' + ideaReasons(x, me, n).map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
-      '<button class="btn ghost" data-act="openIdea" data-i="' + i + '">Open in calculator</button></article>';
+      '<div class="idea-btns"><button class="btn ghost" data-act="openIdea" data-i="' + i + '">Open in calculator</button>' + (isSaved(m, x.give.map(p => p.id), x.get.map(p => p.id)) ? '<button class="btn ghost" disabled>Saved \u2713</button>' : '<button class="btn ghost" data-act="saveIdea" data-i="' + i + '">Save for later</button>') + '</div></article>';
   }).join('');
   ui._ideas = list;
   const sel = (act, val, items) => '<select data-act="' + act + '" aria-label="' + act + '">' + items.map(o => '<option value="' + o[0] + '"' + ((val || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>';
@@ -401,7 +401,7 @@ function viewCalc(m) {
       const dB = lineup(swapPlayers(tB.players, pb, A.filter(p => SKILL.includes(p.pos))), m.lg.slots).value - tB.starterValue;
       verdict += '<div class="impact big"><span class="' + (dA >= 0 ? 'pos-d' : 'neg-d') + '">' + teamName(tA) + ' starters ' + sgn(dA) + '</span><span class="' + (dB >= 0 ? 'pos-d' : 'neg-d') + '">' + teamName(tB) + ' starters ' + sgn(dB) + '</span></div>';
     }
-    verdict += '<div class="v-actions"><button class="btn" data-act="shareTrade">Share trade</button><button class="btn ghost" data-act="swapSides">Swap sides</button><button class="btn ghost" data-act="clearCalc">Clear</button></div></section>';
+    verdict += '<div class="v-actions"><button class="btn" data-act="shareTrade">Share trade</button>' + (isSaved(m, c.a, c.b) ? '<button class="btn ghost" disabled>Saved \u2713</button>' : '<button class="btn ghost" data-act="saveCalc">Save for later</button>') + '<button class="btn ghost" data-act="swapSides">Swap sides</button><button class="btn ghost" data-act="clearCalc">Clear</button></div></section>';
   } else if (B.length && tA) {
     const target = f.tb, ex = new Set(c.b);
     const pk = findPackages(tA.players.concat(tA.picks), B.map(p => p.value), m.lg.slots, tA.starterValue, ex);
@@ -695,6 +695,48 @@ function subtabGroups() {
 }
 /* Trade deadline: a live countdown shown on the trade tabs. */
 const TRADE_DEADLINE = Date.parse('2026-12-02T12:00:00-05:00');
+/* ----- Saved trades: kept per league so a trade can be looked at again later ----- */
+const svKey = (a, b) => a.slice().sort().join(',') + '|' + b.slice().sort().join(',');
+function savedList(lg) { return lg && Array.isArray(lg.savedTrades) ? lg.savedTrades : []; }
+function saveTrade(m, a, b, aTeam, bTeam) {
+  const lg = m.lg;
+  const A = a.map(id => asset(m, id)).filter(Boolean), B = b.map(id => asset(m, id)).filter(Boolean);
+  if (!A.length || !B.length) return false;
+  const list = savedList(lg).slice();
+  if (list.some(x => svKey(x.a.map(q => q.id), x.b.map(q => q.id)) === svKey(a, b))) return false;
+  const f = fairness(A, B);
+  const brief = p => ({ id: p.id, name: p.name, pos: p.pos || '' });
+  list.unshift({ id: 'sv' + Date.now().toString(36), ts: Date.now(), a: A.map(brief), b: B.map(brief), aTeam: aTeam == null ? null : +aTeam, bTeam: bTeam == null ? null : +bTeam, pct: f.pct });
+  lg.savedTrades = list.slice(0, 40);
+  save([lg.id]);
+  return true;
+}
+function isSaved(m, a, b) { return savedList(m.lg).some(x => svKey(x.a.map(q => q.id), x.b.map(q => q.id)) === svKey(a, b)); }
+function savedCard(m) {
+  const list = savedList(m.lg);
+  if (!list.length) return '';
+  const open = !!ui.savedOpen;
+  const me = m.lg.myTeamId;
+  const names = (arr, now) => arr.map((q, i) => esc(q.name) + (now[i] ? '' : ' <span class="muted">(gone)</span>')).join(', ');
+  const rows = open ? list.map(x => {
+    const NA = x.a.map(q => asset(m, q.id)), NB = x.b.map(q => asset(m, q.id));
+    const A = NA.filter(Boolean), B = NB.filter(Boolean);
+    const f = A.length && B.length ? fairness(A, B) : null;
+    const tA = m.byId.get(x.aTeam), tB = m.byId.get(x.bTeam);
+    const mine = x.aTeam === me;
+    const who = (t, you) => you ? 'You give' : (t ? teamName(t) + ' gives' : 'Gives');
+    const fair = pc => Math.abs(pc) < 0.05 ? 'even' : (pc > 0 ? (mine ? 'favors you' : 'favors side A') : (mine ? 'favors them' : 'favors side B')) + ' ' + Math.abs(Math.round(pc * 100)) + '%';
+    const changed = NA.some(q => !q) || NB.some(q => !q);
+    return '<div class="sv-row"><div class="sv-top"><b>' + (tB && mine ? 'With ' + teamName(tB) : 'Saved trade') + '</b><span class="muted small">' + new Date(x.ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</span></div>' +
+      '<div class="small"><span class="muted">' + who(tA, mine) + ':</span> ' + names(x.a, NA) + '</div>' +
+      '<div class="small"><span class="muted">' + (mine ? 'You get' : who(tB, false)) + ':</span> ' + names(x.b, NB) + '</div>' +
+      '<div class="small muted">When saved: ' + fair(x.pct) + (f ? ' · Now: ' + fair(f.pct) : '') + '</div>' +
+      (changed ? '<div class="small neg-d">A player here is no longer in the league data, so the numbers may be off.</div>' : '') +
+      '<div class="v-actions"><button class="btn ghost" data-act="svOpen" data-id="' + esc(x.id) + '">Open</button><button class="btn ghost danger" data-act="svDel" data-id="' + esc(x.id) + '">Delete</button></div></div>';
+  }).join('') : '';
+  return '<section class="card sv"><button class="sv-head" data-act="svToggle" aria-expanded="' + open + '"><b>Saved trades</b><span class="chip-n">' + list.length + '</span><span class="muted">' + (open ? '▴' : '▾') + '</span></button>' + rows + '</section>';
+}
+
 /* Trades close at the deadline and reopen once Week 17 is over (Monday night, Jan 4 2027), so the bar counts to whichever comes next. */
 const TRADE_REOPEN = Date.parse('2027-01-05T00:00:00-05:00');
 const dlWhen = t => new Date(t).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York', timeZoneName: 'short' });
@@ -740,6 +782,7 @@ function render() {
   } catch (e) { html = '<section class="card"><h2>Something went wrong</h2><p>' + esc(e.message) + '</p><p>Try syncing the league again.</p></section>'; }
   if (v === 'team' && m && (ui.teamSection || 'roster') === 'roster' && (ui.teamView == null || +ui.teamView === m.lg.myTeamId)) { try { html = changesCard(m) + html; } catch (e) {} }
   if (m && v === 'team' && (ui.teamSection || 'roster') === 'roster' && (ui.teamView == null || +ui.teamView === m.lg.myTeamId)) { try { html = wxWatch(m) + html; } catch (e) {} }
+  if ((v === 'ideas' || v === 'calc') && m) { try { html = savedCard(m) + html; } catch (e) {} }
   if (v === 'ideas' || v === 'calc') html = deadlineBar() + html;
   setTimeout(tickDeadline, 0);
   if (v === 'calc' && ui.sharedNote) { html = '<div class="banner">' + esc(ui.sharedNote) + '</div>' + html; ui.sharedNote = null; }
@@ -810,6 +853,11 @@ document.addEventListener('click', async e => {
   else if (act === 'rm') { const s = el.dataset.side; c[s] = c[s].filter(x => x !== el.dataset.id); render(); }
   else if (act === 'swapSides') { ui.calc = { a: c.b, b: c.a, aTeam: c.bTeam, bTeam: c.aTeam }; render(); }
   else if (act === 'clearCalc') { ui.calc = { a: [], b: [], aTeam: c.aTeam, bTeam: null }; render(); }
+  else if (act === 'saveIdea') { const x = ui._ideas[+el.dataset.i]; if (x && saveTrade(m, x.give.map(p => p.id), x.get.map(p => p.id), m.lg.myTeamId, x.team.id)) ui.savedOpen = true; render(); }
+  else if (act === 'saveCalc') { if (saveTrade(m, c.a, c.b, c.aTeam, c.bTeam)) ui.savedOpen = true; render(); }
+  else if (act === 'svToggle') { ui.savedOpen = !ui.savedOpen; render(); }
+  else if (act === 'svDel') { m.lg.savedTrades = savedList(m.lg).filter(x => x.id !== el.dataset.id); save([m.lg.id]); render(); }
+  else if (act === 'svOpen') { const x = savedList(m.lg).find(q => q.id === el.dataset.id); if (x) { ui.calc = { a: x.a.map(q => q.id).filter(id => asset(m, id)), b: x.b.map(q => q.id).filter(id => asset(m, id)), aTeam: x.aTeam, bTeam: x.bTeam }; go('calc'); } }
   else if (act === 'openIdea') { const x = ui._ideas[+el.dataset.i]; ui.calc = { a: x.give.map(p => p.id), b: x.get.map(p => p.id), aTeam: m.lg.myTeamId, bTeam: x.team.id }; go('calc'); }
   else if (act === 'usePkg') { const x = ui._pkgs[+el.dataset.i]; c.a = x.give.map(p => p.id); render(); }
   else if (act === 'setTarget') { ui.ideaShop = null; ui.ideaTarget = el.dataset.id; ui.search = { side: null, q: '' }; render(); }

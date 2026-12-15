@@ -552,6 +552,17 @@ tr.me td { background: rgba(56, 200, 245, .08); }
 
 @keyframes dlpulse { 0%, 100% { box-shadow: inset 4px 0 0 var(--dl), 0 0 0 0 rgba(255, 90, 95, .0); } 50% { box-shadow: inset 4px 0 0 var(--dl), 0 0 18px 2px rgba(255, 90, 95, .35); } }
 @media (prefers-reduced-motion: reduce) { .dl-bar[data-state="hot"] { animation: none; } }
+
+/* Saved trades */
+.idea-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.idea-btns .btn { margin-top: 0; }
+.sv { padding: 0; overflow: hidden; margin-bottom: 12px; }
+.sv-head { display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 14px; background: none; border: 0; color: var(--ink); font: inherit; cursor: pointer; text-align: left; }
+.sv-head .muted { margin-left: auto; }
+.chip-n { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 1px 8px; font-size: 12px; font-weight: 700; }
+.sv-row { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-top: 1px solid var(--line); }
+.sv-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.sv-row .v-actions { margin-top: 8px; }
 </style>
 </head>
 <body>
