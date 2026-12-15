@@ -187,8 +187,9 @@ function offseasonPlan(m, team) {
 /* Rookie mock draft: linear order, teams take the best player on the board, nudged toward needs. */
 /* How badly a team needs a position, from -1 (stacked there) to +1 (weakest in the league), used so mock drafts follow roster holes. */
 function mockNeed(t, pos, n) {
-  if (!t || !t.rank || t.rank[pos] == null) return 0;
-  let x = n > 1 ? 2 * (t.rank[pos] - 1) / (n - 1) - 1 : 0;
+  const rk = t && (t.rankH && t.rankH[pos] != null ? t.rankH[pos] : t.rank && t.rank[pos]);
+  if (!t || rk == null) return 0;
+  let x = n > 1 ? 2 * (rk - 1) / (n - 1) - 1 : 0;
   if (t.count && t.need && t.count[pos] < t.need[pos]) x += 0.5;
   if (t.count && t.need && t.count[pos] > t.need[pos] && t.spare && t.spare[pos]) x -= 0.3;
   return Math.max(-1, Math.min(1, x));

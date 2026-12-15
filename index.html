@@ -742,17 +742,22 @@ function analyzeTeam(t, slots, dyn) {
   t.totalValue = t.players.reduce((a, p) => a + p.value, 0);
   t.pos = {}; t.depth = {};
   SKILL.forEach(p => { t.pos[p] = 0; t.depth[p] = 0; });
-  /* Position strength is judged on the whole roster. In dynasty, IR players count at full value because they will be healthy,
-     and the best two bench players at a spot add half their value, so a team stacked at RB is not called thin there
-     just because its best backs are hurt or sitting on the bench. */
-  const hp = dyn ? t.players.map(p => Object.assign({}, p, { slot: p.slot === 21 ? 20 : p.slot, value: p.est ? p.value : (p.fcValue || p.value) })) : t.players;
-  const hl = dyn ? lineup(hp, slots) : lu;
-  hl.starters.forEach(s => { if (s.p && t.pos[s.p.pos] !== undefined) t.pos[s.p.pos] += s.p.value; });
-  hp.forEach(p => { if (!hl.used.has(p.id) && t.depth[p.pos] !== undefined) t.depth[p.pos] += p.value; });
-  if (dyn) SKILL.forEach(pos => {
-    const bench = hp.filter(p => p.pos === pos && !hl.used.has(p.id)).map(p => p.value).sort((x, y) => y - x);
-    t.pos[pos] += 0.5 * ((bench[0] || 0) + (bench[1] || 0));
-  });
+  lu.starters.forEach(s => { if (s.p && t.pos[s.p.pos] !== undefined) t.pos[s.p.pos] += s.p.value; });
+  t.players.forEach(p => { if (!lu.used.has(p.id) && t.depth[p.pos] !== undefined) t.depth[p.pos] += p.value; });
+  /* Draft view: whole-roster strength for dynasty rookie drafts. IR players count at full value because they will be healthy,
+     and the best two bench players at a spot add half their value. Trades keep using the current-lineup numbers above,
+     since what a hurt player is worth in a trade depends on whether you are trying to win now. */
+  t.posH = {};
+  SKILL.forEach(pos => { t.posH[pos] = 0; });
+  if (dyn) {
+    const hp = t.players.map(p => Object.assign({}, p, { slot: p.slot === 21 ? 20 : p.slot, value: p.est ? p.value : (p.fcValue || p.value) }));
+    const hl = lineup(hp, slots);
+    hl.starters.forEach(s => { if (s.p && t.posH[s.p.pos] !== undefined) t.posH[s.p.pos] += s.p.value; });
+    SKILL.forEach(pos => {
+      const bench = hp.filter(p => p.pos === pos && !hl.used.has(p.id)).map(p => p.value).sort((x, y) => y - x);
+      t.posH[pos] += 0.5 * ((bench[0] || 0) + (bench[1] || 0));
+    });
+  } else SKILL.forEach(pos => { t.posH[pos] = t.pos[pos]; });
   // Players on the roster per skill position, and the starter slots each position fills.
   // A position is only "deep" if there is a player behind its starters.
   const SLOT_IDX = { QB: 0, RB: 2, WR: 4, TE: 6 };
@@ -778,10 +783,14 @@ function rankTeams(teams) {
   SKILL.forEach(p => { metrics[p] = t => t.pos[p]; metrics['d' + p] = t => t.depth[p]; });
   const ranks = {};
   for (const k in metrics) ranks[k] = rankBy(metrics[k]);
+  const ranksH = {};
+  SKILL.forEach(p => { ranksH[p] = rankBy(t => t.posH ? t.posH[p] : t.pos[p]); });
   const n = teams.length;
   teams.forEach(t => {
     t.rank = {};
     for (const k in ranks) t.rank[k] = ranks[k].get(t.id);
+    t.rankH = {};
+    SKILL.forEach(p => { t.rankH[p] = ranksH[p].get(t.id); });
     t.needs = SKILL.filter(p => t.rank[p] > Math.ceil(n * 0.6));
     // Deep only with a backup behind the starters: trading your only QB is not a surplus move.
     t.surplus = SKILL.filter(p => !t.needs.includes(p) && t.count[p] > t.need[p] && t.spare[p] &&
@@ -1539,8 +1548,9 @@ function offseasonPlan(m, team) {
 /* Rookie mock draft: linear order, teams take the best player on the board, nudged toward needs. */
 /* How badly a team needs a position, from -1 (stacked there) to +1 (weakest in the league), used so mock drafts follow roster holes. */
 function mockNeed(t, pos, n) {
-  if (!t || !t.rank || t.rank[pos] == null) return 0;
-  let x = n > 1 ? 2 * (t.rank[pos] - 1) / (n - 1) - 1 : 0;
+  const rk = t && (t.rankH && t.rankH[pos] != null ? t.rankH[pos] : t.rank && t.rank[pos]);
+  if (!t || rk == null) return 0;
+  let x = n > 1 ? 2 * (rk - 1) / (n - 1) - 1 : 0;
   if (t.count && t.need && t.count[pos] < t.need[pos]) x += 0.5;
   if (t.count && t.need && t.count[pos] > t.need[pos] && t.spare && t.spare[pos]) x -= 0.3;
   return Math.max(-1, Math.min(1, x));
