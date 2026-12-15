@@ -1528,6 +1528,14 @@ function offseasonPlan(m, team) {
 }
 
 /* Rookie mock draft: linear order, teams take the best player on the board, nudged toward needs. */
+/* How badly a team needs a position, from -1 (stacked there) to +1 (weakest in the league), used so mock drafts follow roster holes. */
+function mockNeed(t, pos, n) {
+  if (!t || !t.rank || t.rank[pos] == null) return 0;
+  let x = n > 1 ? 2 * (t.rank[pos] - 1) / (n - 1) - 1 : 0;
+  if (t.count && t.need && t.count[pos] < t.need[pos]) x += 0.5;
+  if (t.count && t.need && t.count[pos] > t.need[pos] && t.spare && t.spare[pos]) x -= 0.3;
+  return Math.max(-1, Math.min(1, x));
+}
 function mockDraft(m, consensus, mine, opts) {
   opts = opts || {};
   const n = m.teams.length;
@@ -1544,11 +1552,13 @@ function mockDraft(m, consensus, mine, opts) {
     const t = m.byId.get(pk.owner);
     const isMe = pk.owner === m.lg.myTeamId;
     let best = null, bestScore = -1;
-    left.forEach(r => {
+    /* The 1.01 owner has said Jeremiah Smith is his pick, so he is locked in there. */
+    if (!out.length && !isMe) best = left.find(r => r[0] === 'Jeremiah Smith') || null;
+    if (!best) left.forEach(r => {
       const rk = isMe ? rankM.get(r[0]) : rankC.get(r[0]);
       let v = 1000 * Math.exp(-rk / 16);
       if (!isMe) {
-        if (t && t.needs.includes(r[1])) v += 45;
+        v *= 1 + (out.length < 3 ? 0.1 : 0.3) * mockNeed(t, r[1], n);
         if (one && r[1] === 'QB' && !(t && t.needs.includes('QB'))) v *= 0.85;
         if (opts.random) v *= 0.92 + rnd() * 0.16;
       }
