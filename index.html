@@ -1576,8 +1576,9 @@ function mockDraft(m, consensus, mine, opts) {
     if (!best) left.forEach(r => {
       const rk = isMe ? rankM.get(r[0]) : rankC.get(r[0]);
       let v = 1000 * Math.exp(-rk / 16);
+      /* Everyone, including you, leans toward positions the roster is thin at; your own board still sets the order. */
+      v *= 1 + (out.length < 3 ? 0.1 : 0.3) * mockNeed(t, r[1], n);
       if (!isMe) {
-        v *= 1 + (out.length < 3 ? 0.1 : 0.3) * mockNeed(t, r[1], n);
         if (one && r[1] === 'QB' && !(t && t.needs.includes('QB'))) v *= 0.85;
         if (opts.random) v *= 0.92 + rnd() * 0.16;
       }
