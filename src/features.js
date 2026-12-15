@@ -205,6 +205,7 @@ function mockDraft(m, consensus, mine, opts) {
   let s = opts.seed || 1;
   const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const out = [];
+  const got = new Map(); /* positions each team has already taken in this mock, so a team doesn't keep drafting the same spot */
   const one = m.lg.qbs !== 2;
   picks.forEach(pk => {
     const t = m.byId.get(pk.owner);
@@ -217,6 +218,7 @@ function mockDraft(m, consensus, mine, opts) {
       let v = 1000 * Math.exp(-rk / 16);
       /* Everyone, including you, leans toward positions the roster is thin at; your own board still sets the order. */
       v *= 1 + (out.length < 3 ? 0.1 : 0.3) * mockNeed(t, r[1], n);
+      v *= Math.pow(0.6, (got.get(pk.owner) || {})[r[1]] || 0);
       if (!isMe) {
         if (one && r[1] === 'QB' && !(t && t.needs.includes('QB'))) v *= 0.85;
         if (opts.random) v *= 0.92 + rnd() * 0.16;
@@ -225,6 +227,7 @@ function mockDraft(m, consensus, mine, opts) {
     });
     if (!best) return;
     left.splice(left.indexOf(best), 1);
+    { const g = got.get(pk.owner) || {}; g[best[1]] = (g[best[1]] || 0) + 1; got.set(pk.owner, g); }
     out.push({ pick: pk, team: t, r: best, mine: isMe, reach: (isMe ? rankM : rankC).get(best[0]) - out.length });
   });
   return { year, out };
