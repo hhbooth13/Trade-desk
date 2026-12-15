@@ -1,12 +1,10 @@
 /* ---------- 2027 rookie board (1QB dynasty), as of Dec 14, 2026 ----------
-   Order leans on rankings from the past two weeks (TheBigBoard 1QB Dec 11, SI top 50 Dec 8, Mel Kiper Dec 4),
-   adjusted for 1QB scoring and 2026 production.
+   Order follows TheBigBoard's 1QB rookie rankings (Dec 14), adjusted for 2026 production. NFL draft boards are not used,
+   because where a player goes in the real draft doesn't predict fantasy value.
    Size, class and 2026 stats come from ESPN's college player pages. Notes are our own summaries. */
 const ROOKIE_ASOF = 'Dec 14, 2026';
 const ROOKIE_SOURCES = [
   ['TheBigBoard 1QB rookie rankings', 'https://www.thebigboard.gg/dynasty/rookie-rankings-2027'],
-  ['Mel Kiper 2027 Big Board (ESPN)', 'https://www.espn.com/nfl/draft2027/story/_/id/50182998/2027-nfl-draft-rankings-kiper-big-board-top-prospects'],
-  ['SI 2027 top 50 prospects (Dec 8)', 'https://www.si.com/nfl/2027-nfl-draft-top-50-prospects-after-college-football-regular-season'],
   ['PFN draft declarations tracker', 'https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations'],
   ['ESPN college stats', 'https://www.espn.com/college-football/'],
   ['Wikipedia birth dates', 'https://en.wikipedia.org/']

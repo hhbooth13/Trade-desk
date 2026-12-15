@@ -214,11 +214,11 @@ function openProspect(name) {
   d.innerHTML = '<div class="modal-card sheet wide" role="dialog" aria-modal="true" aria-labelledby="prh">' +
     '<div class="sheet-head"><span class="av lg" style="background:var(--' + pos.toLowerCase() + ')" aria-hidden="true">' + esc(initials(nm)) + '</span><div><h3 id="prh">' + esc(nm) + '</h3><div class="pl-meta">' + posChip(pos) + '<span>' + esc(school) + '</span><span>' + esc(cls) + '</span><span>' + esc(ht) + ', ' + wt + ' lbs</span></div>' +
     '<div class="small muted">' + (ag.est ? '~' : '') + 'Age ' + ag.now.toFixed(1) + ' · ' + ag.draft.toFixed(1) + ' on draft day' + (ag.est ? ' (estimated)' : '') + '</div></div><button class="x sheet-x" id="pClose" aria-label="Close">×</button></div>' +
-    '<div class="kv">' + kv('Our board', '#' + cons) + (myRank ? kv('Your board', '#' + myRank) : '') + kv('NFL draft', esc(nfl)) + kv('Your league', pickTxt) + kv('Mock draft', mockTxt) + kv('Dynasty boards', avgTxt(br.dyn)) + kv('NFL boards', avgTxt(br.nfl)) + '</div>' +
+    '<div class="kv">' + kv('Our board', '#' + cons) + (myRank ? kv('Your board', '#' + myRank) : '') + kv('Your league', pickTxt) + kv('Mock draft', mockTxt) + kv('TheBigBoard 1QB', avgTxt(br.dyn)) + '</div>' +
     '<h3 class="mt">Scouting note</h3><p class="pr-note" style="color:var(--ink)">' + esc(note) + '</p>' +
     '<h3 class="mt">College stats</h3>' + (career ? '<table class="roster"><tbody>' + career.slice().reverse().map(([y, t]) => '<tr><td class="slot">' + y + '</td><td>' + esc(t) + '</td></tr>').join('') + '</tbody></table>' : '<p class="small">' + esc(stats) + ' <span class="muted">(2026)</span></p>') +
     '<h3 class="mt">Big boards</h3>' + (br.rows.length ? '' : '<p class="small muted">No analyst board has been updated in the last 7 days, so none are shown.</p>') + '<table class="roster boards"><tbody>' + br.rows.map(x => '<tr><td><a href="' + esc(x.b.url) + '" target="_blank" rel="noopener">' + esc(x.b.name) + '</a><div class="small muted">' + (x.b.type === 'nfl' ? 'NFL draft · all positions' : 'Dynasty rookies') + ' · ' + when(x.b.date + 'T12:00:00') + '</div></td><td class="num">' + (x.rank ? '#' + x.rank : '<span class="muted small">not in top ' + x.b.depth + '</span>') + '</td></tr>').join('') + '</tbody></table>' +
-    '<p class="small muted">NFL boards rank every position, so their numbers run higher than rookie-only fantasy boards.</p></div>';
+    '</div>';
   d.hidden = false;
   const close = () => { d.hidden = true; };
   $('#pClose').onclick = close;
