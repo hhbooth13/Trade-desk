@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-14",
+ "asOf": "2026-12-15",
  "season": 2026,
  "players": [
   {
@@ -150,10 +150,10 @@
    "n": "Germie Bernard",
    "pos": "WR",
    "team": "PIT",
-   "g": 12,
-   "tg": 12,
-   "t": 85.9,
-   "ppg": 7.2
+   "g": 13,
+   "tg": 13,
+   "t": 91.5,
+   "ppg": 7.0
   },
   {
    "n": "Jalon Daniels",
@@ -174,21 +174,21 @@
    "ppg": 6.3
   },
   {
+   "n": "Josh Cameron",
+   "pos": "WR",
+   "team": "JAX",
+   "g": 13,
+   "tg": 13,
+   "t": 80.6,
+   "ppg": 6.2
+  },
+  {
    "n": "Jadarian Price",
    "pos": "RB",
    "team": "SEA",
    "g": 8,
    "tg": 13,
    "t": 47.3,
-   "ppg": 5.9
-  },
-  {
-   "n": "Josh Cameron",
-   "pos": "WR",
-   "team": "JAX",
-   "g": 12,
-   "tg": 12,
-   "t": 70.7,
    "ppg": 5.9
   },
   {
@@ -285,10 +285,10 @@
    "n": "Nate Boerkircher",
    "pos": "TE",
    "team": "JAX",
-   "g": 12,
-   "tg": 12,
-   "t": 41.9,
-   "ppg": 3.5
+   "g": 13,
+   "tg": 13,
+   "t": 44.6,
+   "ppg": 3.4
   },
   {
    "n": "Marlin Klein",
@@ -507,15 +507,6 @@
    "ppg": 1.1
   },
   {
-   "n": "Tanner Koziol",
-   "pos": "TE",
-   "team": "JAX",
-   "g": 10,
-   "tg": 12,
-   "t": 10.9,
-   "ppg": 1.1
-  },
-  {
    "n": "Elijah Sarratt",
    "pos": "WR",
    "team": "BAL",
@@ -534,12 +525,30 @@
    "ppg": 1.0
   },
   {
+   "n": "Tanner Koziol",
+   "pos": "TE",
+   "team": "JAX",
+   "g": 11,
+   "tg": 13,
+   "t": 10.9,
+   "ppg": 1.0
+  },
+  {
    "n": "CJ Daniels",
    "pos": "WR",
    "team": "LAR",
    "g": 7,
    "tg": 13,
    "t": 6.2,
+   "ppg": 0.9
+  },
+  {
+   "n": "Greg Desrosiers Jr.",
+   "pos": "RB",
+   "team": "LAC",
+   "g": 4,
+   "tg": 13,
+   "t": 3.7,
    "ppg": 0.9
   },
   {
@@ -565,7 +574,7 @@
    "pos": "WR",
    "team": "JAX",
    "g": 3,
-   "tg": 12,
+   "tg": 13,
    "t": 2.1,
    "ppg": 0.7
   },
@@ -727,7 +736,7 @@
    "pos": "RB",
    "team": "PIT",
    "g": 1,
-   "tg": 12,
+   "tg": 13,
    "t": 0.0,
    "ppg": 0.0
   },
@@ -736,7 +745,7 @@
    "pos": "WR",
    "team": "PIT",
    "g": 8,
-   "tg": 12,
+   "tg": 13,
    "t": 0.0,
    "ppg": 0.0
   },
