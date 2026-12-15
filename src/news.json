@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "items": [
   {
    "name": "De'Von Achane",
@@ -60,17 +60,17 @@
    "espn": "4241985",
    "redraft": 1.0,
    "dynasty": 0.95,
-   "note": "Signed a one-year deal with Jacksonville after Denver waived him. He could see early work while Bhayshul Tuten is hurt, but his long-term role is unclear.",
-   "date": "2026-12-09",
+   "note": "Now in Jacksonville after Denver waived him. He ran for a touchdown against Pittsburgh on Monday night while sharing the work with Bhayshul Tuten, who is back from his foot and ankle injuries.",
+   "date": "2026-12-15",
    "until": "2026-12-28"
   },
   {
    "name": "Jahmyr Gibbs",
    "espn": "4429795",
-   "redraft": 0.9,
+   "redraft": 0.95,
    "dynasty": 1.0,
-   "note": "Sat out Week 14 against Tennessee with a low-ankle sprain while Isiah Pacheco and Sione Vaki split the work. His Week 15 status depends on how practice goes this week.",
-   "date": "2026-12-14",
+   "note": "Sat out Week 14 with an ankle sprain, but FOX's Jay Glazer reported the Lions are optimistic he'll play in Week 15 at Minnesota. Watch this week's practice reports.",
+   "date": "2026-12-15",
    "until": "2026-12-23"
   },
   {
@@ -159,18 +159,36 @@
    "espn": "4685702",
    "redraft": 0.92,
    "dynasty": 1.0,
-   "note": "Missed Week 14 against Atlanta while in the concussion protocol, and Raheim Sanders ran well in his place. He has to clear the protocol before returning.",
-   "date": "2026-12-14",
+   "note": "Still in the concussion protocol as of Monday, and Todd Monken said it's too early to know about Week 15 against the Giants. Raheim Sanders ran well in his place in Week 14.",
+   "date": "2026-12-15",
    "until": "2026-12-27"
   },
   {
    "name": "Tucker Kraft",
    "espn": "4572680",
-   "redraft": 0.35,
+   "redraft": 0.01,
    "dynasty": 1.0,
-   "note": "Carted off with a left knee injury against Buffalo on Sunday night. Matt LaFleur said it isn't an ACL or a long-term injury, but with four games left it could end his season.",
-   "date": "2026-12-14",
-   "until": "2027-01-10"
+   "note": "Tore the MCL in his left knee against Buffalo, and Matt LaFleur expects him to need season-ending surgery. NFL Network puts recovery at about four to six months, which should have him back for 2027.",
+   "date": "2026-12-15",
+   "until": "2027-02-15"
+  },
+  {
+   "name": "Trevor Lawrence",
+   "espn": "4360310",
+   "redraft": 0.85,
+   "dynasty": 1.0,
+   "note": "Entered the concussion protocol after Monday night's win over Pittsburgh. The Jaguars play Houston on Sunday, so he has a short week to get cleared.",
+   "date": "2026-12-15",
+   "until": "2026-12-27"
+  },
+  {
+   "name": "Davante Adams",
+   "espn": "16800",
+   "redraft": 0.5,
+   "dynasty": 1.0,
+   "note": "Still on injured reserve with a hamstring injury. Sean McVay doesn't expect him to practice this week, so he should miss Week 15 and isn't certain for Week 16.",
+   "date": "2026-12-15",
+   "until": "2027-01-03"
   }
  ]
 }
