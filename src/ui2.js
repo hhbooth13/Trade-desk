@@ -382,12 +382,13 @@ function openSharedTrade(code) {
 }
 
 /* ======================= 2. What changed ======================= */
+const newsKey = n => n.name + '|' + n.date + '|' + String(n.note || '').slice(0, 40);
 function seenSnapshot(m) {
   const vals = {};
   m.teams.forEach(t => t.players.concat(t.picks || []).forEach(p => { vals[p.id] = p.value; }));
   const me = m.byId.get(m.lg.myTeamId);
   const blockKeys = []; (blockOf(m.lg).sell || []).forEach(id => { const p = m.players.get(id); if (p) m.teams.forEach(t => { if (me && t.id !== me.id && t.needs.includes(p.pos)) blockKeys.push(id + ':' + t.id); }); });
-  return { t: Date.now(), block: blockKeys, vals, trades: tradeGrades(m).map(g => g.rows.map(r => r.got.map(p => p.id).join('+')).join('|')), rank: me ? me.rank.starter : null, total: me ? me.totalValue : null };
+  return { t: Date.now(), news: ((NEWS && NEWS.items) || []).map(newsKey), block: blockKeys, vals, trades: tradeGrades(m).map(g => g.rows.map(r => r.got.map(p => p.id).join('+')).join('|')), rank: me ? me.rank.starter : null, total: me ? me.totalValue : null };
 }
 function changesCard(m) {
   const lg = S.leagues[m.lg.id] || m.lg;
@@ -401,7 +402,8 @@ function changesCard(m) {
   moves.sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 5).forEach(x => items.push({ k: x.d > 0 ? 'up' : 'down', html: '<b>' + esc(x.p.name) + '</b> ' + (x.d > 0 ? 'rose' : 'fell') + ' <b class="' + (x.d > 0 ? 'pos-d' : 'neg-d') + '">' + (x.d > 0 ? '+' : '−') + fmt(Math.abs(x.d)) + '</b> to ' + fmt(x.p.value), id: x.p.id }));
   /* news on rostered players */
   const owners = new Map(); m.teams.forEach(t => t.players.forEach(p => owners.set(String(p.espn), t)));
-  ((NEWS && NEWS.items) || []).filter(n => n.date && new Date(n.date + 'T23:59:59').getTime() >= since - 864e5).forEach(n => {
+  const seenNews = Array.isArray(seen.news) ? new Set(seen.news) : null;
+  ((NEWS && NEWS.items) || []).filter(n => n.date && (seenNews ? !seenNews.has(newsKey(n)) : new Date(n.date + 'T23:59:59').getTime() >= since - 864e5)).forEach(n => {
     const t = owners.get(String(n.espn)); if (!t) return;
     items.push({ k: 'news', html: '<b>' + esc(n.name) + '</b> <span class="muted">(' + (t.id === me.id ? 'yours' : esc(t.abbrev || t.name)) + ')</span>: ' + esc(n.note), mine: t.id === me.id });
   });
