@@ -280,19 +280,19 @@ function viewTeam(m) {
   const t = m.byId.get(+tid) || m.teams[0];
   const isMe = t.id === m.lg.myTeamId;
   const maxPos = {};
-  SKILL.forEach(p => { maxPos[p] = Math.max(...m.teams.map(x => x.pos[p]), 1); });
+  SKILL.forEach(p => { maxPos[p] = Math.max(...m.teams.map(x => x.posH[p]), 1); });
   const avgPos = {};
-  SKILL.forEach(p => { avgPos[p] = m.teams.reduce((a, x) => a + x.pos[p], 0) / n; });
+  SKILL.forEach(p => { avgPos[p] = m.teams.reduce((a, x) => a + x.posH[p], 0) / n; });
   const tiles = [
     ['Starting lineup', ord(t.rank.starter) + ' of ' + n, fmt(t.starterValue) + ' value'],
     ['Whole roster', ord(t.rank.total) + ' of ' + n, fmt(t.totalValue) + ' value'],
     ['Record', t.w + '–' + t.l + (t.t ? '–' + t.t : ''), t.pf ? fmt(t.pf) + ' points for' : ''],
-    ['Needs', t.needs.length ? t.needs.join(', ') : 'None', t.needs.length ? 'Bottom third of the league' : 'No weak spots'],
+    ['Needs', t.needsH.length ? t.needsH.join(', ') : 'None', t.needsH.length ? 'Bottom third, counting bench and IR' : 'No weak spots'],
     ['Can spare', t.surplus.length ? t.surplus.join(', ') : 'Nothing extra', 'Strong or deep spots']
   ];
   const bars = SKILL.map(p => {
-    const w = Math.round(t.pos[p] / maxPos[p] * 100), a = Math.round(avgPos[p] / maxPos[p] * 100);
-    return '<div class="pbar"><div class="pbar-l">' + posChip(p) + rankChip(t.rank[p], n) + '</div><div class="pbar-track"><div class="pbar-fill ' + (t.needs.includes(p) ? 'bad' : t.surplus.includes(p) ? 'good' : '') + '" style="width:' + w + '%"></div><div class="pbar-avg" style="left:' + a + '%" title="League average"></div></div><div class="pbar-v">' + fmt(t.pos[p]) + '</div></div>';
+    const w = Math.round(t.posH[p] / maxPos[p] * 100), a = Math.round(avgPos[p] / maxPos[p] * 100);
+    return '<div class="pbar"><div class="pbar-l">' + posChip(p) + rankChip(t.rankH[p], n) + '</div><div class="pbar-track"><div class="pbar-fill ' + (t.needsH.includes(p) ? 'bad' : t.surplus.includes(p) ? 'good' : '') + '" style="width:' + w + '%"></div><div class="pbar-avg" style="left:' + a + '%" title="League average"></div></div><div class="pbar-v">' + fmt(t.pos[p]) + '</div></div>';
   }).join('');
   const vcell = p => '<button class="vbtn" data-act="editVal" data-id="' + esc(p.id) + '" title="Change this value">' + fmt(p.value) + '</button>';
   const starters = t.lineup.starters.map(s => '<tr><td class="slot">' + esc(SLOT_NAME[s.slot]) + '</td><td>' + (s.p ? playerLine(s.p, { dyn }) : '<span class="muted">Empty</span>') + '</td><td class="num">' + (s.p ? vcell(s.p) : '') + '</td></tr>').join('');
@@ -305,8 +305,19 @@ function viewTeam(m) {
     '<section class="card mt"><h3>Best lineup by trade value</h3><p class="muted small">Tap any value to change it. “est. value” marks players FantasyCalc doesn’t value, so the app estimated one.</p><table class="roster"><tbody>' + starters + '</tbody></table><h3 class="mt">Bench</h3><table class="roster"><tbody>' + bench + '</tbody></table></section>' +
     (isMe ? offseasonCard(m, t) : '<p class="mt"><button class="btn" data-act="tradeWith" data-id="' + t.id + '">Find trades with ' + teamName(t) + '</button></p>');
   const picksSec = dyn ? picksCard(m, t) : '<section class="card"><p class="muted">Draft picks show in dynasty leagues.</p></section>';
-  const valueSec = '<section class="card"><h3>Starter strength by position</h3><p class="muted small">Total trade value of the starters at each spot, ranked against the league. The tick mark is the league average.</p>' + bars + '</section>' + valueChart(m, t);
+  const valueSec = leagueValueCard(m, t) + '<section class="card mt"><h3>Starter strength by position</h3><p class="muted small">Total trade value of the starters at each spot, ranked against the league. The tick mark is the league average.</p>' + bars + '</section>' + valueChart(m, t);
   return header + secNav + (sec === 'picks' ? picksSec : sec === 'value' ? valueSec : rosterSec);
+}
+
+/* Every team's total roster value (players plus picks), ranked, so you can see where a team stands in the league. */
+function leagueValueCard(m, t) {
+  const rows = m.teams.slice().sort((a, b) => b.totalValue - a.totalValue);
+  const max = Math.max(...rows.map(x => x.totalValue), 1);
+  const rank = rows.findIndex(x => x.id === t.id) + 1;
+  const avg = rows.reduce((a, x) => a + x.totalValue, 0) / rows.length;
+  const diff = t.totalValue - avg;
+  return '<section class="card"><h3>Total team value</h3><p class="muted small">Whole roster' + (m.lg.type === 'dynasty' ? ' plus draft picks' : '') + ', ranked against the league. ' + esc(teamName(t)) + ' is <b>' + ord(rank) + ' of ' + rows.length + '</b>, ' + (diff >= 0 ? '<b class="pos-d">' + fmt(diff) + ' above</b>' : '<b class="neg-d">' + fmt(-diff) + ' below</b>') + ' the league average. Tap a team to open it.</p>' +
+    '<div class="lv">' + rows.map((x, i) => '<button class="lv-row' + (x.id === t.id ? ' me' : '') + '" data-act="openTeam" data-id="' + x.id + '"><span class="lv-n">' + (i + 1) + '</span><span class="lv-t">' + esc(teamName(x)) + '</span><span class="lv-bar"><i style="width:' + Math.round(x.totalValue / max * 100) + '%"></i></span><b class="lv-v">' + fmt(x.totalValue) + '</b></button>').join('') + '</div></section>';
 }
 
 function viewIdeas(m) {

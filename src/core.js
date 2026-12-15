@@ -200,6 +200,7 @@ function rankTeams(teams) {
     t.rankH = {};
     SKILL.forEach(p => { t.rankH[p] = ranksH[p].get(t.id); });
     t.needs = SKILL.filter(p => t.rank[p] > Math.ceil(n * 0.6));
+    t.needsH = SKILL.filter(p => t.rankH[p] > Math.ceil(n * 0.6));
     // Deep only with a backup behind the starters: trading your only QB is not a surplus move.
     t.surplus = SKILL.filter(p => !t.needs.includes(p) && t.count[p] > t.need[p] && t.spare[p] &&
       (t.rank[p] <= Math.ceil(n * 0.35) || (t.rank['d' + p] <= Math.ceil(n * 0.25) && t.depth[p] > 0)));

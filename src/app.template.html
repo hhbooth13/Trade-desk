@@ -563,6 +563,18 @@ tr.me td { background: rgba(56, 200, 245, .08); }
 .sv-row { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-top: 1px solid var(--line); }
 .sv-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .sv-row .v-actions { margin-top: 8px; }
+
+/* League total value ranking */
+.lv { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+.lv-row { display: grid; grid-template-columns: 22px minmax(0, 96px) minmax(0, 1fr) 56px; gap: 8px; align-items: center; width: 100%; padding: 8px 8px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.lv-row:hover { background: var(--surface2); }
+.lv-row.me { background: var(--accent-soft); border-color: var(--accent); }
+.lv-n { color: var(--muted); font-size: 12px; text-align: right; }
+.lv-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.lv-bar { height: 8px; border-radius: 99px; background: var(--surface2); overflow: hidden; }
+.lv-bar i { display: block; height: 100%; border-radius: 99px; background: var(--muted); }
+.lv-row.me .lv-bar i { background: var(--accent); }
+.lv-v { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; }
 </style>
 </head>
 <body>
