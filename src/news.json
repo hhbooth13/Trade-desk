@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "items": [
   {
    "name": "De'Von Achane",
@@ -67,10 +67,10 @@
   {
    "name": "Jahmyr Gibbs",
    "espn": "4429795",
-   "redraft": 0.95,
+   "redraft": 0.97,
    "dynasty": 1.0,
-   "note": "Sat out Week 14 with an ankle sprain, but FOX's Jay Glazer reported the Lions are optimistic he'll play in Week 15 at Minnesota. Watch this week's practice reports.",
-   "date": "2026-12-15",
+   "note": "Sat out Week 14 with an ankle sprain. Dan Campbell said he expects Gibbs to make it back for Sunday's game at Minnesota, though he still has to get through the week of practice.",
+   "date": "2026-12-16",
    "until": "2026-12-23"
   },
   {
@@ -112,11 +112,11 @@
   {
    "name": "A.J. Brown",
    "espn": "4047646",
-   "redraft": 0.5,
+   "redraft": 0.01,
    "dynasty": 1.0,
-   "note": "The Patriots put him on injured reserve with a hamstring injury, so he misses at least four games and most of the fantasy playoffs.",
-   "date": "2026-12-08",
-   "until": "2027-01-10"
+   "note": "His regular season is over. The Patriots used their last injured-reserve return spot on TreVeyon Henderson, so Brown (hamstring) could only come back for the NFL playoffs.",
+   "date": "2026-12-16",
+   "until": "2027-02-15"
   },
   {
    "name": "David Montgomery",
@@ -189,6 +189,33 @@
    "note": "Still on injured reserve with a hamstring injury. Sean McVay doesn't expect him to practice this week, so he should miss Week 15 and isn't certain for Week 16.",
    "date": "2026-12-15",
    "until": "2027-01-03"
+  },
+  {
+   "name": "Colston Loveland",
+   "espn": "4723086",
+   "redraft": 0.85,
+   "dynasty": 1.0,
+   "note": "Won't practice this week because of a sprained MCL, so he's set to miss Saturday's game at Buffalo, his third in a row. NFL Network's original estimate was two to four weeks, which makes Week 16 possible but not certain.",
+   "date": "2026-12-16",
+   "until": "2027-01-03"
+  },
+  {
+   "name": "Tyler Shough",
+   "espn": "4360689",
+   "redraft": 0.4,
+   "dynasty": 1.0,
+   "note": "Out for Week 15 with an AC joint injury in his throwing shoulder, and the Saints haven't said whether he'll play again this season. Spencer Rattler keeps starting in his place.",
+   "date": "2026-12-16",
+   "until": "2027-01-10"
+  },
+  {
+   "name": "TreVeyon Henderson",
+   "espn": "4432710",
+   "redraft": 1.0,
+   "dynasty": 1.0,
+   "note": "Back at practice after an illness that has kept him out since Week 7. The Patriots have 21 days to activate him from injured reserve, and it isn't settled whether he'll play Monday at Kansas City.",
+   "date": "2026-12-16",
+   "until": "2026-12-30"
   }
  ]
 }
