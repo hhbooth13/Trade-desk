@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "items": [
   {
    "name": "De'Von Achane",
@@ -69,8 +69,8 @@
    "espn": "4429795",
    "redraft": 0.97,
    "dynasty": 1.0,
-   "note": "Sat out Week 14 with an ankle sprain. Dan Campbell said he expects Gibbs to make it back for Sunday's game at Minnesota, though he still has to get through the week of practice.",
-   "date": "2026-12-16",
+   "note": "Limited in Wednesday's practice as he returns from the ankle sprain that cost him Week 14. Dan Campbell's plan is for him to play Sunday at Minnesota.",
+   "date": "2026-12-17",
    "until": "2026-12-23"
   },
   {
@@ -157,10 +157,10 @@
   {
    "name": "Quinshon Judkins",
    "espn": "4685702",
-   "redraft": 0.92,
+   "redraft": 0.8,
    "dynasty": 1.0,
-   "note": "Still in the concussion protocol as of Monday, and Todd Monken said it's too early to know about Week 15 against the Giants. Raheim Sanders ran well in his place in Week 14.",
-   "date": "2026-12-15",
+   "note": "Still in the concussion protocol and missed practice Wednesday. Todd Monken said it would be difficult for him to play against the Giants without practicing this week. Raheim Sanders and Dylan Sampson would share the work again.",
+   "date": "2026-12-17",
    "until": "2026-12-27"
   },
   {
@@ -177,8 +177,8 @@
    "espn": "4360310",
    "redraft": 0.85,
    "dynasty": 1.0,
-   "note": "Entered the concussion protocol after Monday night's win over Pittsburgh. The Jaguars play Houston on Sunday, so he has a short week to get cleared.",
-   "date": "2026-12-15",
+   "note": "Sat out Wednesday's practice while in the concussion protocol, though he attended meetings. Quinn Ewers would start Sunday against Houston if he isn't cleared.",
+   "date": "2026-12-17",
    "until": "2026-12-27"
   },
   {
@@ -186,8 +186,8 @@
    "espn": "16800",
    "redraft": 0.5,
    "dynasty": 1.0,
-   "note": "Still on injured reserve with a hamstring injury. Sean McVay doesn't expect him to practice this week, so he should miss Week 15 and isn't certain for Week 16.",
-   "date": "2026-12-15",
+   "note": "Still on injured reserve with a hamstring injury and out for Week 15. Sean McVay said \"maybe next week\" about a return, and the Rams haven't opened his practice window yet.",
+   "date": "2026-12-17",
    "until": "2027-01-03"
   },
   {
@@ -204,8 +204,8 @@
    "espn": "4360689",
    "redraft": 0.4,
    "dynasty": 1.0,
-   "note": "Out for Week 15 with an AC joint injury in his throwing shoulder, and the Saints haven't said whether he'll play again this season. Spencer Rattler keeps starting in his place.",
-   "date": "2026-12-16",
+   "note": "Out for Week 15 with an AC joint injury in his throwing shoulder. He says it's responding well and he's throwing at half speed, but he hasn't ruled out season-ending surgery. Spencer Rattler keeps starting.",
+   "date": "2026-12-17",
    "until": "2027-01-10"
   },
   {
@@ -216,6 +216,33 @@
    "note": "Back at practice after an illness that has kept him out since Week 7. The Patriots have 21 days to activate him from injured reserve, and it isn't settled whether he'll play Monday at Kansas City.",
    "date": "2026-12-16",
    "until": "2026-12-30"
+  },
+  {
+   "name": "Bucky Irving",
+   "espn": "4596448",
+   "redraft": 0.6,
+   "dynasty": 0.9,
+   "note": "The Buccaneers excused him from Wednesday's practice for personal reasons after he posted that he was closing a chapter. He is also dealing with an ankle injury. Neither he nor the team has announced a retirement, and his status for Sunday against New Orleans is unclear.",
+   "date": "2026-12-17",
+   "until": "2026-12-30"
+  },
+  {
+   "name": "Sean Tucker",
+   "espn": "4430871",
+   "redraft": 1.25,
+   "dynasty": 1.0,
+   "note": "Next in line for Tampa Bay's backfield if Bucky Irving doesn't play Sunday against the Saints, since Kenny Gainwell is on injured reserve. His dynasty value has already jumped.",
+   "date": "2026-12-17",
+   "until": "2026-12-30"
+  },
+  {
+   "name": "Denzel Boston",
+   "espn": "4832800",
+   "redraft": 0.85,
+   "dynasty": 1.0,
+   "note": "In the concussion protocol and did not practice Wednesday, so he still has to be cleared before Sunday's game against the Giants.",
+   "date": "2026-12-17",
+   "until": "2026-12-27"
   }
  ]
 }
