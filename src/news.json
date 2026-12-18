@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "items": [
   {
    "name": "De'Von Achane",
@@ -69,8 +69,8 @@
    "espn": "4429795",
    "redraft": 0.97,
    "dynasty": 1.0,
-   "note": "Limited in Wednesday's practice as he returns from the ankle sprain that cost him Week 14. Dan Campbell's plan is for him to play Sunday at Minnesota.",
-   "date": "2026-12-17",
+   "note": "Limited in practice Wednesday and Thursday as he comes back from the ankle sprain that cost him Week 14. He says the ankle feels about 90 to 95 percent and he's trending toward playing Sunday at Minnesota.",
+   "date": "2026-12-18",
    "until": "2026-12-23"
   },
   {
@@ -157,10 +157,10 @@
   {
    "name": "Quinshon Judkins",
    "espn": "4685702",
-   "redraft": 0.8,
+   "redraft": 0.7,
    "dynasty": 1.0,
-   "note": "Still in the concussion protocol and missed practice Wednesday. Todd Monken said it would be difficult for him to play against the Giants without practicing this week. Raheim Sanders and Dylan Sampson would share the work again.",
-   "date": "2026-12-17",
+   "note": "Missed his fifth straight practice Thursday and is still in the concussion protocol, so he is doubtful to play against the Giants. Raheim Sanders and Dylan Sampson would share the work again.",
+   "date": "2026-12-18",
    "until": "2026-12-27"
   },
   {
@@ -175,10 +175,10 @@
   {
    "name": "Trevor Lawrence",
    "espn": "4360310",
-   "redraft": 0.85,
+   "redraft": 0.75,
    "dynasty": 1.0,
-   "note": "Sat out Wednesday's practice while in the concussion protocol, though he attended meetings. Quinn Ewers would start Sunday against Houston if he isn't cleared.",
-   "date": "2026-12-17",
+   "note": "Missed practice again Thursday while in the concussion protocol, and he still has steps to clear before Sunday's game against Houston. Quinn Ewers would make his first Jaguars start if he can't go.",
+   "date": "2026-12-18",
    "until": "2026-12-27"
   },
   {
@@ -220,29 +220,47 @@
   {
    "name": "Bucky Irving",
    "espn": "4596448",
-   "redraft": 0.6,
-   "dynasty": 0.9,
-   "note": "The Buccaneers excused him from Wednesday's practice for personal reasons after he posted that he was closing a chapter. He is also dealing with an ankle injury. Neither he nor the team has announced a retirement, and his status for Sunday against New Orleans is unclear.",
-   "date": "2026-12-17",
-   "until": "2026-12-30"
+   "redraft": 0.3,
+   "dynasty": 0.85,
+   "note": "Missed practice again Thursday and said in an Instagram livestream that he is \"not a football player no more.\" Todd Bowles hasn't confirmed a retirement and calls it a personal matter, but he isn't expected to play Sunday against New Orleans.",
+   "date": "2026-12-18",
+   "until": "2027-01-03"
   },
   {
    "name": "Sean Tucker",
    "espn": "4430871",
-   "redraft": 1.25,
+   "redraft": 1.35,
    "dynasty": 1.0,
-   "note": "Next in line for Tampa Bay's backfield if Bucky Irving doesn't play Sunday against the Saints, since Kenny Gainwell is on injured reserve. His dynasty value has already jumped.",
-   "date": "2026-12-17",
-   "until": "2026-12-30"
+   "note": "On track to lead Tampa Bay's backfield Sunday against the Saints with Bucky Irving away from the team and Kenny Gainwell on injured reserve. His dynasty value has already jumped.",
+   "date": "2026-12-18",
+   "until": "2027-01-03"
   },
   {
    "name": "Denzel Boston",
    "espn": "4832800",
+   "redraft": 0.75,
+   "dynasty": 1.0,
+   "note": "Missed practice again Thursday with a concussion and a quad injury, so his availability for Sunday's game against the Giants is in doubt.",
+   "date": "2026-12-18",
+   "until": "2026-12-27"
+  },
+  {
+   "name": "Mike Evans",
+   "espn": "16737",
+   "redraft": 0.5,
+   "dynasty": 0.95,
+   "note": "Hurt his left Achilles in Thursday's win over the Chargers and didn't return, after already battling tendinitis in the right one. Kyle Shanahan said they'll wait and see, and Prime Video reported he could miss a couple of weeks.",
+   "date": "2026-12-18",
+   "until": "2027-01-10"
+  },
+  {
+   "name": "Deebo Samuel Sr.",
+   "espn": "3126486",
    "redraft": 0.85,
    "dynasty": 1.0,
-   "note": "In the concussion protocol and did not practice Wednesday, so he still has to be cleared before Sunday's game against the Giants.",
-   "date": "2026-12-17",
-   "until": "2026-12-27"
+   "note": "Aggravated his shoulder injury against the Chargers on Thursday and didn't return. Kyle Shanahan said it's the same problem that cost him a game earlier this month, and the 49ers play again in Week 16.",
+   "date": "2026-12-18",
+   "until": "2026-12-31"
   }
  ]
 }
