@@ -432,6 +432,33 @@ function changesCard(m) {
     '<span class="small muted">' + (items.length ? 'since your last check, ' + ago(since) : 'checked ' + ago(since)) + (items.length ? ' · <button class="link small" data-act="seenAll">Mark all seen</button>' : '') + '</span></div>' + body + '</section>';
 }
 
+/* ======================= Player news (always visible while an item is live) ======================= */
+function newsCard(m) {
+  if (!m || !m.lg || !m.byId) return '';
+  const today = new Date().toISOString().slice(0, 10);
+  const live = ((NEWS && NEWS.items) || []).filter(n => !n.until || n.until >= today);
+  if (!live.length) return '';
+  const type = m.lg.type === 'dynasty' ? 'dynasty' : 'redraft';
+  const me = m.byId.get(m.lg.myTeamId);
+  const owners = new Map(), ids = new Map();
+  m.teams.forEach(t => t.players.forEach(p => { owners.set(String(p.espn), t); ids.set(String(p.espn), p.id); }));
+  const mine = [], league = [], other = [];
+  live.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).forEach(n => {
+    const t = n.espn ? owners.get(String(n.espn)) : null;
+    (t && me && t.id === me.id ? mine : t ? league : other).push({ n, t, id: n.espn ? ids.get(String(n.espn)) : null });
+  });
+  const row = x => {
+    const f = typeof x.n[type] === 'number' ? x.n[type] : 1;
+    const adj = f === 1 ? '' : ' <b class="' + (f < 1 ? 'neg-d' : 'pos-d') + '">' + (f < 1 ? '−' + Math.round((1 - f) * 100) : '+' + Math.round((f - 1) * 100)) + '%</b>';
+    return '<div class="chg ' + (f < 1 ? 'down' : f > 1 ? 'up' : 'news') + '"' + (x.id ? ' data-act="player" data-id="' + esc(x.id) + '"' : '') + '><i>' + (f < 1 ? '▼' : f > 1 ? '▲' : '!') + '</i><span><b>' + esc(x.n.name) + '</b>' +
+      (x.t && (!me || x.t.id !== me.id) ? ' <span class="muted">(' + esc(x.t.abbrev || x.t.name) + ')</span>' : '') + adj + ' <span class="muted small">' + esc(when(x.n.date + 'T12:00:00')) + '</span><br>' + esc(x.n.note) + '</span></div>';
+  };
+  const fold = (label, list) => list.length ? '<details class="fold"><summary>' + label + ' (' + list.length + ')</summary>' + list.map(row).join('') + '</details>' : '';
+  return '<section class="card mt changes"><h3>Player news</h3>' +
+    (mine.length ? mine.map(row).join('') : '<p class="small muted" style="margin:0 0 4px">No news on your players right now.</p>') +
+    fold('Around your league', league) + fold('Free agents and other players', other) +
+    '<p class="small muted" style="margin:8px 0 0">Percentages show how much each player\u2019s ' + type + ' value is adjusted. Updated ' + esc(when(((NEWS && NEWS.updated) || today) + 'T12:00:00')) + '.</p></section>';
+}
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');

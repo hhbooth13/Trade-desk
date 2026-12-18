@@ -792,7 +792,7 @@ function render() {
     html = v === 'weekly' ? viewWeekly(m) : v === 'scout' ? viewScout() : v === 'sync' ? viewSync() : v === 'ideas' ? viewIdeas(m) : v === 'calc' ? viewCalc(m) : v === 'league' ? viewLeague(m) : v === 'history' ? viewHistory(m) : v === 'outlook' ? viewOutlook(m) : viewTeam(m);
   } catch (e) { html = '<section class="card"><h2>Something went wrong</h2><p>' + esc(e.message) + '</p><p>Try syncing the league again.</p></section>'; }
   if (v === 'team' && m && (ui.teamSection || 'roster') === 'roster' && (ui.teamView == null || +ui.teamView === m.lg.myTeamId)) { try { html = changesCard(m) + html; } catch (e) {} }
-  if (m && v === 'team' && (ui.teamSection || 'roster') === 'roster' && (ui.teamView == null || +ui.teamView === m.lg.myTeamId)) { try { html = wxWatch(m) + html; } catch (e) {} }
+  if (m && v === 'team' && (ui.teamSection || 'roster') === 'roster' && (ui.teamView == null || +ui.teamView === m.lg.myTeamId)) { try { html = wxWatch(m) + html; } catch (e) {} try { html = newsCard(m) + html; } catch (e) {} }
   if ((v === 'ideas' || v === 'calc') && m) { try { html = savedCard(m) + html; } catch (e) {} }
   if (v === 'ideas' || v === 'calc') html = deadlineBar() + html;
   setTimeout(tickDeadline, 0);
