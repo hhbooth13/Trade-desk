@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "items": [
   {
    "name": "De'Von Achane",
@@ -63,15 +63,6 @@
    "note": "Now in Jacksonville after Denver waived him. He ran for a touchdown against Pittsburgh on Monday night while sharing the work with Bhayshul Tuten, who is back from his foot and ankle injuries.",
    "date": "2026-12-15",
    "until": "2026-12-28"
-  },
-  {
-   "name": "Jahmyr Gibbs",
-   "espn": "4429795",
-   "redraft": 0.97,
-   "dynasty": 1.0,
-   "note": "Limited in practice Wednesday and Thursday as he comes back from the ankle sprain that cost him Week 14. He says the ankle feels about 90 to 95 percent and he's trending toward playing Sunday at Minnesota.",
-   "date": "2026-12-18",
-   "until": "2026-12-23"
   },
   {
    "name": "Michael Penix Jr.",
@@ -157,10 +148,10 @@
   {
    "name": "Quinshon Judkins",
    "espn": "4685702",
-   "redraft": 0.7,
+   "redraft": 0.65,
    "dynasty": 1.0,
-   "note": "Missed his fifth straight practice Thursday and is still in the concussion protocol, so he is doubtful to play against the Giants. Raheim Sanders and Dylan Sampson would share the work again.",
-   "date": "2026-12-18",
+   "note": "Ruled out of Sunday's game against the Giants; he's still in the concussion protocol and hasn't practiced since Week 13. Raheim Sanders and Dylan Sampson share the work again.",
+   "date": "2026-12-19",
    "until": "2026-12-27"
   },
   {
@@ -175,10 +166,10 @@
   {
    "name": "Trevor Lawrence",
    "espn": "4360310",
-   "redraft": 0.75,
+   "redraft": 0.65,
    "dynasty": 1.0,
-   "note": "Missed practice again Thursday while in the concussion protocol, and he still has steps to clear before Sunday's game against Houston. Quinn Ewers would make his first Jaguars start if he can't go.",
-   "date": "2026-12-18",
+   "note": "The Jaguars ruled him out of Sunday's game against Houston because of his concussion. Quinn Ewers makes the start, and Lawrence's status for Week 16 depends on clearing the protocol.",
+   "date": "2026-12-19",
    "until": "2026-12-27"
   },
   {
@@ -222,8 +213,8 @@
    "espn": "4596448",
    "redraft": 0.3,
    "dynasty": 0.85,
-   "note": "Missed practice again Thursday and said in an Instagram livestream that he is \"not a football player no more.\" Todd Bowles hasn't confirmed a retirement and calls it a personal matter, but he isn't expected to play Sunday against New Orleans.",
-   "date": "2026-12-18",
+   "note": "Ruled out of Sunday's game against New Orleans. Earlier in the week he posted that at 24 he is \"closing a chapter\" and said he's no longer a football player; the Buccaneers call it a personal matter and haven't confirmed a retirement.",
+   "date": "2026-12-19",
    "until": "2027-01-03"
   },
   {
@@ -238,28 +229,28 @@
   {
    "name": "Denzel Boston",
    "espn": "4832800",
-   "redraft": 0.75,
+   "redraft": 0.85,
    "dynasty": 1.0,
-   "note": "Missed practice again Thursday with a concussion and a quad injury, so his availability for Sunday's game against the Giants is in doubt.",
-   "date": "2026-12-18",
+   "note": "Listed as questionable for Sunday's game against the Giants with concussion and quad injuries after missing practice all week.",
+   "date": "2026-12-19",
    "until": "2026-12-27"
   },
   {
    "name": "Mike Evans",
    "espn": "16737",
-   "redraft": 0.5,
-   "dynasty": 0.95,
-   "note": "Hurt his left Achilles in Thursday's win over the Chargers and didn't return, after already battling tendinitis in the right one. Kyle Shanahan said they'll wait and see, and Prime Video reported he could miss a couple of weeks.",
-   "date": "2026-12-18",
-   "until": "2027-01-10"
+   "redraft": 0.8,
+   "dynasty": 1.0,
+   "note": "Left Thursday's win over the Chargers with an Achilles problem, but Kyle Shanahan says it's the same tendinitis he's been managing, with inflammation and no tear. Shanahan is optimistic he plays again in the regular season, though his status for Week 16 isn't settled.",
+   "date": "2026-12-19",
+   "until": "2027-01-03"
   },
   {
    "name": "Deebo Samuel Sr.",
    "espn": "3126486",
-   "redraft": 0.85,
+   "redraft": 0.9,
    "dynasty": 1.0,
-   "note": "Aggravated his shoulder injury against the Chargers on Thursday and didn't return. Kyle Shanahan said it's the same problem that cost him a game earlier this month, and the 49ers play again in Week 16.",
-   "date": "2026-12-18",
+   "note": "Aggravated his shoulder injury against the Chargers on Thursday and didn't return. Kyle Shanahan said tests showed nothing new beyond the existing injury, and the 49ers play again in Week 16.",
+   "date": "2026-12-19",
    "until": "2026-12-31"
   }
  ]
