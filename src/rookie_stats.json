@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-18",
+ "asOf": "2026-12-19",
  "season": 2026,
  "players": {
   "Jeremiah Smith": {
@@ -25,7 +25,7 @@
   },
   "Charlie Becker": {
    "espn": "5146735",
-   "stats": "67 rec · 1,293 yds · 14 TD",
+   "stats": "73 rec · 1,409 yds · 15 TD",
    "career": [
     [
      2025,
@@ -33,7 +33,7 @@
     ],
     [
      2026,
-     "67 rec · 1,293 yds · 14 TD"
+     "73 rec · 1,409 yds · 15 TD"
     ]
    ],
    "ht": "6'4\"",
@@ -63,7 +63,7 @@
   },
   "Nick Marsh": {
    "espn": "5079600",
-   "stats": "49 rec · 858 yds · 10 TD",
+   "stats": "50 rec · 861 yds · 10 TD",
    "career": [
     [
      2024,
@@ -75,7 +75,7 @@
     ],
     [
      2026,
-     "49 rec · 858 yds · 10 TD"
+     "50 rec · 861 yds · 10 TD"
     ]
    ],
    "ht": "6'3\"",
@@ -457,7 +457,7 @@
   },
   "LJ Martin": {
    "espn": "4918126",
-   "stats": "99 car · 655 yds · 6 TD",
+   "stats": "116 car · 698 yds · 6 TD",
    "career": [
     [
      2023,
@@ -473,7 +473,7 @@
     ],
     [
      2026,
-     "99 car · 655 yds · 6 TD"
+     "116 car · 698 yds · 6 TD"
     ]
    ],
    "ht": "6'2\"",
