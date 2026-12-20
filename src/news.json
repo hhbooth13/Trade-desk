@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "items": [
   {
    "name": "De'Von Achane",
@@ -229,10 +229,10 @@
   {
    "name": "Denzel Boston",
    "espn": "4832800",
-   "redraft": 0.85,
+   "redraft": 1.0,
    "dynasty": 1.0,
-   "note": "Listed as questionable for Sunday's game against the Giants with concussion and quad injuries after missing practice all week.",
-   "date": "2026-12-19",
+   "note": "Cleared the concussion protocol on Saturday, so the quad injury is the only thing left on his report for Sunday's game against the Giants.",
+   "date": "2026-12-20",
    "until": "2026-12-27"
   },
   {
@@ -252,6 +252,33 @@
    "note": "Aggravated his shoulder injury against the Chargers on Thursday and didn't return. Kyle Shanahan said tests showed nothing new beyond the existing injury, and the 49ers play again in Week 16.",
    "date": "2026-12-19",
    "until": "2026-12-31"
+  },
+  {
+   "name": "Zach Charbonnet",
+   "espn": "4426385",
+   "redraft": 0.75,
+   "dynasty": 1.0,
+   "note": "Left Saturday's win in Philadelphia with a concussion and was ruled out. He has to clear the protocol before Seattle's Week 16 game, and Emanuel Wilson took over the backfield after he left.",
+   "date": "2026-12-20",
+   "until": "2026-12-30"
+  },
+  {
+   "name": "Emanuel Wilson",
+   "espn": "4887558",
+   "redraft": 1.15,
+   "dynasty": 1.0,
+   "note": "Handled Seattle's backfield in the fourth quarter against the Eagles after Zach Charbonnet's concussion. With Jadarian Price already out for the year, he'd lead the work if Charbonnet misses Week 16.",
+   "date": "2026-12-20",
+   "until": "2026-12-30"
+  },
+  {
+   "name": "Joe Milton",
+   "espn": "4360698",
+   "redraft": 0.6,
+   "dynasty": 1.0,
+   "note": "Carted off late in Saturday's loss to Seattle with a left ankle injury and seen on crutches afterward. He said nothing is broken, but the Eagles haven't announced a diagnosis; Tanner McKee would start if he can't, and Philadelphia is now eliminated.",
+   "date": "2026-12-20",
+   "until": "2026-12-30"
   }
  ]
 }
