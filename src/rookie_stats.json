@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-19",
+ "asOf": "2026-12-20",
  "season": 2026,
  "players": {
   "Jeremiah Smith": {
@@ -189,7 +189,7 @@
   },
   "Mark Fletcher Jr.": {
    "espn": "4870736",
-   "stats": "156 car · 716 yds · 15 TD · 18 rec",
+   "stats": "168 car · 744 yds · 16 TD · 25 rec",
    "career": [
     [
      2023,
@@ -205,7 +205,7 @@
     ],
     [
      2026,
-     "156 car · 716 yds · 15 TD · 18 rec"
+     "168 car · 744 yds · 16 TD · 25 rec"
     ]
    ],
    "ht": "6'2\"",
@@ -323,7 +323,7 @@
   },
   "J'Koby Williams": {
    "espn": "5086393",
-   "stats": "177 car · 1,243 yds · 9 TD · 38 rec",
+   "stats": "182 car · 1,273 yds · 9 TD · 39 rec",
    "career": [
     [
      2024,
@@ -335,7 +335,7 @@
     ],
     [
      2026,
-     "177 car · 1,243 yds · 9 TD · 38 rec"
+     "182 car · 1,273 yds · 9 TD · 39 rec"
     ]
    ],
    "ht": "5'10\"",
@@ -436,7 +436,7 @@
   },
   "DeSean Bishop": {
    "espn": "4921108",
-   "stats": "248 car · 1,215 yds · 13 TD",
+   "stats": "251 car · 1,234 yds · 13 TD",
    "career": [
     [
      2024,
@@ -448,7 +448,7 @@
     ],
     [
      2026,
-     "248 car · 1,215 yds · 13 TD"
+     "251 car · 1,234 yds · 13 TD"
     ]
    ],
    "ht": "5'10\"",
@@ -499,7 +499,7 @@
   },
   "Darian Mensah": {
    "espn": "5121169",
-   "stats": "3,970 yds · 36 TD · 4 INT",
+   "stats": "4,330 yds · 38 TD · 4 INT · 3 rush TD",
    "career": [
     [
      2024,
@@ -511,7 +511,7 @@
     ],
     [
      2026,
-     "3,970 yds · 36 TD · 4 INT"
+     "4,330 yds · 38 TD · 4 INT · 3 rush TD"
     ]
    ],
    "ht": "6'3\"",
@@ -520,7 +520,7 @@
   },
   "Arch Manning": {
    "espn": "4870906",
-   "stats": "2,822 yds · 23 TD · 12 INT · 5 rush TD",
+   "stats": "3,070 yds · 26 TD · 12 INT · 5 rush TD",
    "career": [
     [
      2023,
@@ -536,7 +536,7 @@
     ],
     [
      2026,
-     "2,822 yds · 23 TD · 12 INT · 5 rush TD"
+     "3,070 yds · 26 TD · 12 INT · 5 rush TD"
     ]
    ],
    "ht": "6'4\"",
@@ -570,7 +570,7 @@
   },
   "Raleek Brown": {
    "espn": "4685268",
-   "stats": "141 car · 614 yds · 6 TD · 28 rec",
+   "stats": "147 car · 638 yds · 6 TD · 30 rec",
    "career": [
     [
      2022,
@@ -590,7 +590,7 @@
     ],
     [
      2026,
-     "141 car · 614 yds · 6 TD · 28 rec"
+     "147 car · 638 yds · 6 TD · 30 rec"
     ]
    ],
    "ht": "5'9\"",
@@ -645,7 +645,7 @@
   },
   "Ryan Wingo": {
    "espn": "5218633",
-   "stats": "67 rec · 789 yds · 5 TD",
+   "stats": "74 rec · 894 yds · 8 TD",
    "career": [
     [
      2024,
@@ -657,7 +657,7 @@
     ],
     [
      2026,
-     "67 rec · 789 yds · 5 TD"
+     "74 rec · 894 yds · 8 TD"
     ]
    ],
    "ht": "6'2\"",
@@ -1267,7 +1267,7 @@
   },
   "Terrance Carter Jr.": {
    "espn": "4867887",
-   "stats": "34 rec · 355 yds · 5 TD",
+   "stats": "38 rec · 405 yds · 7 TD",
    "career": [
     [
      2023,
@@ -1283,7 +1283,7 @@
     ],
     [
      2026,
-     "34 rec · 355 yds · 5 TD"
+     "38 rec · 405 yds · 7 TD"
     ]
    ],
    "ht": "6'2\"",
@@ -1363,7 +1363,7 @@
   },
   "Cameron Dickey": {
    "espn": "5193580",
-   "stats": "91 car · 380 yds · 6 TD",
+   "stats": "104 car · 449 yds · 6 TD",
    "career": [
     [
      2024,
@@ -1375,7 +1375,7 @@
     ],
     [
      2026,
-     "91 car · 380 yds · 6 TD"
+     "104 car · 449 yds · 6 TD"
     ]
    ],
    "ht": "5'10\"",

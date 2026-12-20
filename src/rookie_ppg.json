@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-19",
+ "asOf": "2026-12-20",
  "season": 2026,
  "players": [
   {
@@ -114,10 +114,10 @@
    "n": "Makai Lemon",
    "pos": "WR",
    "team": "PHI",
-   "g": 13,
-   "tg": 13,
-   "t": 104.9,
-   "ppg": 8.1
+   "g": 14,
+   "tg": 14,
+   "t": 115.3,
+   "ppg": 8.2
   },
   {
    "n": "Harrison Wallace III",
@@ -187,7 +187,7 @@
    "pos": "RB",
    "team": "SEA",
    "g": 8,
-   "tg": 13,
+   "tg": 14,
    "t": 47.3,
    "ppg": 5.9
   },
@@ -330,10 +330,28 @@
    "n": "Zavion Thomas",
    "pos": "WR",
    "team": "CHI",
-   "g": 13,
-   "tg": 13,
-   "t": 36.0,
-   "ppg": 2.8
+   "g": 14,
+   "tg": 14,
+   "t": 37.6,
+   "ppg": 2.7
+  },
+  {
+   "n": "Hayden Large",
+   "pos": "TE",
+   "team": "CHI",
+   "g": 1,
+   "tg": 14,
+   "t": 2.6,
+   "ppg": 2.6
+  },
+  {
+   "n": "Eli Stowers",
+   "pos": "TE",
+   "team": "PHI",
+   "g": 8,
+   "tg": 14,
+   "t": 20.8,
+   "ppg": 2.6
   },
   {
    "n": "Zachariah Branch",
@@ -345,21 +363,21 @@
    "ppg": 2.5
   },
   {
+   "n": "Sam Roush",
+   "pos": "TE",
+   "team": "CHI",
+   "g": 14,
+   "tg": 14,
+   "t": 30.6,
+   "ppg": 2.2
+  },
+  {
    "n": "Jack Strand",
    "pos": "QB",
    "team": "ATL",
    "g": 1,
    "tg": 13,
    "t": 2.0,
-   "ppg": 2.0
-  },
-  {
-   "n": "Sam Roush",
-   "pos": "TE",
-   "team": "CHI",
-   "g": 13,
-   "tg": 13,
-   "t": 25.4,
    "ppg": 2.0
   },
   {
@@ -370,15 +388,6 @@
    "tg": 13,
    "t": 21.8,
    "ppg": 2.0
-  },
-  {
-   "n": "Eli Stowers",
-   "pos": "TE",
-   "team": "PHI",
-   "g": 7,
-   "tg": 13,
-   "t": 13.0,
-   "ppg": 1.9
   },
   {
    "n": "Jam Miller",
@@ -646,7 +655,7 @@
    "pos": "WR",
    "team": "BUF",
    "g": 4,
-   "tg": 13,
+   "tg": 14,
    "t": 0.0,
    "ppg": 0.0
   },
@@ -727,7 +736,7 @@
    "pos": "QB",
    "team": "PHI",
    "g": 2,
-   "tg": 13,
+   "tg": 14,
    "t": 0.0,
    "ppg": 0.0
   },
@@ -763,7 +772,7 @@
    "pos": "WR",
    "team": "SEA",
    "g": 1,
-   "tg": 13,
+   "tg": 14,
    "t": 0.0,
    "ppg": 0.0
   },
