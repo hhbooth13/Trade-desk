@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "items": [
   {
    "name": "De'Von Achane",
@@ -213,8 +213,8 @@
    "espn": "4596448",
    "redraft": 0.3,
    "dynasty": 0.85,
-   "note": "Ruled out of Sunday's game against New Orleans. Earlier in the week he posted that at 24 he is \"closing a chapter\" and said he's no longer a football player; the Buccaneers call it a personal matter and haven't confirmed a retirement.",
-   "date": "2026-12-19",
+   "note": "Missed Sunday's game against New Orleans after posting that he was \"closing a chapter\" and no longer a football player. Since then he has been back at the team facility and NFL Network reports positive talks with the Buccaneers, but nothing about his future is settled.",
+   "date": "2026-12-21",
    "until": "2027-01-03"
   },
   {
@@ -274,10 +274,37 @@
   {
    "name": "Joe Milton",
    "espn": "4360698",
-   "redraft": 0.6,
+   "redraft": 0.05,
    "dynasty": 1.0,
-   "note": "Carted off late in Saturday's loss to Seattle with a left ankle injury and seen on crutches afterward. He said nothing is broken, but the Eagles haven't announced a diagnosis; Tanner McKee would start if he can't, and Philadelphia is now eliminated.",
-   "date": "2026-12-20",
+   "note": "An MRI showed a high ankle sprain, and NFL Network and ESPN report he will likely miss the last three regular-season games. Tanner McKee is in line to start Thursday against Houston.",
+   "date": "2026-12-21",
+   "until": "2027-02-15"
+  },
+  {
+   "name": "Drake London",
+   "espn": "4426502",
+   "redraft": 0.75,
+   "dynasty": 1.0,
+   "note": "Left Sunday's win over Washington in the second quarter with a concussion and didn't return. He has to clear the protocol before Atlanta's Week 16 game against Tampa Bay.",
+   "date": "2026-12-21",
+   "until": "2026-12-30"
+  },
+  {
+   "name": "Carnell Tate",
+   "espn": "4871023",
+   "redraft": 0.8,
+   "dynasty": 1.0,
+   "note": "Hurt his ankle in the first quarter against the Colts and was ruled out. It's believed to be a low ankle sprain, with an MRI scheduled for Monday ahead of the Week 16 trip to Las Vegas.",
+   "date": "2026-12-21",
+   "until": "2026-12-30"
+  },
+  {
+   "name": "Chase Brown",
+   "espn": "4362238",
+   "redraft": 0.9,
+   "dynasty": 1.0,
+   "note": "Left late in Sunday's blowout loss to Carolina with a left ankle injury after 88 rushing yards. His practice reports this week will show whether he can play Saturday at Indianapolis.",
+   "date": "2026-12-21",
    "until": "2026-12-30"
   }
  ]
