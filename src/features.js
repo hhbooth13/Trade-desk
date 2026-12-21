@@ -401,7 +401,7 @@ function gamePlan(m, o, teamId) {
 
 /* Name each projected pick after the player the mock draft has there, e.g. "2027 1.01 (Proj: Jeremiah Smith)". */
 function annotatePicks(m) {
-  const md = mockDraft(m, ROOKIES, null, { seed: 7 });
+  const md = mockDraft(m, ROOKIES, pickOrder(), { seed: 7 });
   const at = new Map(md ? md.out.map(x => [x.pick.id, x.r[0]]) : []);
   m.picks.forEach(pk => { pk.projPick = (pk.pickNo && at.get(pk.id)) || null; });
 }

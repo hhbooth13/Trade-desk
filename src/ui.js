@@ -494,7 +494,9 @@ function picksCard(m, t) {
   const myslot = order.findIndex(x => x.id === t.id) + 1;
   return '<section class="card mt"><div class="head-row"><h3>Draft picks · ' + fmt(t.pickValue) + ' value</h3><span class="muted small">' + years[0] + ' projection: pick ' + myslot + ' of ' + n + ' in every round</span></div>' +
     '<p class="muted small">Not a snake: the worst record picks first in every round, so ' + years[0] + ' slots are projected from current standings and update each time you sync. Later years use FantasyCalc’s average value for the round. When you trade a pick, change its owner here.</p>' +
+    (t.id === m.lg.myTeamId ? '<div class="pickctl"><span class="small muted">Project my picks with</span>' + pickBoardToggle() + '</div>' : '') +
     '<div class="tablewrap"><table class="roster"><tbody>' + (owned.map(row).join('') || '<tr><td class="muted">No picks.</td></tr>') + '</tbody></table></div>' +
+    (t.id === m.lg.myTeamId && owned.some(p => p.pickNo) ? '<p class="mt"><button class="btn ghost" data-act="seeLineup">See your projected lineup with these picks</button></p>' : '') +
     (gone.length ? '<p class="small muted mt">Traded away: ' + gone.map(p => esc(p.name) + ' to ' + teamName(m.byId.get(p.owner))).join(', ') + '</p>' : '') + '</section>';
 }
 
@@ -586,6 +588,20 @@ function rookieOrder() {
   names.forEach(n => { if (!order.includes(n)) order.push(n); });
   return order.map(n => by.get(n));
 }
+/* Which board drives your projected picks: the consensus (TheBigBoard) order or the one you built on the Board tab. */
+function pickMode() { return ui.pickBoard || (Array.isArray(S.rookieBoard) ? 'mine' : 'consensus'); }
+function pickOrder() {
+  if (pickMode() !== 'mine' || !Array.isArray(S.rookieBoard)) return ROOKIES;
+  const by = new Map(ROOKIES.map(r => [r[0], r])), names = S.rookieBoard.filter(n => by.has(n));
+  ROOKIES.forEach(r => { if (!names.includes(r[0])) names.push(r[0]); });
+  return names.map(n => by.get(n));
+}
+function pickBoardToggle() {
+  const mode = pickMode(), has = Array.isArray(S.rookieBoard);
+  return '<nav class="subtabs scoutnav pickboard" aria-label="Board used for projected picks">' +
+    [['consensus', 'TheBigBoard'], ['mine', 'My board']].map(([k, l]) => '<button class="' + (mode === k ? 'on' : '') + '" data-act="pickBoard" data-b="' + k + '">' + l + '</button>').join('') + '</nav>' +
+    (mode === 'mine' && !has ? '<p class="small muted">You haven’t built your own board yet, so this still follows TheBigBoard. Build one on the Board tab in Scouting.</p>' : '');
+}
 /* Scouting modes, shown as the same segmented bar as the league page's sub-tabs. */
 function scoutNav(sm) {
   return '<nav class="subtabs scoutnav" aria-label="Scouting views">' + [['board', 'Board'], ['lineup', 'Lineup'], ['ppg', 'Rookie points']].map(([k, l]) => '<button class="' + (sm === k ? 'on' : '') + '" data-act="scoutMode" data-mode="' + k + '"' + (sm === k ? ' aria-current="page"' : '') + '>' + l + '</button>').join('') + '</nav>';
@@ -618,9 +634,7 @@ function lineupView(m) {
   if (!m || m.lg.type !== 'dynasty') return nav + '<section class="card"><p class="muted">Set a league to Dynasty on the Sync tab to see a projected lineup.</p></section>';
   const me = m.byId.get(m.lg.myTeamId);
   if (!me) return nav + '<section class="card"><p class="muted">Pick your team on the Sync tab to see a projected lineup.</p></section>';
-  const prev = ui.board; ui.board = 'mine';
-  let order; try { order = rookieOrder(); } finally { ui.board = prev; }
-  const md = mockDraft(m, ROOKIES, order, { seed: 7 });
+  const md = mockDraft(m, ROOKIES, pickOrder(), { seed: 7 });
   const mine = md ? md.out.filter(x => x.mine) : [];
   if (!mine.length) return nav + '<section class="card"><p class="muted">You don’t own any picks in the next draft, so there are no rookies to add.</p></section>';
   const rookies = mine.map(x => ({ id: 'rk:' + x.r[0], name: x.r[0], pos: x.r[1], value: x.pick.value, slot: 20, rookie: x.pick.round + '.' + String(x.pick.pickNo).padStart(2, '0') }));
@@ -633,8 +647,8 @@ function lineupView(m) {
     ? '<div class="pl"><span class="av fa" aria-hidden="true">R</span><div class="pl-text"><div class="pl-main"><span class="pl-name">' + esc(s.p.name) + '</span></div><div class="pl-sub">' + posChip(s.p.pos) + ' <span class="estb">rookie · pick ' + esc(s.p.rookie) + '</span></div></div></div>'
     : playerLine(s.p, { dyn })) + '</td><td class="num">' + (s.p ? fmt(s.p.value) : '') + '</td></tr>';
   const pushed = before.starters.map(x => x.p).filter(p => p && !after.used.has(p.id));
-  const note = ui.board === 'mine' || Array.isArray(S.rookieBoard) ? 'your board' : 'the consensus board, since you haven’t built your own yet';
-  return nav + '<section class="head-row"><h2>Projected lineup</h2></section>' +
+  const note = pickMode() === 'mine' && Array.isArray(S.rookieBoard) ? 'your board' : 'TheBigBoard rankings';
+  return nav + '<section class="head-row"><h2>Projected lineup</h2></section><div class="pickctl"><span class="small muted">Project my picks with</span>' + pickBoardToggle() + '</div>' +
     '<p class="muted small lead">Your best lineup if every pick you own in the ' + md.year + ' draft goes the way ' + note + ' says. Everyone is treated as healthy, including players on IR. A rookie counts at the value of the pick that takes him. Build your board on the Board tab.</p>' +
     '<section class="card"><div class="row" style="justify-content:space-between;margin:0 0 8px"><b>Lineup value</b><span class="num">' + fmt(before.value) + ' → <b>' + fmt(after.value) + '</b> <span class="' + (gain > 0 ? 'pos-d' : 'muted') + '">' + (gain > 0 ? '+' : '') + fmt(gain) + '</span></span></div>' +
     '<table class="roster"><tbody>' + after.starters.map(row).join('') + '</tbody></table>' +
@@ -755,6 +769,19 @@ function dlPhase() {
   const n = Date.now();
   return n < TRADE_DEADLINE ? 'open' : n < TRADE_REOPEN ? 'closed' : 'done';
 }
+/* Dynasty buy/sell calendar (chart by @ekballer), shown in full on the Trade ideas tab; tap to enlarge. */
+function cycleCard() {
+  return '<section class="card cyc"><h2>When to buy and sell</h2><p class="small muted">Dynasty buy/sell calendar. Today falls in the <b>' + cycleNow() + '</b> stretch.</p>' +
+    '<img class="cyc-img" src="img/buy-sell-cycle.png" alt="The cycle of pick and player value: dynasty buy and sell calendar by month" data-act="cycleZoom" loading="lazy"></section>' +
+    (ui.cycleZoom ? '<div class="cyc-zoom" data-act="cycleZoom"><img src="img/buy-sell-cycle.png" alt="Buy/sell calendar, full size"><span>Tap to close</span></div>' : '');
+}
+function cycleNow() {
+  const d = new Date(), mo = d.getMonth() + 1, day = d.getDate();
+  if (mo === 12 || mo === 1 || (mo === 2 && day < 15) || mo === 10 || mo === 11) return 'buy (player values peak around the playoffs)';
+  if (mo === 9) return 'buy (regular season)';
+  if (mo >= 6 && mo <= 8) return 'neutral';
+  return 'sell (pick values are high)';
+}
 function deadlineBar() {
   setTimeout(tickDeadline, 0);
   const ph = dlPhase();
@@ -794,7 +821,7 @@ function render() {
   if (v === 'team' && m && (ui.teamSection || 'roster') === 'roster' && (ui.teamView == null || +ui.teamView === m.lg.myTeamId)) { try { html = changesCard(m) + html; } catch (e) {} }
   if (m && v === 'team' && (ui.teamSection || 'roster') === 'roster' && (ui.teamView == null || +ui.teamView === m.lg.myTeamId)) { try { html = wxWatch(m) + html; } catch (e) {} try { html = newsCard(m) + html; } catch (e) {} }
   if ((v === 'ideas' || v === 'calc') && m) { try { html = savedCard(m) + html; } catch (e) {} }
-  if (v === 'ideas' || v === 'calc') html = deadlineBar() + html;
+  if (v === 'ideas' || v === 'calc') html = deadlineBar() + (v === 'ideas' ? cycleCard() : '') + html;
   setTimeout(tickDeadline, 0);
   if (v === 'calc' && ui.sharedNote) { html = '<div class="banner">' + esc(ui.sharedNote) + '</div>' + html; ui.sharedNote = null; }
   const grp = subtabGroups().find(g => g.some(x => x[0] === v));
@@ -866,9 +893,12 @@ document.addEventListener('click', async e => {
   else if (act === 'clearCalc') { ui.calc = { a: [], b: [], aTeam: c.aTeam, bTeam: null }; render(); }
   else if (act === 'saveIdea') { const x = ui._ideas[+el.dataset.i]; if (x && saveTrade(m, x.give.map(p => p.id), x.get.map(p => p.id), m.lg.myTeamId, x.team.id)) ui.savedOpen = true; render(); }
   else if (act === 'saveCalc') { if (saveTrade(m, c.a, c.b, c.aTeam, c.bTeam)) ui.savedOpen = true; render(); }
+  else if (act === 'cycleZoom') { ui.cycleZoom = !ui.cycleZoom; render(); }
   else if (act === 'svToggle') { ui.savedOpen = !ui.savedOpen; render(); }
   else if (act === 'svDel') { m.lg.savedTrades = savedList(m.lg).filter(x => x.id !== el.dataset.id); save([m.lg.id]); render(); }
   else if (act === 'svOpen') { const x = savedList(m.lg).find(q => q.id === el.dataset.id); if (x) { ui.calc = { a: x.a.map(q => q.id).filter(id => asset(m, id)), b: x.b.map(q => q.id).filter(id => asset(m, id)), aTeam: x.aTeam, bTeam: x.bTeam }; go('calc'); } }
+  else if (act === 'pickBoard') { ui.pickBoard = el.dataset.b; annotatePicks(m); render(); }
+  else if (act === 'seeLineup') { ui.scoutMode = 'lineup'; go('scout'); }
   else if (act === 'openIdea') { const x = ui._ideas[+el.dataset.i]; ui.calc = { a: x.give.map(p => p.id), b: x.get.map(p => p.id), aTeam: m.lg.myTeamId, bTeam: x.team.id }; go('calc'); }
   else if (act === 'usePkg') { const x = ui._pkgs[+el.dataset.i]; c.a = x.give.map(p => p.id); render(); }
   else if (act === 'setTarget') { ui.ideaShop = null; ui.ideaTarget = el.dataset.id; ui.search = { side: null, q: '' }; render(); }
