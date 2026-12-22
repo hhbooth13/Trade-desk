@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-21",
+ "asOf": "2026-12-22",
  "season": 2026,
  "players": [
   {
@@ -19,15 +19,6 @@
    "tg": 14,
    "t": 172.2,
    "ppg": 14.4
-  },
-  {
-   "n": "Emmett Johnson",
-   "pos": "RB",
-   "team": "KC",
-   "g": 13,
-   "tg": 13,
-   "t": 146.2,
-   "ppg": 11.2
   },
   {
    "n": "Fernando Mendoza",
@@ -55,6 +46,15 @@
    "tg": 14,
    "t": 151.3,
    "ppg": 10.8
+  },
+  {
+   "n": "Emmett Johnson",
+   "pos": "RB",
+   "team": "KC",
+   "g": 14,
+   "tg": 14,
+   "t": 148.1,
+   "ppg": 10.6
   },
   {
    "n": "Caleb Douglas",
@@ -138,6 +138,15 @@
    "ppg": 7.3
   },
   {
+   "n": "Eli Raridon",
+   "pos": "TE",
+   "team": "NE",
+   "g": 13,
+   "tg": 14,
+   "t": 92.6,
+   "ppg": 7.1
+  },
+  {
    "n": "Ted Hurst III",
    "pos": "WR",
    "team": "TB",
@@ -172,15 +181,6 @@
    "tg": 14,
    "t": 13.0,
    "ppg": 6.5
-  },
-  {
-   "n": "Eli Raridon",
-   "pos": "TE",
-   "team": "NE",
-   "g": 12,
-   "tg": 13,
-   "t": 76.1,
-   "ppg": 6.3
   },
   {
    "n": "Josh Cameron",
@@ -303,9 +303,9 @@
    "n": "Cyrus Allen",
    "pos": "WR",
    "team": "KC",
-   "g": 13,
-   "tg": 13,
-   "t": 47.2,
+   "g": 14,
+   "tg": 14,
+   "t": 49.7,
    "ppg": 3.6
   },
   {
@@ -618,8 +618,8 @@
    "n": "Jaydn Ott",
    "pos": "RB",
    "team": "KC",
-   "g": 7,
-   "tg": 13,
+   "g": 8,
+   "tg": 14,
    "t": 3.1,
    "ppg": 0.4
   },
@@ -799,7 +799,7 @@
    "pos": "QB",
    "team": "NE",
    "g": 1,
-   "tg": 13,
+   "tg": 14,
    "t": -0.3,
    "ppg": -0.3
   }

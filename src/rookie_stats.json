@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-21",
+ "asOf": "2026-12-22",
  "season": 2026,
  "players": {
   "Jeremiah Smith": {
@@ -82,25 +82,25 @@
    "wt": 210,
    "cls": "Jr"
   },
-  "Nate Frazier": {
-   "espn": "5084047",
-   "stats": "103 car · 578 yds · 11 TD",
+  "KJ Duff": {
+   "espn": "5084771",
+   "stats": "45 rec · 774 yds · 9 TD",
    "career": [
     [
      2024,
-     "133 car · 671 yds · 8 TD"
+     "27 rec · 425 yds · 1 TD"
     ],
     [
      2025,
-     "173 car · 947 yds · 6 TD · 16 rec"
+     "60 rec · 1,084 yds · 7 TD"
     ],
     [
      2026,
-     "103 car · 578 yds · 11 TD"
+     "45 rec · 774 yds · 9 TD"
     ]
    ],
-   "ht": "5'10\"",
-   "wt": 205,
+   "ht": "6'6\"",
+   "wt": 225,
    "cls": "Jr"
   },
   "Ahmad Hardy": {
@@ -124,25 +124,25 @@
    "wt": 210,
    "cls": "Jr"
   },
-  "KJ Duff": {
-   "espn": "5084771",
-   "stats": "45 rec · 774 yds · 9 TD",
+  "Nate Frazier": {
+   "espn": "5084047",
+   "stats": "103 car · 578 yds · 11 TD",
    "career": [
     [
      2024,
-     "27 rec · 425 yds · 1 TD"
+     "133 car · 671 yds · 8 TD"
     ],
     [
      2025,
-     "60 rec · 1,084 yds · 7 TD"
+     "173 car · 947 yds · 6 TD · 16 rec"
     ],
     [
      2026,
-     "45 rec · 774 yds · 9 TD"
+     "103 car · 578 yds · 11 TD"
     ]
    ],
-   "ht": "6'6\"",
-   "wt": 225,
+   "ht": "5'10\"",
+   "wt": 205,
    "cls": "Jr"
   },
   "Cam Coleman": {
@@ -186,31 +186,6 @@
    "ht": "5'11\"",
    "wt": 205,
    "cls": "Jr"
-  },
-  "Mark Fletcher Jr.": {
-   "espn": "4870736",
-   "stats": "168 car · 744 yds · 16 TD · 25 rec",
-   "career": [
-    [
-     2023,
-     "105 car · 514 yds · 5 TD"
-    ],
-    [
-     2024,
-     "112 car · 607 yds · 9 TD"
-    ],
-    [
-     2025,
-     "216 car · 1,192 yds · 12 TD · 17 rec"
-    ],
-    [
-     2026,
-     "168 car · 744 yds · 16 TD · 25 rec"
-    ]
-   ],
-   "ht": "6'2\"",
-   "wt": 225,
-   "cls": "Sr"
   },
   "Ryan Coleman-Williams": {
    "espn": "5141711",
@@ -274,6 +249,31 @@
    "ht": "5'9\"",
    "wt": 190,
    "cls": "Jr"
+  },
+  "Mark Fletcher Jr.": {
+   "espn": "4870736",
+   "stats": "168 car · 744 yds · 16 TD · 25 rec",
+   "career": [
+    [
+     2023,
+     "105 car · 514 yds · 5 TD"
+    ],
+    [
+     2024,
+     "112 car · 607 yds · 9 TD"
+    ],
+    [
+     2025,
+     "216 car · 1,192 yds · 12 TD · 17 rec"
+    ],
+    [
+     2026,
+     "168 car · 744 yds · 16 TD · 25 rec"
+    ]
+   ],
+   "ht": "6'2\"",
+   "wt": 225,
+   "cls": "Sr"
   },
   "Jamari Johnson": {
    "espn": "4922988",
@@ -455,6 +455,27 @@
    "wt": 215,
    "cls": "Jr"
   },
+  "Darian Mensah": {
+   "espn": "5121169",
+   "stats": "4,330 yds · 38 TD · 4 INT · 3 rush TD",
+   "career": [
+    [
+     2024,
+     "2,723 yds · 22 TD · 6 INT"
+    ],
+    [
+     2025,
+     "3,973 yds · 34 TD · 6 INT"
+    ],
+    [
+     2026,
+     "4,330 yds · 38 TD · 4 INT · 3 rush TD"
+    ]
+   ],
+   "ht": "6'3\"",
+   "wt": 205,
+   "cls": "Jr"
+  },
   "LJ Martin": {
    "espn": "4918126",
    "stats": "116 car · 698 yds · 6 TD",
@@ -497,27 +518,6 @@
    "wt": 215,
    "cls": "Jr"
   },
-  "Darian Mensah": {
-   "espn": "5121169",
-   "stats": "4,330 yds · 38 TD · 4 INT · 3 rush TD",
-   "career": [
-    [
-     2024,
-     "2,723 yds · 22 TD · 6 INT"
-    ],
-    [
-     2025,
-     "3,973 yds · 34 TD · 6 INT"
-    ],
-    [
-     2026,
-     "4,330 yds · 38 TD · 4 INT · 3 rush TD"
-    ]
-   ],
-   "ht": "6'3\"",
-   "wt": 205,
-   "cls": "Jr"
-  },
   "Arch Manning": {
    "espn": "4870906",
    "stats": "3,070 yds · 26 TD · 12 INT · 5 rush TD",
@@ -541,31 +541,6 @@
    ],
    "ht": "6'4\"",
    "wt": 222,
-   "cls": "Sr"
-  },
-  "Dante Moore": {
-   "espn": "4870921",
-   "stats": "926 yds · 9 TD · 0 INT",
-   "career": [
-    [
-     2023,
-     "1,610 yds · 11 TD · 9 INT"
-    ],
-    [
-     2024,
-     "49 yds · 0 TD · 0 INT"
-    ],
-    [
-     2025,
-     "3,565 yds · 30 TD · 10 INT"
-    ],
-    [
-     2026,
-     "926 yds · 9 TD · 0 INT"
-    ]
-   ],
-   "ht": "6'3\"",
-   "wt": 220,
    "cls": "Sr"
   },
   "Raleek Brown": {
@@ -887,31 +862,6 @@
    ],
    "ht": "6'0\"",
    "wt": 215,
-   "cls": "Jr"
-  },
-  "LaNorris Sellers": {
-   "espn": "4875127",
-   "stats": "2,312 yds · 18 TD · 8 INT · 777 rush yds · 8 rush TD",
-   "career": [
-    [
-     2023,
-     "86 yds · 2 TD · 0 INT"
-    ],
-    [
-     2024,
-     "2,534 yds · 18 TD · 7 INT · 674 rush yds · 7 rush TD"
-    ],
-    [
-     2025,
-     "2,437 yds · 13 TD · 8 INT · 5 rush TD"
-    ],
-    [
-     2026,
-     "2,312 yds · 18 TD · 8 INT · 777 rush yds · 8 rush TD"
-    ]
-   ],
-   "ht": "6'3\"",
-   "wt": 238,
    "cls": "Jr"
   },
   "Cayden Lee": {
