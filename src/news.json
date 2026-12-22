@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "items": [
   {
    "name": "De'Von Achane",
@@ -29,15 +29,6 @@
    "until": "2027-01-10"
   },
   {
-   "name": "Daniel Jones",
-   "espn": "3917792",
-   "redraft": 0.5,
-   "dynasty": 0.88,
-   "note": "After the Colts released him, he signed with Atlanta's practice squad. With Michael Penix Jr. on IR he is now Andy Dalton's backup, not a starter.",
-   "date": "2026-12-10",
-   "until": "2027-01-10"
-  },
-  {
    "name": "Aaron Rodgers",
    "espn": "8439",
    "redraft": 0.4,
@@ -49,20 +40,11 @@
   {
    "name": "Mason Rudolph",
    "espn": "3116407",
-   "redraft": 1.2,
-   "dynasty": 1.05,
-   "note": "Takes over as Pittsburgh's starting quarterback after Aaron Rodgers was benched and released, starting with Friday's game against the Broncos.",
-   "date": "2026-11-26",
-   "until": "2027-01-10"
-  },
-  {
-   "name": "J.K. Dobbins",
-   "espn": "4241985",
-   "redraft": 1.0,
+   "redraft": 0.05,
    "dynasty": 0.95,
-   "note": "Now in Jacksonville after Denver waived him. He ran for a touchdown against Pittsburgh on Monday night while sharing the work with Bhayshul Tuten, who is back from his foot and ankle injuries.",
-   "date": "2026-12-15",
-   "until": "2026-12-28"
+   "note": "Has a grade 3 hamstring strain from Sunday's tie with Baltimore and is expected to miss at least the rest of the regular season. Will Howard takes over as Pittsburgh's starter.",
+   "date": "2026-12-22",
+   "until": "2027-02-15"
   },
   {
    "name": "Michael Penix Jr.",
@@ -148,11 +130,11 @@
   {
    "name": "Quinshon Judkins",
    "espn": "4685702",
-   "redraft": 0.65,
+   "redraft": 0.9,
    "dynasty": 1.0,
-   "note": "Ruled out of Sunday's game against the Giants; he's still in the concussion protocol and hasn't practiced since Week 13. Raheim Sanders and Dylan Sampson share the work again.",
-   "date": "2026-12-19",
-   "until": "2026-12-27"
+   "note": "Still in the concussion protocol, but Todd Monken expects him to practice this week, which puts a Week 16 return in play.",
+   "date": "2026-12-22",
+   "until": "2026-12-30"
   },
   {
    "name": "Tucker Kraft",
@@ -168,18 +150,18 @@
    "espn": "4360310",
    "redraft": 0.65,
    "dynasty": 1.0,
-   "note": "The Jaguars ruled him out of Sunday's game against Houston because of his concussion. Quinn Ewers makes the start, and Lawrence's status for Week 16 depends on clearing the protocol.",
-   "date": "2026-12-19",
-   "until": "2026-12-27"
+   "note": "Remains in the concussion protocol after missing Week 15, his third documented NFL concussion. Quinn Ewers starts again if he isn't cleared for Week 16.",
+   "date": "2026-12-22",
+   "until": "2026-12-30"
   },
   {
    "name": "Davante Adams",
    "espn": "16800",
-   "redraft": 0.5,
+   "redraft": 0.85,
    "dynasty": 1.0,
-   "note": "Still on injured reserve with a hamstring injury and out for Week 15. Sean McVay said \"maybe next week\" about a return, and the Rams haven't opened his practice window yet.",
-   "date": "2026-12-17",
-   "until": "2027-01-03"
+   "note": "The Rams are opening his 21-day practice window this week, and Sean McVay hopes he can return from injured reserve for Friday's game against Seattle.",
+   "date": "2026-12-22",
+   "until": "2026-12-31"
   },
   {
    "name": "Colston Loveland",
@@ -202,11 +184,11 @@
   {
    "name": "TreVeyon Henderson",
    "espn": "4432710",
-   "redraft": 1.0,
+   "redraft": 0.85,
    "dynasty": 1.0,
-   "note": "Back at practice after an illness that has kept him out since Week 7. The Patriots have 21 days to activate him from injured reserve, and it isn't settled whether he'll play Monday at Kansas City.",
-   "date": "2026-12-16",
-   "until": "2026-12-30"
+   "note": "The Patriots chose not to activate him from injured reserve for Monday's win at Kansas City. His practice window runs into early January, and Rhamondre Stevenson stays the lead back.",
+   "date": "2026-12-22",
+   "until": "2027-01-06"
   },
   {
    "name": "Bucky Irving",
@@ -225,15 +207,6 @@
    "note": "On track to lead Tampa Bay's backfield Sunday against the Saints with Bucky Irving away from the team and Kenny Gainwell on injured reserve. His dynasty value has already jumped.",
    "date": "2026-12-18",
    "until": "2027-01-03"
-  },
-  {
-   "name": "Denzel Boston",
-   "espn": "4832800",
-   "redraft": 1.0,
-   "dynasty": 1.0,
-   "note": "Cleared the concussion protocol on Saturday, so the quad injury is the only thing left on his report for Sunday's game against the Giants.",
-   "date": "2026-12-20",
-   "until": "2026-12-27"
   },
   {
    "name": "Mike Evans",
@@ -292,11 +265,11 @@
   {
    "name": "Carnell Tate",
    "espn": "4871023",
-   "redraft": 0.8,
+   "redraft": 0.6,
    "dynasty": 1.0,
-   "note": "Hurt his ankle in the first quarter against the Colts and was ruled out. It's believed to be a low ankle sprain, with an MRI scheduled for Monday ahead of the Week 16 trip to Las Vegas.",
-   "date": "2026-12-21",
-   "until": "2026-12-30"
+   "note": "Has a low-grade ankle sprain from Sunday's win over Indianapolis and is considered week to week, so Week 16 is in doubt.",
+   "date": "2026-12-22",
+   "until": "2027-01-06"
   },
   {
    "name": "Chase Brown",
@@ -306,6 +279,51 @@
    "note": "Left late in Sunday's blowout loss to Carolina with a left ankle injury after 88 rushing yards. His practice reports this week will show whether he can play Saturday at Indianapolis.",
    "date": "2026-12-21",
    "until": "2026-12-30"
+  },
+  {
+   "name": "Will Howard",
+   "espn": "4429955",
+   "redraft": 1.25,
+   "dynasty": 1.08,
+   "until": "2027-01-10",
+   "note": "Named Pittsburgh's starter for Week 16 against Carolina with Mason Rudolph hurt. The 2025 sixth-round pick has yet to play in a regular-season game.",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Kedon Slovis",
+   "espn": "4428512",
+   "redraft": 0.6,
+   "dynasty": 0.97,
+   "until": "2026-12-30",
+   "note": "Hurt his abdomen in the loss to the Jets and has been ruled out for Week 16, so rookie Carson Beck starts against New Orleans.",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Carson Beck",
+   "espn": "4430841",
+   "redraft": 1.15,
+   "dynasty": 1.03,
+   "until": "2026-12-30",
+   "note": "Will make the second start of his rookie season Sunday against the Saints with Kedon Slovis out.",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Amon-Ra St. Brown",
+   "espn": "4374302",
+   "redraft": 0.9,
+   "dynasty": 1.0,
+   "until": "2026-12-30",
+   "note": "Left the Vikings game with a rib injury after a hard hit. Dan Campbell says it isn't long-term, and he could play next Monday against the Giants.",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Saquon Barkley",
+   "espn": "3929630",
+   "redraft": 0.8,
+   "dynasty": 1.0,
+   "until": "2026-12-30",
+   "note": "Suffered his third stinger of the season against Seattle and didn't return after halftime. The Eagles are out of the playoff race, which adds risk that they limit him.",
+   "date": "2026-12-22"
   }
  ]
 }
