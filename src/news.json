@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "items": [
   {
    "name": "De'Von Achane",
@@ -29,15 +29,6 @@
    "until": "2027-01-10"
   },
   {
-   "name": "Aaron Rodgers",
-   "espn": "8439",
-   "redraft": 0.4,
-   "dynasty": 0.6,
-   "note": "The Steelers benched him for Friday's game against Denver and released him a day later. He's a 43-year-old free agent who had already called 2026 his final season.",
-   "date": "2026-11-26",
-   "until": "2027-01-10"
-  },
-  {
    "name": "Mason Rudolph",
    "espn": "3116407",
    "redraft": 0.05,
@@ -51,8 +42,8 @@
    "espn": "4360423",
    "redraft": 0.15,
    "dynasty": 0.97,
-   "note": "The Falcons moved him to injured reserve with his left (throwing) shoulder injury, so he misses at least four games, covering the fantasy playoffs. Andy Dalton starts in his place.",
-   "date": "2026-12-10",
+   "note": "On injured reserve with a left (throwing) shoulder strain and could return for Atlanta's season finale against Carolina. Daniel Jones, not Andy Dalton, starts Week 16.",
+   "date": "2026-12-23",
    "until": "2027-01-10"
   },
   {
@@ -274,10 +265,10 @@
   {
    "name": "Chase Brown",
    "espn": "4362238",
-   "redraft": 0.9,
+   "redraft": 0.8,
    "dynasty": 1.0,
-   "note": "Left late in Sunday's blowout loss to Carolina with a left ankle injury after 88 rushing yards. His practice reports this week will show whether he can play Saturday at Indianapolis.",
-   "date": "2026-12-21",
+   "note": "Sprained his left ankle late in the loss to Carolina. NFL Network says his Week 16 status is in real doubt, though Zac Taylor says he has a chance to play Saturday at Indianapolis. It isn't considered a long-term injury.",
+   "date": "2026-12-23",
    "until": "2026-12-30"
   },
   {
@@ -324,6 +315,42 @@
    "until": "2026-12-30",
    "note": "Suffered his third stinger of the season against Seattle and didn't return after halftime. The Eagles are out of the playoff race, which adds risk that they limit him.",
    "date": "2026-12-22"
+  },
+  {
+   "name": "Samaje Perine",
+   "espn": "3116389",
+   "redraft": 1.1,
+   "dynasty": 1.0,
+   "until": "2026-12-30",
+   "note": "Would lead Cincinnati's backfield Saturday at Indianapolis if Chase Brown's ankle keeps him out.",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Bijan Robinson",
+   "espn": "4430807",
+   "redraft": 0.85,
+   "dynasty": 1.0,
+   "until": "2026-12-30",
+   "note": "Imaging on his knee showed no structural damage, but it was stiff and swollen Monday and he's day to day. Atlanta hasn't decided whether he plays Sunday against Tampa Bay.",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Daniel Jones",
+   "espn": "3917792",
+   "redraft": 1.15,
+   "dynasty": 1.05,
+   "until": "2027-01-10",
+   "note": "Kevin Stefanski named him Atlanta's starter for Sunday against Tampa Bay, his first start since the Colts released him. The Falcons want to see whether he's an option for 2027.",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Jeremiyah Love",
+   "espn": "4870808",
+   "redraft": 0.75,
+   "dynasty": 1.0,
+   "until": "2026-12-30",
+   "note": "His injured-reserve practice window closes Wednesday afternoon, and Mike LaFleur wasn't sure the Cardinals will activate him. If they don't, the high ankle sprain ends his rookie season.",
+   "date": "2026-12-23"
   }
  ]
 }
