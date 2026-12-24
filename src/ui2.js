@@ -272,6 +272,24 @@ function openSearch() {
   $('#gq').focus();
 }
 
+/* ESPN contract for the current season. ESPN has no record for some players (new signings, practice-squad call-ups)
+   and keeps stale ones for others (released players still show the old team's deal, inactive, "signed through" a past year).
+   So: try this season; if it's missing, zero or stale, read the player's list of contract years and use the newest good one. */
+async function loadContract(id, year) {
+  const root = 'https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/athletes/' + id + '/contracts';
+  const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+  const good = c => c && c.salary > 0 && c.active !== false && !(c.signedThrough && c.signedThrough < year);
+  const cur = await get(root + '/' + year);
+  if (good(cur)) return cur;
+  const list = await get(root + '?limit=50');
+  const years = ((list && list.items) || []).map(i => +((String(i.$ref || '').match(/contracts\/(\d{4})/) || [])[1])).filter(y => y && y !== year).sort((a, b) => b - a);
+  for (const y of years.filter(y => y > year).reverse().concat(years.filter(y => y < year))) {
+    const c = await get(root + '/' + y);
+    if (good(c)) return Object.assign(c, { fromYear: y });
+  }
+  return { none: true, stale: !!cur };
+}
+
 /* ---------- Live ESPN details on player cards (Home Screen app only; the claude.ai page can't reach ESPN) ---------- */
 async function loadLive(p) {
   const el = document.getElementById('pLive');
@@ -280,7 +298,7 @@ async function loadLive(p) {
   const base = 'https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/' + p.espn;
   try {
     const ctYear = new Date().getMonth() < 2 ? new Date().getFullYear() - 1 : new Date().getFullYear();
-    const [a, st, gl, ct] = await Promise.all([fetch(base).then(r => r.json()), fetch(base + '/stats').then(r => r.json()).catch(() => ({})), fetch(base + '/gamelog').then(r => r.json()).catch(() => ({})), fetch('https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/athletes/' + p.espn + '/contracts/' + ctYear).then(r => r.ok ? r.json() : null).catch(() => null)]);
+    const [a, st, gl, ct] = await Promise.all([fetch(base).then(r => r.json()), fetch(base + '/stats').then(r => r.json()).catch(() => ({})), fetch(base + '/gamelog').then(r => r.json()).catch(() => ({})), loadContract(p.espn, ctYear)]);
     const at = a.athlete || a;
     const bio = [at.age ? 'Age ' + at.age : '', at.displayHeight && at.displayWeight ? at.displayHeight + ', ' + at.displayWeight : '', at.displayExperience || '', at.college && at.college.name ? at.college.name : '', at.displayDraft || ''].filter(Boolean).join(' · ');
     const cur = c => { const rows = (c.statistics || []); const last = rows[rows.length - 1]; return last && last.season ? { y: last.season.year, v: Object.fromEntries((c.labels || []).map((l, i) => [l, last.stats[i]])) } : null; };
@@ -324,7 +342,8 @@ async function loadLive(p) {
       games = '<h3 class="mt">Last ' + Math.min(5, evs.length) + ' games' + (skill ? ' · ' + avg.toFixed(1) + (isK ? ' pts avg' : ' PPR avg') : '') + '</h3><table class="roster"><tbody>' + shown.map(row => { const e = (gl.events || {})[row.eventId] || {}; return '<tr><td class="slot">Wk ' + (e.week || '') + '</td><td class="small">' + esc((e.atVs || '') + ' ' + ((e.opponent || {}).abbreviation || '')) + ' <span class="' + (e.gameResult === 'W' ? 'pos-d' : 'neg-d') + '">' + esc((e.gameResult || '') + ' ' + (e.score || '')) + '</span></td><td class="small">' + esc(line(row)) + '</td>' + (skill ? '<td class="num"><b class="ppr' + (fpts(row) >= (isK ? 12 : 20) ? ' hi' : fpts(row) < (isK ? 5 : 8) ? ' lo' : '') + '">' + fpts(row).toFixed(1) + '</b><div class="small muted">' + (isK ? 'pts' : 'PPR') + '</div></td>' : '') + '</tr>'; }).join('') + '</tbody></table>';
     }
     const money = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e8 ? 0 : 1).replace(/\.0$/, '') + 'M' : '$' + Math.round(v / 1e3) + 'K';
-    const contract = ct && ct.salary ? '<div class="contract"><span class="ct-k">Contract</span><b>' + money(ct.salary) + '</b> this season' +
+    const contract = ct && ct.none ? '<div class="contract"><span class="ct-k">Contract</span><span class="muted">' + (ct.stale ? 'ESPN’s contract record for this player is out of date' : 'ESPN has no contract on file') + '</span></div>' :
+      ct && ct.salary ? '<div class="contract"><span class="ct-k">Contract</span><b>' + money(ct.salary) + '</b> ' + (ct.fromYear ? 'in ' + ct.fromYear : 'this season') +
       (ct.signedThrough ? ' · signed through <b>' + ct.signedThrough + '</b>' + (ct.yearsRemaining != null ? ' (' + (ct.yearsRemaining > 0 ? ct.yearsRemaining + ' yr' + (ct.yearsRemaining > 1 ? 's' : '') + ' left after this one' : 'final year') + ')' : '') : '') +
       (ct.salaryRemaining && ct.salaryRemaining > ct.salary ? ' · <b>' + money(ct.salaryRemaining) + '</b> left on the deal' : '') + '</div>' : '';
     el.innerHTML = (bio ? '<p class="small muted">' + esc(bio) + '</p>' : '') + contract + (parts.length ? '<h3 class="mt">' + (season || '') + ' season' + (gp.GP ? ' · ' + gp.GP + ' games' : '') + '</h3><p class="small">' + parts.map(esc).join('<br>') + '</p>' : '') + games + '<p class="small muted">Live from ESPN.</p>';
