@@ -12,16 +12,19 @@ const ui = { view: 'team', teamView: null, ideaTeam: '', ideaShape: '', calc: { 
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-/* Contract from OverTheCap (via nflverse, refreshed daily): [team, year signed, years, total $M, per-year $M, guaranteed $M, OTC page, current]. */
+/* Contract from OverTheCap (via nflverse, refreshed daily): [team, year signed, years, total $M, per-year $M, guaranteed $M, OTC page, current, last season, $M owed after this season]. */
 function contractInfo(p) { return p && p.espn && typeof CONTRACTS !== 'undefined' && CONTRACTS && CONTRACTS.c ? CONTRACTS.c[String(p.espn)] || null : null; }
 function contractBox(p) {
   const c = contractInfo(p);
   if (!c) return '';
-  const [team, signed, years, value, apy, gtd, otc, cur] = c;
+  const [team, signed, years, value, apy, gtd, otc, cur, end, left] = c;
+  const season = CONTRACTS.season, more = end ? end - season : null;
   const m = v => v >= 1 ? '$' + (+v.toFixed(v >= 100 ? 0 : 1)) + 'M' : '$' + Math.round(v * 1000) + 'K';
-  return '<div class="contract"><span class="ct-k">Contract</span>' + years + '-year deal with the ' + esc(team) + ' signed in ' + signed + ': <b>' + m(value) + '</b>' +
+  return '<div class="contract"><span class="ct-k">Contract</span>' + years + '-year ' + (end && end - signed + 1 > years ? 'extension' : 'deal') + ' with the ' + esc(team) + ' signed in ' + signed + ': <b>' + m(value) + '</b>' +
     (years > 1 ? ' (' + m(apy) + ' a year)' : '') + (gtd > 0 ? ', ' + m(gtd) + ' guaranteed' : '') +
     (cur ? '' : ' <span class="muted">(OverTheCap no longer lists this as his current deal)</span>') +
+    (more > 0 ? '<br>Runs through <b>' + end + '</b>: ' + more + ' more season' + (more > 1 ? 's' : '') + ' after this one' + (left > 0 ? ', ' + m(left) + ' still to be paid' : '') :
+      more === 0 ? '<br><b>Final year</b>: the deal runs out after the ' + season + ' season' : '') +
     (/^[\w-]+\/\d+$/.test(otc || '') ? ' · <a href="https://overthecap.com/player/' + otc + '/" target="_blank" rel="noopener">OverTheCap</a>' : '') + '</div>';
 }
 const fmt = n => Math.round(n || 0).toLocaleString('en-US');

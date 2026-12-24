@@ -251,15 +251,38 @@ def refresh_rookie_ppg(fetch=get_json, path=None):
     print('Rookie points:', len(out))
 
 
+def contract_end(seasons, team, signed):
+    """Last season of the current deal and the cash still owed after this season, from OverTheCap's year-by-year table.
+    Void years (on the books for cap purposes but paying nothing) don't count."""
+    end, left = None, 0.0
+    for y in seasons:
+        try:
+            yr = int(y.get('year'))
+        except (TypeError, ValueError):
+            continue  # the 'Total' row
+        if y.get('team') != team or yr < signed:
+            continue
+        cash, base = y.get('cash_paid'), y.get('base_salary') or 0
+        if (cash if cash is not None else base) > 0:
+            end = max(end or yr, yr)
+            if yr > SEASON:
+                left += cash if cash is not None else base
+    return end, round(left, 3)
+
+
 def refresh_contracts():
     """Contracts for every QB/RB/WR/TE/K from OverTheCap, via nflverse's free daily export on GitHub.
+    The .rds file carries OverTheCap's year-by-year table (read with scripts/rds.py, no extra packages);
     nflverse's player table maps OverTheCap players to ESPN ids. Writes src/contracts.json:
-    {espn_id: [team, year signed, years, total $M, per-year $M, guaranteed $M, OverTheCap page, current 1/0]}."""
-    import csv, gzip, io
+    {espn_id: [team, year signed, years, total $M, per-year $M, guaranteed $M, OverTheCap page, current 1/0,
+               last season of the deal, $M still owed after this season]}."""
+    import csv, io
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import rds
     base = 'https://github.com/nflverse/nflverse-data/releases/download/'
     try:
-        with urllib.request.urlopen(urllib.request.Request(base + 'contracts/historical_contracts.csv.gz', headers=UA), timeout=120) as r:
-            rows = list(csv.DictReader(io.StringIO(gzip.decompress(r.read()).decode('utf-8'))))
+        with urllib.request.urlopen(urllib.request.Request(base + 'contracts/historical_contracts.rds', headers=UA), timeout=180) as r:
+            rows = rds.frame_rows(rds.read_rds(r.read()))
         with urllib.request.urlopen(urllib.request.Request(base + 'players/players.csv', headers=UA), timeout=120) as r:
             people = list(csv.DictReader(io.StringIO(r.read().decode('utf-8'))))
     except Exception as e:  # noqa: BLE001
@@ -270,29 +293,33 @@ def refresh_contracts():
     f = lambda v: round(float(v or 0), 3)
     best = {}
     for x in rows:
-        if x['position'] not in ('QB', 'RB', 'WR', 'TE', 'K', 'FB'):
+        if x.get('position') not in ('QB', 'RB', 'WR', 'TE', 'K', 'FB'):
             continue
-        espn = (by_gsis.get(x['gsis_id']) or by_otc.get(x['otc_id']) or '').split('.')[0]
+        espn = (by_gsis.get(x.get('gsis_id') or '') or by_otc.get(str(x.get('otc_id') or '')) or '').split('.')[0]
         if not espn:
             continue
-        cur = x['is_active'] == 'TRUE'
+        cur = bool(x.get('is_active'))
         try:
             signed, years = int(x['year_signed']), int(x['years'])
-        except ValueError:
+        except (TypeError, ValueError):
             continue
+        seasons = rds.frame_rows(x['season_history']) if getattr(x.get('season_history'), 'attr', {}).get('names') else []
+        end, left = contract_end(seasons, x.get('team'), signed)
+        if not end:  # OverTheCap's yearly table hasn't caught up with this deal yet
+            end, left = signed + years - 1, None
         # A deal OverTheCap no longer marks current is kept only if it still runs through this season.
-        if not cur and signed + years - 1 < SEASON:
+        if not cur and end < SEASON:
             continue
-        rank = (cur, signed, f(x['value']))
+        rank = (cur, signed, f(x.get('value')))
         if espn not in best or rank > best[espn][0]:
-            best[espn] = (rank, [x['team'], signed, years, f(x['value']), f(x['apy']), f(x['guaranteed']), (x.get('player_page') or '').replace('https://overthecap.com/player/', '').strip('/'), 1 if cur else 0])
+            page = (x.get('player_page') or '').replace('https://overthecap.com/player/', '').strip('/')
+            best[espn] = (rank, [x.get('team'), signed, years, f(x.get('value')), f(x.get('apy')), f(x.get('guaranteed')), page, 1 if cur else 0, end, left])
     out = {k: v[1] for k, v in best.items()}
     if len(out) < 400:
         print('Contract list looks incomplete (%d); keeping previous file' % len(out))
         return
     json.dump({'asOf': date.today().isoformat(), 'season': SEASON, 'c': out}, open(os.path.join(SRC, 'contracts.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
     print('Contracts:', len(out))
-
 
 if __name__ == '__main__':
     refresh_values()
