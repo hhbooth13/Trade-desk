@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "items": [
   {
    "name": "De'Von Achane",
@@ -139,29 +139,29 @@
   {
    "name": "Trevor Lawrence",
    "espn": "4360310",
-   "redraft": 0.65,
+   "redraft": 0.8,
    "dynasty": 1.0,
-   "note": "Remains in the concussion protocol after missing Week 15, his third documented NFL concussion. Quinn Ewers starts again if he isn't cleared for Week 16.",
-   "date": "2026-12-22",
+   "note": "Returned to practice as a full participant Wednesday but was still in the concussion protocol. Quinn Ewers starts if he isn't cleared for Week 16 against Dallas.",
+   "date": "2026-12-24",
    "until": "2026-12-30"
   },
   {
    "name": "Davante Adams",
    "espn": "16800",
-   "redraft": 0.85,
+   "redraft": 0.75,
    "dynasty": 1.0,
-   "note": "The Rams are opening his 21-day practice window this week, and Sean McVay hopes he can return from injured reserve for Friday's game against Seattle.",
-   "date": "2026-12-22",
-   "until": "2026-12-31"
+   "note": "Practiced on a limited basis, but the Rams ruled him out of Friday's game against Seattle. He remains in his injured-reserve practice window and could return for the final two weeks.",
+   "date": "2026-12-24",
+   "until": "2027-01-06"
   },
   {
    "name": "Colston Loveland",
    "espn": "4723086",
-   "redraft": 0.85,
+   "redraft": 0.95,
    "dynasty": 1.0,
-   "note": "Won't practice this week because of a sprained MCL, so he's set to miss Saturday's game at Buffalo, his third in a row. NFL Network's original estimate was two to four weeks, which makes Week 16 possible but not certain.",
-   "date": "2026-12-16",
-   "until": "2027-01-03"
+   "note": "Was a full participant in practice Wednesday after missing three games with a sprained MCL, putting him on track to play in Week 16.",
+   "date": "2026-12-24",
+   "until": "2026-12-30"
   },
   {
    "name": "Tyler Shough",
@@ -236,15 +236,6 @@
    "until": "2026-12-30"
   },
   {
-   "name": "Joe Milton",
-   "espn": "4360698",
-   "redraft": 0.05,
-   "dynasty": 1.0,
-   "note": "An MRI showed a high ankle sprain, and NFL Network and ESPN report he will likely miss the last three regular-season games. Tanner McKee is in line to start Thursday against Houston.",
-   "date": "2026-12-21",
-   "until": "2027-02-15"
-  },
-  {
    "name": "Drake London",
    "espn": "4426502",
    "redraft": 0.75,
@@ -310,20 +301,11 @@
   {
    "name": "Saquon Barkley",
    "espn": "3929630",
-   "redraft": 0.8,
-   "dynasty": 1.0,
-   "until": "2026-12-30",
-   "note": "Suffered his third stinger of the season against Seattle and didn't return after halftime. The Eagles are out of the playoff race, which adds risk that they limit him.",
-   "date": "2026-12-22"
-  },
-  {
-   "name": "Samaje Perine",
-   "espn": "3116389",
-   "redraft": 1.1,
-   "dynasty": 1.0,
-   "until": "2026-12-30",
-   "note": "Would lead Cincinnati's backfield Saturday at Indianapolis if Chase Brown's ankle keeps him out.",
-   "date": "2026-12-23"
+   "redraft": 0.01,
+   "dynasty": 0.92,
+   "until": "2027-02-15",
+   "note": "The Eagles put him on injured reserve with a neck injury after his third stinger of the season, ending his year with Philadelphia out of the playoff race. Repeated neck issues and his age (30 next season) add some doubt for 2027.",
+   "date": "2026-12-24"
   },
   {
    "name": "Bijan Robinson",
@@ -346,11 +328,29 @@
   {
    "name": "Jeremiyah Love",
    "espn": "4870808",
-   "redraft": 0.75,
+   "redraft": 0.85,
    "dynasty": 1.0,
-   "until": "2026-12-30",
-   "note": "His injured-reserve practice window closes Wednesday afternoon, and Mike LaFleur wasn't sure the Cardinals will activate him. If they don't, the high ankle sprain ends his rookie season.",
-   "date": "2026-12-23"
+   "until": "2027-01-06",
+   "note": "Mike LaFleur said Wednesday he's confident the Cardinals will activate him from injured reserve Thursday, the deadline. Even if he's activated, his workload Sunday at New Orleans is uncertain after a significant ankle injury, and Tyler Allgeier would start if he stays on IR.",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Jake Ferguson",
+   "espn": "4242355",
+   "redraft": 0.01,
+   "dynasty": 1.0,
+   "note": "Had cleanup surgery on a partially torn MCL and PCL in his left knee and went on injured reserve, ending his season. He chose to have it done now rather than in the offseason, which should help him be ready for 2027.",
+   "date": "2026-12-24",
+   "until": "2027-02-15"
+  },
+  {
+   "name": "Tank Bigsby",
+   "espn": "4429013",
+   "redraft": 1.2,
+   "dynasty": 1.0,
+   "note": "Becomes Philadelphia's lead running back with Saquon Barkley on injured reserve and Will Shipley ruled out Thursday against Houston. His dynasty value has already climbed.",
+   "date": "2026-12-24",
+   "until": "2027-01-10"
   }
  ]
 }
