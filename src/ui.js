@@ -12,6 +12,18 @@ const ui = { view: 'team', teamView: null, ideaTeam: '', ideaShape: '', calc: { 
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* Contract from OverTheCap (via nflverse, refreshed daily): [team, year signed, years, total $M, per-year $M, guaranteed $M, OTC page, current]. */
+function contractInfo(p) { return p && p.espn && typeof CONTRACTS !== 'undefined' && CONTRACTS && CONTRACTS.c ? CONTRACTS.c[String(p.espn)] || null : null; }
+function contractBox(p) {
+  const c = contractInfo(p);
+  if (!c) return '';
+  const [team, signed, years, value, apy, gtd, otc, cur] = c;
+  const m = v => v >= 1 ? '$' + (+v.toFixed(v >= 100 ? 0 : 1)) + 'M' : '$' + Math.round(v * 1000) + 'K';
+  return '<div class="contract"><span class="ct-k">Contract</span>' + years + '-year deal with the ' + esc(team) + ' signed in ' + signed + ': <b>' + m(value) + '</b>' +
+    (years > 1 ? ' (' + m(apy) + ' a year)' : '') + (gtd > 0 ? ', ' + m(gtd) + ' guaranteed' : '') +
+    (cur ? '' : ' <span class="muted">(OverTheCap no longer lists this as his current deal)</span>') +
+    (/^[\w-]+\/\d+$/.test(otc || '') ? ' · <a href="https://overthecap.com/player/' + otc + '/" target="_blank" rel="noopener">OverTheCap</a>' : '') + '</div>';
+}
 const fmt = n => Math.round(n || 0).toLocaleString('en-US');
 const sgn = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
 const when = t => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
@@ -999,6 +1011,7 @@ function openPlayer(id) {
     (p.proj != null ? kv('Proj this week', p.proj.toFixed(1)) : '') + (p.avg != null ? kv('Season avg', p.avg.toFixed(1)) : '') + (p.owned != null ? kv('Rostered', Math.round(p.owned) + '%') : '') + '</div>' +
     (p.est ? '<p class="small muted">* ' + esc(p.estWhy || '') + '</p>' : '') +
     (p.news ? '<div class="newsbox"><b>News · ' + esc(when(p.news.date)) + '</b><p>' + esc(p.news.note) + '</p>' + (p.newsAdj ? '<span class="small muted">Value adjusted ' + (p.news.factor < 1 ? 'down ' + Math.round((1 - p.news.factor) * 100) + '%' : 'up ' + Math.round((p.news.factor - 1) * 100) + '%') + ' for this.</span>' : '') + '</div>' : '') +
+    contractBox(p) +
     '<div id="pLive"></div>' +
     (games && games.length ? '<h3 class="mt">Fantasy playoffs</h3><div class="row">' + games.map(g => '<div class="c"><div class="small muted">Wk ' + g.w + '</div>' + (g.opp === 'BYE' ? '<span class="opp bye">BYE</span>' : g.opp ? '<span class="opp ' + (g.ease >= 1.08 ? 'easy' : g.ease <= 0.92 ? 'hard' : 'mid') + '">' + esc(g.opp) + '</span>' : '<span class="muted">?</span>') + '</div>').join('') + '</div>' : '') +
     '<div class="row mt">' +
