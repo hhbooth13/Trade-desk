@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "items": [
   {
    "name": "De'Von Achane",
@@ -137,15 +137,6 @@
    "until": "2027-02-15"
   },
   {
-   "name": "Trevor Lawrence",
-   "espn": "4360310",
-   "redraft": 0.8,
-   "dynasty": 1.0,
-   "note": "Returned to practice as a full participant Wednesday but was still in the concussion protocol. Quinn Ewers starts if he isn't cleared for Week 16 against Dallas.",
-   "date": "2026-12-24",
-   "until": "2026-12-30"
-  },
-  {
    "name": "Davante Adams",
    "espn": "16800",
    "redraft": 0.75,
@@ -153,15 +144,6 @@
    "note": "Practiced on a limited basis, but the Rams ruled him out of Friday's game against Seattle. He remains in his injured-reserve practice window and could return for the final two weeks.",
    "date": "2026-12-24",
    "until": "2027-01-06"
-  },
-  {
-   "name": "Colston Loveland",
-   "espn": "4723086",
-   "redraft": 0.95,
-   "dynasty": 1.0,
-   "note": "Was a full participant in practice Wednesday after missing three games with a sprained MCL, putting him on track to play in Week 16.",
-   "date": "2026-12-24",
-   "until": "2026-12-30"
   },
   {
    "name": "Tyler Shough",
@@ -220,28 +202,28 @@
   {
    "name": "Zach Charbonnet",
    "espn": "4426385",
-   "redraft": 0.75,
+   "redraft": 0.6,
    "dynasty": 1.0,
-   "note": "Left Saturday's win in Philadelphia with a concussion and was ruled out. He has to clear the protocol before Seattle's Week 16 game, and Emanuel Wilson took over the backfield after he left.",
-   "date": "2026-12-20",
-   "until": "2026-12-30"
+   "note": "Seattle ruled him out of Friday's Christmas game against the Rams because he hasn't cleared the concussion protocol. He'd have two regular-season games left after that.",
+   "date": "2026-12-25",
+   "until": "2027-01-06"
   },
   {
    "name": "Emanuel Wilson",
    "espn": "4887558",
-   "redraft": 1.15,
+   "redraft": 1.2,
    "dynasty": 1.0,
-   "note": "Handled Seattle's backfield in the fourth quarter against the Eagles after Zach Charbonnet's concussion. With Jadarian Price already out for the year, he'd lead the work if Charbonnet misses Week 16.",
-   "date": "2026-12-20",
-   "until": "2026-12-30"
+   "note": "Leads Seattle's backfield Friday against the Rams with Zach Charbonnet out with a concussion and Jadarian Price done for the year. His values have already jumped.",
+   "date": "2026-12-25",
+   "until": "2027-01-06"
   },
   {
    "name": "Drake London",
    "espn": "4426502",
-   "redraft": 0.75,
+   "redraft": 0.8,
    "dynasty": 1.0,
-   "note": "Left Sunday's win over Washington in the second quarter with a concussion and didn't return. He has to clear the protocol before Atlanta's Week 16 game against Tampa Bay.",
-   "date": "2026-12-21",
+   "note": "Got in limited practices this week but is still in the concussion protocol, so he needs clearance before Sunday's game against Tampa Bay.",
+   "date": "2026-12-25",
    "until": "2026-12-30"
   },
   {
@@ -256,10 +238,10 @@
   {
    "name": "Chase Brown",
    "espn": "4362238",
-   "redraft": 0.8,
+   "redraft": 0.9,
    "dynasty": 1.0,
-   "note": "Sprained his left ankle late in the loss to Carolina. NFL Network says his Week 16 status is in real doubt, though Zac Taylor says he has a chance to play Saturday at Indianapolis. It isn't considered a long-term injury.",
-   "date": "2026-12-23",
+   "note": "Listed as questionable for Saturday at Indianapolis with a left ankle sprain after limited practices. He and Zac Taylor both sound optimistic that he plays.",
+   "date": "2026-12-25",
    "until": "2026-12-30"
   },
   {
@@ -310,11 +292,11 @@
   {
    "name": "Bijan Robinson",
    "espn": "4430807",
-   "redraft": 0.85,
+   "redraft": 0.75,
    "dynasty": 1.0,
    "until": "2026-12-30",
-   "note": "Imaging on his knee showed no structural damage, but it was stiff and swollen Monday and he's day to day. Atlanta hasn't decided whether he plays Sunday against Tampa Bay.",
-   "date": "2026-12-23"
+   "note": "Missed practice Wednesday and Thursday with the knee injury from Week 15. Imaging found no structural damage and Kevin Stefanski calls him day to day, but his status for Sunday against Tampa Bay is uncertain.",
+   "date": "2026-12-25"
   },
   {
    "name": "Daniel Jones",
@@ -328,11 +310,11 @@
   {
    "name": "Jeremiyah Love",
    "espn": "4870808",
-   "redraft": 0.85,
+   "redraft": 0.95,
    "dynasty": 1.0,
-   "until": "2027-01-06",
-   "note": "Mike LaFleur said Wednesday he's confident the Cardinals will activate him from injured reserve Thursday, the deadline. Even if he's activated, his workload Sunday at New Orleans is uncertain after a significant ankle injury, and Tyler Allgeier would start if he stays on IR.",
-   "date": "2026-12-24"
+   "until": "2027-01-03",
+   "note": "The Cardinals activated him from injured reserve Thursday, so he's in line to play Sunday at New Orleans. How much work he gets in his first game back from a significant ankle injury is still unclear.",
+   "date": "2026-12-25"
   },
   {
    "name": "Jake Ferguson",
@@ -351,6 +333,15 @@
    "note": "Becomes Philadelphia's lead running back with Saquon Barkley on injured reserve and Will Shipley ruled out Thursday against Houston. His dynasty value has already climbed.",
    "date": "2026-12-24",
    "until": "2027-01-10"
+  },
+  {
+   "name": "Joe Milton",
+   "espn": "4360698",
+   "redraft": 0.01,
+   "dynasty": 1.0,
+   "note": "The Eagles put him on injured reserve with a high ankle sprain, ending his season. He doesn't need surgery, and Tanner McKee starts the rest of the way. Milton is a restricted free agent this offseason.",
+   "date": "2026-12-25",
+   "until": "2027-02-15"
   }
  ]
 }
