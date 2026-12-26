@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "items": [
   {
    "name": "De'Von Achane",
@@ -119,15 +119,6 @@
    "until": "2027-02-15"
   },
   {
-   "name": "Quinshon Judkins",
-   "espn": "4685702",
-   "redraft": 0.9,
-   "dynasty": 1.0,
-   "note": "Still in the concussion protocol, but Todd Monken expects him to practice this week, which puts a Week 16 return in play.",
-   "date": "2026-12-22",
-   "until": "2026-12-30"
-  },
-  {
    "name": "Tucker Kraft",
    "espn": "4572680",
    "redraft": 0.01,
@@ -184,28 +175,28 @@
   {
    "name": "Mike Evans",
    "espn": "16737",
-   "redraft": 0.8,
+   "redraft": 0.7,
    "dynasty": 1.0,
-   "note": "Left Thursday's win over the Chargers with an Achilles problem, but Kyle Shanahan says it's the same tendinitis he's been managing, with inflammation and no tear. Shanahan is optimistic he plays again in the regular season, though his status for Week 16 isn't settled.",
-   "date": "2026-12-19",
-   "until": "2027-01-03"
+   "note": "Ruled out for Week 16 with the Achilles tendinitis that forced him out last Thursday. Kyle Shanahan has said there's no tear and he's hopeful Evans plays again this regular season.",
+   "date": "2026-12-26",
+   "until": "2027-01-06"
   },
   {
    "name": "Deebo Samuel Sr.",
    "espn": "3126486",
-   "redraft": 0.9,
+   "redraft": 0.8,
    "dynasty": 1.0,
-   "note": "Aggravated his shoulder injury against the Chargers on Thursday and didn't return. Kyle Shanahan said tests showed nothing new beyond the existing injury, and the 49ers play again in Week 16.",
-   "date": "2026-12-19",
-   "until": "2026-12-31"
+   "note": "Ruled out for Week 16 after aggravating his shoulder injury against the Chargers. Tests showed no new damage, so he could return for the last two games.",
+   "date": "2026-12-26",
+   "until": "2027-01-06"
   },
   {
    "name": "Zach Charbonnet",
    "espn": "4426385",
    "redraft": 0.6,
    "dynasty": 1.0,
-   "note": "Seattle ruled him out of Friday's Christmas game against the Rams because he hasn't cleared the concussion protocol. He'd have two regular-season games left after that.",
-   "date": "2026-12-25",
+   "note": "Missed the Christmas win over the Rams while still in the concussion protocol. Seattle has two regular-season games left.",
+   "date": "2026-12-26",
    "until": "2027-01-06"
   },
   {
@@ -213,26 +204,26 @@
    "espn": "4887558",
    "redraft": 1.2,
    "dynasty": 1.0,
-   "note": "Leads Seattle's backfield Friday against the Rams with Zach Charbonnet out with a concussion and Jadarian Price done for the year. His values have already jumped.",
-   "date": "2026-12-25",
+   "note": "Started Christmas night against the Rams with Zach Charbonnet out and ran 24 times for a career-high 113 yards, even though Seattle also elevated Joe Mixon. His values have already jumped.",
+   "date": "2026-12-26",
    "until": "2027-01-06"
   },
   {
    "name": "Drake London",
    "espn": "4426502",
-   "redraft": 0.8,
+   "redraft": 0.7,
    "dynasty": 1.0,
-   "note": "Got in limited practices this week but is still in the concussion protocol, so he needs clearance before Sunday's game against Tampa Bay.",
-   "date": "2026-12-25",
-   "until": "2026-12-30"
+   "note": "Ruled out for Sunday against Tampa Bay because he hasn't cleared the concussion protocol, despite limited practices this week.",
+   "date": "2026-12-26",
+   "until": "2027-01-06"
   },
   {
    "name": "Carnell Tate",
    "espn": "4871023",
    "redraft": 0.6,
    "dynasty": 1.0,
-   "note": "Has a low-grade ankle sprain from Sunday's win over Indianapolis and is considered week to week, so Week 16 is in doubt.",
-   "date": "2026-12-22",
+   "note": "Ruled out for Week 16 with a low-grade ankle sprain and considered week to week.",
+   "date": "2026-12-26",
    "until": "2027-01-06"
   },
   {
@@ -292,11 +283,11 @@
   {
    "name": "Bijan Robinson",
    "espn": "4430807",
-   "redraft": 0.75,
+   "redraft": 0.7,
    "dynasty": 1.0,
-   "until": "2026-12-30",
-   "note": "Missed practice Wednesday and Thursday with the knee injury from Week 15. Imaging found no structural damage and Kevin Stefanski calls him day to day, but his status for Sunday against Tampa Bay is uncertain.",
-   "date": "2026-12-25"
+   "until": "2027-01-06",
+   "note": "Ruled out for Sunday against Tampa Bay with the knee injury from Week 15. Imaging showed no structural damage, so he could be back for the final two weeks.",
+   "date": "2026-12-26"
   },
   {
    "name": "Daniel Jones",
@@ -313,8 +304,8 @@
    "redraft": 0.95,
    "dynasty": 1.0,
    "until": "2027-01-03",
-   "note": "The Cardinals activated him from injured reserve Thursday, so he's in line to play Sunday at New Orleans. How much work he gets in his first game back from a significant ankle injury is still unclear.",
-   "date": "2026-12-25"
+   "note": "Cleared to play Sunday at New Orleans after the Cardinals activated him from injured reserve, but he's expected to be on a pitch count in his first game back from the ankle injury.",
+   "date": "2026-12-26"
   },
   {
    "name": "Jake Ferguson",
@@ -342,6 +333,24 @@
    "note": "The Eagles put him on injured reserve with a high ankle sprain, ending his season. He doesn't need surgery, and Tanner McKee starts the rest of the way. Milton is a restricted free agent this offseason.",
    "date": "2026-12-25",
    "until": "2027-02-15"
+  },
+  {
+   "name": "Kyle Monangai",
+   "espn": "4608686",
+   "redraft": 0.6,
+   "dynasty": 1.0,
+   "note": "Was carted off with a left knee injury in Chicago's Christmas win over Green Bay. Early tests suggest his ACL is intact, but the MCL and meniscus are a concern, and an MRI will tell how long he's out. D'Andre Swift leads the backfield meanwhile.",
+   "date": "2026-12-26",
+   "until": "2027-01-10"
+  },
+  {
+   "name": "DJ Moore",
+   "espn": "3915416",
+   "redraft": 0.9,
+   "dynasty": 1.0,
+   "note": "His left knee buckled against Denver on Christmas and he needed help off the field, but he came back to catch the game-winning touchdown. Tests in Buffalo will check for structural damage.",
+   "date": "2026-12-26",
+   "until": "2027-01-03"
   }
  ]
 }
