@@ -1,4 +1,4 @@
-/* ---------- Scouting > Breakouts: the next Parker Washington ----------
+/* ---------- Scouting > Breakouts: cheap young players about to pop ----------
    Young QB/RB/WR/TE (first to fifth NFL season) scored on what came before this year's jumps:
    a late-season rise in production and usage, a path opening up (teammates whose contracts end or who are aging out),
    youth, efficiency, and a dynasty price the market hasn't moved yet. Game logs come from src/young.json (daily refresh). */
@@ -127,15 +127,15 @@ function breakoutView(m) {
   };
   const chips = ['', 'QB', 'RB', 'WR', 'TE'].map(p => '<button class="chip' + (f === p ? ' on' : '') + '" data-act="boPos" data-pos="' + p + '">' + (p || 'All') + '</button>').join('');
   const availChips = m ? [['all', 'Everyone'], ['notmine', 'Not on my team'], ['fa', 'Free agents']].map(([k, l]) => '<button class="chip' + (avail === k ? ' on' : '') + '" data-act="boAvail" data-v="' + k + '">' + l + '</button>').join('') : '';
-  const brokeHtml = broke.length ? '<section class="card mt"><h3>This year\u2019s Next Parkers</h3><p class="small muted" style="margin:-4px 0 8px">Already producing like starters in ' + YOUNG.season + ' and still cheap in dynasty. Buy now if you believe it; prices usually catch up by the summer.</p>' +
+  const brokeHtml = broke.length ? '<section class="card mt"><h3>Breaking out now</h3><p class="small muted" style="margin:-4px 0 8px">Already producing like starters in ' + YOUNG.season + ' and still cheap in dynasty. Buy now if you believe it; prices usually catch up by the summer.</p>' +
     broke.map(x => '<div class="gr bo-mini" data-act="gplayer" data-id="' + esc(x.id) + '" role="button" tabindex="0">' + plRow(x) + '<span class="gr-r">' + ownCell(x) + '<span class="small muted">' + x.sppg.toFixed(1) + ' PPG</span><b class="num">' + fmt(x.value) + '</b></span></div>').join('') + '</section>' : '';
   return nav + '<section class="head-row"><h2>Breakout finder</h2></section>' +
-    '<p class="muted small lead">Who could become next year\u2019s Parker Washington or Pat Bryant: players in their first five seasons who haven\u2019t broken out yet, scored on late-season production and usage, ' +
+    '<p class="muted small lead">Who could be the next out-of-nowhere breakout: players in their first five seasons who haven\u2019t broken out yet, scored on late-season production and usage, ' +
     'a path to more work (teammates whose contracts end or who are aging out), efficiency, age and price. Values are 1QB dynasty from FantasyCalc. Game logs through ' + esc(YOUNG.asOf) + '. ' +
     'The bars show weekly PPR; colored bars are his last four games and the dashed line is starter level.</p>' +
     '<div class="row">' + chips + '</div>' + (availChips ? '<div class="row mt">' + availChips + '</div>' : '') +
     brokeHtml +
-    '<h3 class="mt">Next year\u2019s candidates</h3>' +
+    '<h3 class="mt">Breakout candidates</h3>' +
     (cands.length ? '<div class="bo-list">' + cands.map(card).join('') + '</div>' : '<section class="card"><p class="muted">No candidates match these filters.</p></section>') +
     '<p class="muted small mt">A score is a lead, not a forecast: it can\u2019t see the draft, free agency or coaching changes. Check it again after the NFL Draft in April, when new competition shows up.</p>';
 }
