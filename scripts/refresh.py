@@ -289,9 +289,10 @@ def game_weeks(gl):
     return [[r[0]] + r[2] for r in rows]
 
 
-def refresh_young(fetch=get_cached, path=None, max_exp=4):
+def refresh_young(fetch=get_cached, path=None, max_exp=5):
     """Week-by-week PPR and usage for young QB/RB/WR/TE (first to fifth NFL season) for the Breakouts view.
-    Writes src/young.json: {asOf, season, tg: {team: completed games}, players: [[espn id, name, pos, team, years in NFL, age,
+    ESPN's experience count is 0 for rookies and then counts the current season (a second-year player shows 2), so max_exp=5 means
+    up to a fifth season. Writes src/young.json: {asOf, season, tg: {team: completed games}, players: [[espn id, name, pos, team, ESPN experience, age,
     [[week, PPR, targets+carries, pass attempts+carries], ...]], ...]}."""
     cands, tg = [], {}
     for tid in list(range(1, 31)) + [33, 34]:

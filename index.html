@@ -2019,7 +2019,7 @@ function breakoutData() {
     };
     const hot = value && trend / Math.max(value, 300) > 0.5;
     if (hot) sc.price *= 0.8;
-    const score = Math.round(100 * (0.28 * sc.form + 0.17 * sc.usage + 0.08 * sc.eff + 0.2 * sc.path + 0.12 * sc.youth + 0.15 * sc.price));
+    const score = Math.round((pos === 'QB' ? 90 : 100) * (0.28 * sc.form + 0.17 * sc.usage + 0.08 * sc.eff + 0.2 * sc.path + 0.12 * sc.youth + 0.15 * sc.price));
     const pick = value && picks.length ? picks.reduce((a, b) => Math.abs(b.value - value) < Math.abs(a.value - value) ? b : a) : null;
     out.push({ id: 'e' + espn, espn, name, pos, team, exp, age, value, trend, weeks, g, tg: (YOUNG.tg || {})[team0] || 0, sppg, rppg, eppg, sopp, ropp, eopp,
       ppo: opps ? pts / opps : 0, leaving, block, sc, hot, score, pick,
@@ -2075,8 +2075,8 @@ function breakoutView(m) {
     return t ? (t.id === m.lg.myTeamId ? '<span class="fair good">Yours</span>' : '<span class="own-t">' + fteamAvatar(t, 'xs') + esc(t.abbrev || t.name) + '</span>') : '';
   };
   const keep = x => (!f || x.pos === f) && (avail === 'all' || !m || (avail === 'fa' ? ownerOf(x) == null : ownerOf(x) !== m.lg.myTeamId));
-  /* This year's breakouts: already producing like a starter while still priced like a role player. */
-  const broke = all.filter(x => x.broke && (f === 'QB' || x.pos !== 'QB') && x.value && x.value <= 5000 && keep(x)).sort((a, b) => b.sppg / Math.max(b.value, 400) - a.sppg / Math.max(a.value, 400)).slice(0, 8);
+  /* This year's breakouts: rookies, or players who rose to starter-level production during the season, still priced like role players. */
+  const broke = all.filter(x => x.broke && (x.exp === 0 || x.eppg < BO_BROKE[x.pos] * 0.9) && x.trend > -0.3 * x.value && (f === 'QB' || x.pos !== 'QB') && x.value && x.value <= 5000 && keep(x)).sort((a, b) => b.sppg / Math.max(b.value, 400) - a.sppg / Math.max(a.value, 400)).slice(0, 8);
   const cands = all.filter(x => !x.broke && x.value <= 4200 && (x.age == null || x.age < BO_AGE[x.pos] + 1) && (x.g >= 3 || x.exp === 0) && (x.sc.form >= 0.15 || x.sc.path >= 0.35) && keep(x))
     .sort((a, b) => b.score - a.score).slice(0, 30);
   const tierOf = s => s >= 62 ? ['Prime candidate', 'good'] : s >= 50 ? ['Strong candidate', 'mid'] : ['Deep stash', 'muted'];
@@ -2088,7 +2088,7 @@ function breakoutView(m) {
       '<div class="bo-main"><div class="bo-top">' + plRow(x) + '<div class="bo-right">' + ownCell(x) + '<b class="num">' + (x.value ? fmt(x.value) : '—') + '</b></div></div>' +
       '<div class="bo-meter"><div class="bo-bar"><span style="width:' + x.score + '%"></span></div><b class="num">' + x.score + '</b><span class="bo-tier ' + tc + '">' + tl + '</span></div>' +
       '<ul class="bo-why">' + boReasons(x).map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
-      '<div class="bo-foot">' + boSpark(x) + '<span class="small muted">' + (x.exp === 0 ? 'Rookie' : 'Year ' + (x.exp + 1)) + ' · ' + x.g + (x.tg ? ' of ' + x.tg : '') + ' games · ' + x.sppg.toFixed(1) + ' PPG</span></div>' +
+      '<div class="bo-foot">' + boSpark(x) + '<span class="small muted">' + (x.exp === 0 ? 'Rookie' : 'Year ' + x.exp) + ' · ' + x.g + (x.tg ? ' of ' + x.tg : '') + ' games · ' + x.sppg.toFixed(1) + ' PPG</span></div>' +
       '</div></article>';
   };
   const chips = ['', 'QB', 'RB', 'WR', 'TE'].map(p => '<button class="chip' + (f === p ? ' on' : '') + '" data-act="boPos" data-pos="' + p + '">' + (p || 'All') + '</button>').join('');
