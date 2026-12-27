@@ -27,6 +27,14 @@ def get_json(url, tries=3):
             time.sleep(2 * (i + 1))
 
 
+_MEMO = {}
+def get_cached(url):
+    """get_json, remembered for the run: rosters, schedules and game logs are shared by several steps."""
+    if url not in _MEMO:
+        _MEMO[url] = get_json(url)
+    return _MEMO[url]
+
+
 def refresh_values():
     """FantasyCalc 1QB, 12-team PPR values in the app's seed format."""
     for dyn, fname in ((False, 'seed_redraft.txt'), (True, 'seed_dynasty.txt')):
@@ -220,7 +228,7 @@ def rookie_season(gl):
     return len(evs), sum(rookie_ppr(names, e.get('stats') or []) for e in evs)
 
 
-def refresh_rookie_ppg(fetch=get_json, path=None):
+def refresh_rookie_ppg(fetch=get_cached, path=None):
     """Season PPR points per game for this year's NFL rookies (skill positions), from ESPN rosters and game logs."""
     rookies, team_games = [], {}
     for tid in list(range(1, 31)) + [33, 34]:
@@ -249,6 +257,72 @@ def refresh_rookie_ppg(fetch=get_json, path=None):
     path = path or os.path.join(SRC, 'rookie_ppg.json')
     json.dump({'asOf': date.today().isoformat(), 'season': SEASON, 'players': out}, open(path, 'w'), indent=1, ensure_ascii=False)
     print('Rookie points:', len(out))
+
+
+def game_weeks(gl):
+    """[[week, PPR points, opportunities], ...] for each regular-season game in an ESPN game log, oldest first.
+    Opportunities: targets + carries for RB/WR/TE, pass attempts + carries for QB (the app picks by position)."""
+    types = gl.get('seasonTypes') or []
+    reg = next((s for s in types if 'Regular' in (s.get('displayName') or '')), None) or (types[0] if types else {})
+    names = gl.get('names') or []
+    meta = gl.get('events') or {}
+    seen, rows = set(), []
+    for cat in reg.get('categories') or []:
+        for e in cat.get('events') or []:
+            eid = str(e.get('eventId') or '')
+            if eid in seen:
+                continue
+            seen.add(eid)
+            st = e.get('stats') or []
+            g = lambda k: num(st[names.index(k)]) if k in names and names.index(k) < len(st) else 0.0
+            tg = g('receivingTargets') if 'receivingTargets' in names else round(g('receptions') * 1.35)
+            opp = tg + g('rushingAttempts')
+            qb = g('passingAttempts') + g('rushingAttempts')
+            m = meta.get(eid) or {}
+            rows.append((m.get('week') or 0, m.get('gameDate') or '', [round(rookie_ppr(names, st), 1), int(opp), int(qb)]))
+    if rows and all(r[0] for r in rows):
+        rows.sort(key=lambda r: r[0])
+    elif rows and all(r[1] for r in rows):
+        rows.sort(key=lambda r: r[1])
+    else:
+        rows.reverse()  # ESPN lists the newest game first
+    return [[r[0]] + r[2] for r in rows]
+
+
+def refresh_young(fetch=get_cached, path=None, max_exp=4):
+    """Week-by-week PPR and usage for young QB/RB/WR/TE (first to fifth NFL season) for the Breakouts view.
+    Writes src/young.json: {asOf, season, tg: {team: completed games}, players: [[espn id, name, pos, team, years in NFL, age,
+    [[week, PPR, targets+carries, pass attempts+carries], ...]], ...]}."""
+    cands, tg = [], {}
+    for tid in list(range(1, 31)) + [33, 34]:
+        j = fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/%d/roster' % tid) or {}
+        team = (j.get('team') or {}).get('abbreviation') or ''
+        sched = fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/%d/schedule' % tid) or {}
+        tg[team] = sum(1 for ev in sched.get('events') or []
+                       if (ev.get('seasonType') or {}).get('type', 2) == 2
+                       and ((((ev.get('competitions') or [{}])[0]).get('status') or {}).get('type') or {}).get('completed'))
+        for grp in j.get('athletes') or []:
+            for a in grp.get('items') or []:
+                pos = ((a.get('position') or {}).get('abbreviation') or '')
+                yrs = (a.get('experience') or {}).get('years')
+                if pos in ('QB', 'RB', 'WR', 'TE') and isinstance(yrs, int) and yrs <= max_exp and (a.get('age') or 0) <= 28:
+                    cands.append((str(a['id']), a.get('displayName') or a.get('fullName') or '', pos, team, yrs, a.get('age') or None))
+    out = []
+    for aid, name, pos, team, yrs, age in cands:
+        url = 'https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/' + aid + '/gamelog'
+        fresh = url not in _MEMO
+        gl = fetch(url) or {}
+        weeks = game_weeks(gl)
+        if weeks and sum(w[1] for w in weeks) > 0:
+            out.append([int(aid), name, pos, team, yrs, age, weeks])
+        if fresh and fetch is get_cached:
+            time.sleep(0.25)
+    if len(out) < 150:
+        print('Young-player game logs look incomplete (%d); keeping previous file' % len(out))
+        return
+    path = path or os.path.join(SRC, 'young.json')
+    json.dump({'asOf': date.today().isoformat(), 'season': SEASON, 'tg': tg, 'players': out}, open(path, 'w'), separators=(',', ':'), ensure_ascii=False)
+    print('Young players:', len(out))
 
 
 def contract_end(seasons, team, signed):
@@ -327,4 +401,5 @@ if __name__ == '__main__':
     refresh_jerseys()
     refresh_prospects()
     refresh_rookie_ppg()
+    refresh_young()
     refresh_contracts()

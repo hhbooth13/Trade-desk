@@ -619,7 +619,7 @@ function pickBoardToggle() {
 }
 /* Scouting modes, shown as the same segmented bar as the league page's sub-tabs. */
 function scoutNav(sm) {
-  return '<nav class="subtabs scoutnav" aria-label="Scouting views">' + [['board', 'Board'], ['lineup', 'Lineup'], ['ppg', 'Rookie points']].map(([k, l]) => '<button class="' + (sm === k ? 'on' : '') + '" data-act="scoutMode" data-mode="' + k + '"' + (sm === k ? ' aria-current="page"' : '') + '>' + l + '</button>').join('') + '</nav>';
+  return '<nav class="subtabs scoutnav" aria-label="Scouting views">' + [['board', 'Board'], ['breakouts', 'Breakouts'], ['lineup', 'Lineup'], ['ppg', 'Rookie points']].map(([k, l]) => '<button class="' + (sm === k ? 'on' : '') + '" data-act="scoutMode" data-mode="' + k + '"' + (sm === k ? ' aria-current="page"' : '') + '>' + l + '</button>').join('') + '</nav>';
 }
 
 /* Scouting sub-page: this season's NFL rookies ranked by PPR points per game. */
@@ -672,6 +672,7 @@ function lineupView(m) {
 }
 
 function viewScout() {
+  if (ui.scoutMode === 'breakouts') return breakoutView(model());
   if (ui.scoutMode === 'ppg') return ppgView(model());
   if (ui.scoutMode === 'lineup') return lineupView(model());
   const act = S.leagues[S.active];
@@ -714,7 +715,7 @@ function viewScout() {
     return '<li><b>' + esc(p.name) + '</b> (overall pick ' + k + '): ' + (r ? 'your board says ' + esc(r[0]) + '. Likely range: ' + range : 'past the end of this board') + '</li>';
   }).join('');
   const chips = ['', 'QB', 'RB', 'WR', 'TE'].map(p => '<button class="chip' + (f === p ? ' on' : '') + '" data-act="scoutPos" data-pos="' + p + '">' + (p || 'All') + '</button>').join('');
-  const sm = ['lineup', 'ppg'].includes(ui.scoutMode) ? ui.scoutMode : 'board';
+  const sm = ['lineup', 'ppg', 'breakouts'].includes(ui.scoutMode) ? ui.scoutMode : 'board';
   const modeChips = scoutNav(sm);
   const boardChips = '<button class="chip' + (!mineBoard ? ' on' : '') + '" data-act="board" data-b="consensus">Consensus</button><button class="chip' + (mineBoard ? ' on' : '') + '" data-act="board" data-b="mine">My board</button>';
   return modeChips + '<section class="head-row"><h2>' + year + ' rookie scouting</h2><div class="ctrl">' + boardChips + '</div></section>' +
