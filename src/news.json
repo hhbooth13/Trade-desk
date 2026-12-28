@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "items": [
   {
    "name": "De'Von Achane",
@@ -20,21 +20,12 @@
    "until": "2027-02-15"
   },
   {
-   "name": "Anthony Richardson",
-   "espn": "4429084",
-   "redraft": 1.2,
-   "dynasty": 1.08,
-   "note": "The Colts released Daniel Jones and named Richardson their starter for the rest of the season, beginning in Week 12 against the Giants.",
-   "date": "2026-11-24",
-   "until": "2027-01-10"
-  },
-  {
    "name": "Mason Rudolph",
    "espn": "3116407",
    "redraft": 0.05,
    "dynasty": 0.95,
-   "note": "Has a grade 3 hamstring strain from Sunday's tie with Baltimore and is expected to miss at least the rest of the regular season. Will Howard takes over as Pittsburgh's starter.",
-   "date": "2026-12-22",
+   "note": "Has a grade 3 hamstring strain from the tie with Baltimore and is expected to miss at least the rest of the regular season. Pittsburgh will start rookie Drew Allar in Week 17 after Will Howard struggled.",
+   "date": "2026-12-28",
    "until": "2027-02-15"
   },
   {
@@ -157,20 +148,20 @@
   {
    "name": "Bucky Irving",
    "espn": "4596448",
-   "redraft": 0.3,
-   "dynasty": 0.85,
-   "note": "Missed Sunday's game against New Orleans after posting that he was \"closing a chapter\" and no longer a football player. Since then he has been back at the team facility and NFL Network reports positive talks with the Buccaneers, but nothing about his future is settled.",
-   "date": "2026-12-21",
-   "until": "2027-01-03"
+   "redraft": 0.01,
+   "dynasty": 0.9,
+   "note": "ESPN's Adam Schefter reports he isn't expected to play again this season, after he posted (then deleted) that he won't play for Tampa Bay again. The Bucs haven't ruled out a 2027 return, and his dynasty value has already fallen sharply.",
+   "date": "2026-12-28",
+   "until": "2027-02-15"
   },
   {
    "name": "Sean Tucker",
    "espn": "4430871",
    "redraft": 1.35,
    "dynasty": 1.0,
-   "note": "On track to lead Tampa Bay's backfield Sunday against the Saints with Bucky Irving away from the team and Kenny Gainwell on injured reserve. His dynasty value has already jumped.",
-   "date": "2026-12-18",
-   "until": "2027-01-03"
+   "note": "Will finish the season as Tampa Bay's lead back now that Bucky Irving isn't expected to return, with Josh Williams on passing downs. He ran well in Sunday's win over Atlanta, and his values have already jumped.",
+   "date": "2026-12-28",
+   "until": "2027-01-10"
   },
   {
    "name": "Mike Evans",
@@ -231,36 +222,18 @@
    "espn": "4362238",
    "redraft": 0.85,
    "dynasty": 1.0,
-   "note": "Was inactive for Saturday's win at Indianapolis with his left ankle sprain, and Samaje Perine ran for a career-high 137 yards in his place. His status for Week 17 is unclear; his value has already dropped.",
-   "date": "2026-12-27",
+   "note": "Missed the win at Indianapolis with his left ankle sprain, and Samaje Perine ran for 137 yards and two total touchdowns in his place. Brown is expected back for Week 17, but Perine's showing adds some timeshare risk.",
+   "date": "2026-12-28",
    "until": "2027-01-03"
   },
   {
    "name": "Will Howard",
    "espn": "4429955",
-   "redraft": 1.25,
-   "dynasty": 1.08,
-   "until": "2027-01-10",
-   "note": "Named Pittsburgh's starter for Week 16 against Carolina with Mason Rudolph hurt. The 2025 sixth-round pick has yet to play in a regular-season game.",
-   "date": "2026-12-22"
-  },
-  {
-   "name": "Kedon Slovis",
-   "espn": "4428512",
-   "redraft": 0.6,
-   "dynasty": 0.97,
-   "until": "2026-12-30",
-   "note": "Hurt his abdomen in the loss to the Jets and has been ruled out for Week 16, so rookie Carson Beck starts against New Orleans.",
-   "date": "2026-12-22"
-  },
-  {
-   "name": "Carson Beck",
-   "espn": "4430841",
-   "redraft": 1.15,
-   "dynasty": 1.03,
-   "until": "2026-12-30",
-   "note": "Will make the second start of his rookie season Sunday against the Saints with Kedon Slovis out.",
-   "date": "2026-12-22"
+   "redraft": 0.4,
+   "dynasty": 0.9,
+   "until": "2027-01-17",
+   "note": "Threw four interceptions in his first start, a 16-6 loss to Carolina, and was pulled in the fourth quarter. Mike McCarthy says rookie Drew Allar will start Week 17 against Tennessee.",
+   "date": "2026-12-28"
   },
   {
    "name": "Amon-Ra St. Brown",
@@ -299,15 +272,6 @@
    "date": "2026-12-23"
   },
   {
-   "name": "Jeremiyah Love",
-   "espn": "4870808",
-   "redraft": 0.95,
-   "dynasty": 1.0,
-   "until": "2027-01-03",
-   "note": "Cleared to play Sunday at New Orleans after the Cardinals activated him from injured reserve, but he's expected to be on a pitch count in his first game back from the ankle injury.",
-   "date": "2026-12-26"
-  },
-  {
    "name": "Jake Ferguson",
    "espn": "4242355",
    "redraft": 0.01,
@@ -337,10 +301,10 @@
   {
    "name": "Kyle Monangai",
    "espn": "4608686",
-   "redraft": 0.6,
+   "redraft": 0.5,
    "dynasty": 1.0,
-   "note": "Was carted off with a left knee injury in Chicago's Christmas win over Green Bay. NFL Network reports the ACL looks intact but the MCL and meniscus are a concern; a meniscus trim would cost him a couple of weeks, possibly with a playoff return. D'Andre Swift leads the backfield meanwhile.",
-   "date": "2026-12-27",
+   "note": "An MRI on the left knee he hurt on Christmas showed an MCL sprain, with the ACL intact and no meniscus damage, per NFL Network. He's unlikely to play in Week 17, and D'Andre Swift leads Chicago's backfield.",
+   "date": "2026-12-28",
    "until": "2027-01-10"
   },
   {
@@ -351,6 +315,24 @@
    "note": "His left knee buckled against Denver on Christmas and he needed help off the field, but he came back to catch the game-winning touchdown. Tests in Buffalo will check for structural damage.",
    "date": "2026-12-26",
    "until": "2027-01-03"
+  },
+  {
+   "name": "Drew Allar",
+   "espn": "4714771",
+   "redraft": 1.25,
+   "dynasty": 1.1,
+   "note": "The rookie replaced Will Howard late in Sunday's loss to Carolina, ran for a touchdown, and has been named Pittsburgh's starter for Week 17 against Tennessee.",
+   "date": "2026-12-28",
+   "until": "2027-01-17"
+  },
+  {
+   "name": "Geno Smith",
+   "espn": "15864",
+   "redraft": 0.5,
+   "dynasty": 0.97,
+   "note": "Left Sunday's win over New England after a low hit to his left knee. Aaron Glenn believes it's an MCL injury but is waiting on more tests; rookie Cade Klubnik threw two touchdowns in relief.",
+   "date": "2026-12-28",
+   "until": "2027-01-10"
   }
  ]
 }
