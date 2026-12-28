@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-27",
+ "asOf": "2026-12-28",
  "season": 2026,
  "players": {
   "Jeremiah Smith": {
@@ -82,25 +82,25 @@
    "wt": 210,
    "cls": "Jr"
   },
-  "KJ Duff": {
-   "espn": "5084771",
-   "stats": "45 rec · 774 yds · 9 TD",
+  "Nate Frazier": {
+   "espn": "5084047",
+   "stats": "103 car · 578 yds · 11 TD",
    "career": [
     [
      2024,
-     "27 rec · 425 yds · 1 TD"
+     "133 car · 671 yds · 8 TD"
     ],
     [
      2025,
-     "60 rec · 1,084 yds · 7 TD"
+     "173 car · 947 yds · 6 TD · 16 rec"
     ],
     [
      2026,
-     "45 rec · 774 yds · 9 TD"
+     "103 car · 578 yds · 11 TD"
     ]
    ],
-   "ht": "6'6\"",
-   "wt": 225,
+   "ht": "5'10\"",
+   "wt": 205,
    "cls": "Jr"
   },
   "Ahmad Hardy": {
@@ -124,24 +124,45 @@
    "wt": 210,
    "cls": "Jr"
   },
-  "Nate Frazier": {
-   "espn": "5084047",
-   "stats": "103 car · 578 yds · 11 TD",
+  "KJ Duff": {
+   "espn": "5084771",
+   "stats": "45 rec · 774 yds · 9 TD",
    "career": [
     [
      2024,
-     "133 car · 671 yds · 8 TD"
+     "27 rec · 425 yds · 1 TD"
     ],
     [
      2025,
-     "173 car · 947 yds · 6 TD · 16 rec"
+     "60 rec · 1,084 yds · 7 TD"
     ],
     [
      2026,
-     "103 car · 578 yds · 11 TD"
+     "45 rec · 774 yds · 9 TD"
     ]
    ],
-   "ht": "5'10\"",
+   "ht": "6'6\"",
+   "wt": 225,
+   "cls": "Jr"
+  },
+  "Kewan Lacy": {
+   "espn": "5086388",
+   "stats": "78 car · 388 yds · 5 TD",
+   "career": [
+    [
+     2024,
+     "23 car · 104 yds · 0 TD"
+    ],
+    [
+     2025,
+     "306 car · 1,567 yds · 24 TD · 29 rec"
+    ],
+    [
+     2026,
+     "78 car · 388 yds · 5 TD"
+    ]
+   ],
+   "ht": "5'11\"",
    "wt": 205,
    "cls": "Jr"
   },
@@ -166,27 +187,6 @@
    "wt": 204,
    "cls": "Jr"
   },
-  "Kewan Lacy": {
-   "espn": "5086388",
-   "stats": "78 car · 388 yds · 5 TD",
-   "career": [
-    [
-     2024,
-     "23 car · 104 yds · 0 TD"
-    ],
-    [
-     2025,
-     "306 car · 1,567 yds · 24 TD · 29 rec"
-    ],
-    [
-     2026,
-     "78 car · 388 yds · 5 TD"
-    ]
-   ],
-   "ht": "5'11\"",
-   "wt": 205,
-   "cls": "Jr"
-  },
   "Ryan Coleman-Williams": {
    "espn": "5141711",
    "stats": "38 rec · 564 yds · 5 TD",
@@ -207,6 +207,31 @@
    "ht": "6'0\"",
    "wt": 184,
    "cls": "Jr"
+  },
+  "Mark Fletcher Jr.": {
+   "espn": "4870736",
+   "stats": "168 car · 744 yds · 16 TD · 25 rec",
+   "career": [
+    [
+     2023,
+     "105 car · 514 yds · 5 TD"
+    ],
+    [
+     2024,
+     "112 car · 607 yds · 9 TD"
+    ],
+    [
+     2025,
+     "216 car · 1,192 yds · 12 TD · 17 rec"
+    ],
+    [
+     2026,
+     "168 car · 744 yds · 16 TD · 25 rec"
+    ]
+   ],
+   "ht": "6'2\"",
+   "wt": 225,
+   "cls": "Sr"
   },
   "Trey'Dez Green": {
    "espn": "5079420",
@@ -249,31 +274,6 @@
    "ht": "5'9\"",
    "wt": 190,
    "cls": "Jr"
-  },
-  "Mark Fletcher Jr.": {
-   "espn": "4870736",
-   "stats": "168 car · 744 yds · 16 TD · 25 rec",
-   "career": [
-    [
-     2023,
-     "105 car · 514 yds · 5 TD"
-    ],
-    [
-     2024,
-     "112 car · 607 yds · 9 TD"
-    ],
-    [
-     2025,
-     "216 car · 1,192 yds · 12 TD · 17 rec"
-    ],
-    [
-     2026,
-     "168 car · 744 yds · 16 TD · 25 rec"
-    ]
-   ],
-   "ht": "6'2\"",
-   "wt": 225,
-   "cls": "Sr"
   },
   "Jamari Johnson": {
    "espn": "4922988",
@@ -392,27 +392,6 @@
    "wt": 190,
    "cls": "Sr"
   },
-  "Mario Craver": {
-   "espn": "5079345",
-   "stats": "49 rec · 476 yds · 3 TD",
-   "career": [
-    [
-     2024,
-     "17 rec · 368 yds · 3 TD"
-    ],
-    [
-     2025,
-     "59 rec · 917 yds · 4 TD"
-    ],
-    [
-     2026,
-     "49 rec · 476 yds · 3 TD"
-    ]
-   ],
-   "ht": "5'9\"",
-   "wt": 180,
-   "cls": "Jr"
-  },
   "Drew Mestemaker": {
    "espn": "5219834",
    "stats": "3,926 yds · 34 TD · 11 INT · 5 rush TD",
@@ -433,6 +412,27 @@
    "ht": "6'3\"",
    "wt": 215,
    "cls": "So"
+  },
+  "Mario Craver": {
+   "espn": "5079345",
+   "stats": "49 rec · 476 yds · 3 TD",
+   "career": [
+    [
+     2024,
+     "17 rec · 368 yds · 3 TD"
+    ],
+    [
+     2025,
+     "59 rec · 917 yds · 4 TD"
+    ],
+    [
+     2026,
+     "49 rec · 476 yds · 3 TD"
+    ]
+   ],
+   "ht": "5'9\"",
+   "wt": 180,
+   "cls": "Jr"
   },
   "DeSean Bishop": {
    "espn": "4921108",
@@ -476,31 +476,6 @@
    "wt": 205,
    "cls": "Jr"
   },
-  "LJ Martin": {
-   "espn": "4918126",
-   "stats": "116 car · 698 yds · 6 TD",
-   "career": [
-    [
-     2023,
-     "109 car · 518 yds · 4 TD"
-    ],
-    [
-     2024,
-     "137 car · 718 yds · 7 TD"
-    ],
-    [
-     2025,
-     "236 car · 1,305 yds · 12 TD · 36 rec"
-    ],
-    [
-     2026,
-     "116 car · 698 yds · 6 TD"
-    ]
-   ],
-   "ht": "6'2\"",
-   "wt": 225,
-   "cls": "Sr"
-  },
   "CJ Carr": {
    "espn": "5079369",
    "stats": "2,966 yds · 27 TD · 4 INT · 4 rush TD",
@@ -541,6 +516,31 @@
    ],
    "ht": "6'4\"",
    "wt": 222,
+   "cls": "Sr"
+  },
+  "LJ Martin": {
+   "espn": "4918126",
+   "stats": "116 car · 698 yds · 6 TD",
+   "career": [
+    [
+     2023,
+     "109 car · 518 yds · 4 TD"
+    ],
+    [
+     2024,
+     "137 car · 718 yds · 7 TD"
+    ],
+    [
+     2025,
+     "236 car · 1,305 yds · 12 TD · 36 rec"
+    ],
+    [
+     2026,
+     "116 car · 698 yds · 6 TD"
+    ]
+   ],
+   "ht": "6'2\"",
+   "wt": 225,
    "cls": "Sr"
   },
   "Raleek Brown": {
@@ -689,31 +689,6 @@
    "wt": 230,
    "cls": "Sr"
   },
-  "Darius Taylor": {
-   "espn": "4920901",
-   "stats": "139 car · 431 yds · 6 TD · 41 rec",
-   "career": [
-    [
-     2023,
-     "138 car · 799 yds · 5 TD"
-    ],
-    [
-     2024,
-     "205 car · 986 yds · 10 TD · 54 rec"
-    ],
-    [
-     2025,
-     "143 car · 670 yds · 4 TD · 34 rec"
-    ],
-    [
-     2026,
-     "139 car · 431 yds · 6 TD · 41 rec"
-    ]
-   ],
-   "ht": "6'0\"",
-   "wt": 215,
-   "cls": "Sr"
-  },
   "Isaiah Sategna III": {
    "espn": "5080703",
    "stats": "62 rec · 770 yds · 5 TD",
@@ -789,31 +764,6 @@
    "wt": 239,
    "cls": "Sr"
   },
-  "A'Marion Peterson": {
-   "espn": "4918111",
-   "stats": "93 car · 732 yds · 17 TD",
-   "career": [
-    [
-     2023,
-     "2 car · 14 yds · 0 TD"
-    ],
-    [
-     2024,
-     "16 car · 65 yds · 1 TD"
-    ],
-    [
-     2025,
-     "49 car · 177 yds · 3 TD"
-    ],
-    [
-     2026,
-     "93 car · 732 yds · 17 TD"
-    ]
-   ],
-   "ht": "6'0\"",
-   "wt": 215,
-   "cls": "Jr"
-  },
   "Eric Singleton Jr.": {
    "espn": "5095360",
    "stats": "25 rec · 297 yds · 0 TD",
@@ -838,6 +788,31 @@
    "ht": "5'10\"",
    "wt": 184,
    "cls": "Sr"
+  },
+  "A'Marion Peterson": {
+   "espn": "4918111",
+   "stats": "93 car · 732 yds · 17 TD",
+   "career": [
+    [
+     2023,
+     "2 car · 14 yds · 0 TD"
+    ],
+    [
+     2024,
+     "16 car · 65 yds · 1 TD"
+    ],
+    [
+     2025,
+     "49 car · 177 yds · 3 TD"
+    ],
+    [
+     2026,
+     "93 car · 732 yds · 17 TD"
+    ]
+   ],
+   "ht": "6'0\"",
+   "wt": 215,
+   "cls": "Jr"
   },
   "Isaiah Augustave": {
    "espn": "4921292",
@@ -887,6 +862,106 @@
    ],
    "ht": "5'11\"",
    "wt": 180,
+   "cls": "Sr"
+  },
+  "Anthony Evans III": {
+   "espn": "4907671",
+   "stats": "78 rec · 944 yds · 6 TD",
+   "career": [
+    [
+     2023,
+     "4 rec · 35 yds · 1 TD"
+    ],
+    [
+     2024,
+     "9 rec · 88 yds · 0 TD"
+    ],
+    [
+     2025,
+     "67 rec · 831 yds · 4 TD"
+    ],
+    [
+     2026,
+     "78 rec · 944 yds · 6 TD"
+    ]
+   ],
+   "ht": "5'11\"",
+   "wt": 190,
+   "cls": "Sr"
+  },
+  "Jayden Maiava": {
+   "espn": "4685454",
+   "stats": "3,251 yds · 25 TD · 9 INT",
+   "career": [
+    [
+     2023,
+     "3,085 yds · 17 TD · 10 INT · 3 rush TD"
+    ],
+    [
+     2024,
+     "1,201 yds · 11 TD · 6 INT · 4 rush TD"
+    ],
+    [
+     2025,
+     "3,711 yds · 24 TD · 10 INT · 6 rush TD"
+    ],
+    [
+     2026,
+     "3,251 yds · 25 TD · 9 INT"
+    ]
+   ],
+   "ht": "6'4\"",
+   "wt": 230,
+   "cls": "Sr"
+  },
+  "Terrance Carter Jr.": {
+   "espn": "4867887",
+   "stats": "38 rec · 405 yds · 7 TD",
+   "career": [
+    [
+     2023,
+     "28 rec · 255 yds · 3 TD"
+    ],
+    [
+     2024,
+     "48 rec · 689 yds · 4 TD"
+    ],
+    [
+     2025,
+     "55 rec · 624 yds · 5 TD"
+    ],
+    [
+     2026,
+     "38 rec · 405 yds · 7 TD"
+    ]
+   ],
+   "ht": "6'2\"",
+   "wt": 245,
+   "cls": "Sr"
+  },
+  "Darius Taylor": {
+   "espn": "4920901",
+   "stats": "139 car · 431 yds · 6 TD · 41 rec",
+   "career": [
+    [
+     2023,
+     "138 car · 799 yds · 5 TD"
+    ],
+    [
+     2024,
+     "205 car · 986 yds · 10 TD · 54 rec"
+    ],
+    [
+     2025,
+     "143 car · 670 yds · 4 TD · 34 rec"
+    ],
+    [
+     2026,
+     "139 car · 431 yds · 6 TD · 41 rec"
+    ]
+   ],
+   "ht": "6'0\"",
+   "wt": 215,
    "cls": "Sr"
   },
   "Reed Harris": {
@@ -1148,31 +1223,6 @@
    "wt": 200,
    "cls": "Sr"
   },
-  "Anthony Evans III": {
-   "espn": "4907671",
-   "stats": "78 rec · 944 yds · 6 TD",
-   "career": [
-    [
-     2023,
-     "4 rec · 35 yds · 1 TD"
-    ],
-    [
-     2024,
-     "9 rec · 88 yds · 0 TD"
-    ],
-    [
-     2025,
-     "67 rec · 831 yds · 4 TD"
-    ],
-    [
-     2026,
-     "78 rec · 944 yds · 6 TD"
-    ]
-   ],
-   "ht": "5'11\"",
-   "wt": 190,
-   "cls": "Sr"
-  },
   "Austin Simmons": {
    "espn": "5141684",
    "stats": "3,078 yds · 28 TD · 6 INT",
@@ -1214,56 +1264,6 @@
    "ht": "6'4\"",
    "wt": 250,
    "cls": "Jr"
-  },
-  "Terrance Carter Jr.": {
-   "espn": "4867887",
-   "stats": "38 rec · 405 yds · 7 TD",
-   "career": [
-    [
-     2023,
-     "28 rec · 255 yds · 3 TD"
-    ],
-    [
-     2024,
-     "48 rec · 689 yds · 4 TD"
-    ],
-    [
-     2025,
-     "55 rec · 624 yds · 5 TD"
-    ],
-    [
-     2026,
-     "38 rec · 405 yds · 7 TD"
-    ]
-   ],
-   "ht": "6'2\"",
-   "wt": 245,
-   "cls": "Sr"
-  },
-  "Jayden Maiava": {
-   "espn": "4685454",
-   "stats": "3,251 yds · 25 TD · 9 INT",
-   "career": [
-    [
-     2023,
-     "3,085 yds · 17 TD · 10 INT · 3 rush TD"
-    ],
-    [
-     2024,
-     "1,201 yds · 11 TD · 6 INT · 4 rush TD"
-    ],
-    [
-     2025,
-     "3,711 yds · 24 TD · 10 INT · 6 rush TD"
-    ],
-    [
-     2026,
-     "3,251 yds · 25 TD · 9 INT"
-    ]
-   ],
-   "ht": "6'4\"",
-   "wt": 230,
-   "cls": "Sr"
   },
   "Mike Matthews": {
    "espn": "5079580",
