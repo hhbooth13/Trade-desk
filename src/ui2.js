@@ -182,9 +182,7 @@ document.addEventListener('click', e => {
   else if (act === 'boPos') { ui.boPos = el.dataset.pos; render(); }
   else if (act === 'boAvail') { ui.boAvail = el.dataset.v; render(); }
   else if (act === 'weeklyTab') { ui.weeklyTab = el.dataset.tab; render(); }
-  else if (act === 'mvPos') { ui.mvPos = el.dataset.v; render(); }
-  else if (act === 'mvOwn') { ui.mvOwn = el.dataset.v; render(); }
-  else if (act === 'mvSort') { ui.mvSort = el.dataset.v; render(); }
+  else if (act === 'mvTab') { ui.mvTab = el.dataset.tab; render(); }
   else if (act === 'teamSection') { ui.teamSection = el.dataset.tab; render(); }
   else if (act === 'outlookTab') { ui.outlookTab = el.dataset.tab; render(); }
   else if (act === 'rival') { const id = +el.dataset.id; lg.rivals = lg.rivals || []; lg.rivals = lg.rivals.includes(id) ? lg.rivals.filter(x => x !== id) : lg.rivals.concat(id); save([lg.id]); render(); }

@@ -580,39 +580,29 @@ function viewWeekly(m) {
 
 /* Weekly > Risers & fallers: biggest 30-day FantasyCalc value changes across every player, with who owns them. */
 function moversList(m, me) {
-  const f = ui.mvPos || '', own = ui.mvOwn || 'all', byPct = ui.mvSort === 'pct';
   const fa = new Map(m.freeAgents.map(p => [p.id, p])), byName = new Map();
   m.players.forEach(p => byName.set(nk(p.name) + '|' + p.pos, p)); m.freeAgents.forEach(p => { const k = nk(p.name) + '|' + p.pos; if (!byName.has(k)) byName.set(k, p); });
   const rows = [];
   m.vs.list.forEach(x => {
-    if (!SKILL.includes(x.pos) || (f && x.pos !== f) || !x.trend) return;
+    if (!SKILL.includes(x.pos) || !x.trend) return;
     const p = m.players.get(x.id) || fa.get(x.id) || byName.get(x.key + '|' + x.pos) || Object.assign({}, x, { owner: null, slot: 20, inj: '', fcValue: x.value });
-    const then = x.value - x.trend;
-    if (Math.max(x.value, then) < 500) return;
-    const o = p.owner == null ? 'fa' : p.owner === me.id ? 'mine' : 'others';
-    if (own !== 'all' && own !== o) return;
-    rows.push({ p, trend: x.trend, pct: x.trend / Math.max(then, 300), o });
+    if (Math.max(x.value, x.value - x.trend) < 500) return;
+    rows.push({ p, trend: x.trend, o: p.owner == null ? 'fa' : p.owner === me.id ? 'mine' : 'others' });
   });
-  const key = r => byPct ? r.pct : r.trend;
   return {
-    up: rows.filter(r => r.trend > 0).sort((a, b) => key(b) - key(a)).slice(0, 15),
-    down: rows.filter(r => r.trend < 0).sort((a, b) => key(a) - key(b)).slice(0, 15)
+    up: rows.filter(r => r.trend > 0).sort((a, b) => b.trend - a.trend).slice(0, 20),
+    down: rows.filter(r => r.trend < 0).sort((a, b) => a.trend - b.trend).slice(0, 20)
   };
 }
 function moversCard(m, me) {
-  const f = ui.mvPos || '', own = ui.mvOwn || 'all', byPct = ui.mvSort === 'pct';
-  const L = moversList(m, me), dyn = m.lg.type === 'dynasty';
-  const chip = (act, k, l, on) => '<button class="chip' + (on ? ' on' : '') + '" data-act="' + act + '" data-v="' + k + '">' + l + '</button>';
-  const posChips = ['', 'QB', 'RB', 'WR', 'TE'].map(p => chip('mvPos', p, p || 'All', f === p)).join('');
-  const ownChips = [['all', 'Everyone'], ['mine', 'My team'], ['others', 'Other teams'], ['fa', 'Free agents']].map(([k, l]) => chip('mvOwn', k, l, own === k)).join('');
-  const sortChips = [['pts', 'By points'], ['pct', 'By percent']].map(([k, l]) => chip('mvSort', k, l, (byPct ? 'pct' : 'pts') === k)).join('');
-  const who = r => r.o === 'fa' ? '<span class="small good-t">Free agent</span>' : r.o === 'mine' ? '<span class="small"><b>Your team</b></span>' : '<span class="small muted">' + teamName(m.byId.get(r.p.owner)) + '</span>';
-  const line = r => '<div class="row-pl">' + playerLine(r.p, { dyn }) + '<span class="num ' + (r.trend > 0 ? 'pos-d' : 'bad-t') + '">' + (r.trend > 0 ? '+' : '\u2212') + (byPct ? Math.round(Math.abs(r.pct) * 100) + '%' : fmt(Math.abs(r.trend))) + '</span>' +
-    '<div class="small muted">Now ' + fmt(r.p.fcValue || r.p.value) + ' \u00b7 ' + who(r) + (r.p.news ? ' \u00b7 ' + esc(r.p.news.note) : '') + '</div></div>';
-  const col = (h, list) => '<section class="card"><h3>' + h + '</h3>' + (list.length ? list.map(line).join('') : '<p class="muted">Nobody matches these filters.</p>') + '</section>';
-  return '<p class="muted small lead">The biggest 30-day changes in ' + (dyn ? 'dynasty' : 'redraft') + ' trade value from FantasyCalc, for every player worth at least 500 now or a month ago. Values update every morning; players with a news note show it underneath.</p>' +
-    '<div class="row">' + posChips + '</div><div class="row mt">' + ownChips + '</div><div class="row mt">' + sortChips + '</div>' +
-    '<div class="grid2 movers mt">' + col('Risers', L.up) + col('Fallers', L.down) + '</div>';
+  const tab = ui.mvTab === 'down' ? 'down' : 'up', L = moversList(m, me), dyn = m.lg.type === 'dynasty';
+  const nav = '<nav class="subtabs scoutnav mt" aria-label="Risers or fallers">' + [['up', 'Risers'], ['down', 'Fallers']].map(([k, l]) => '<button class="' + (tab === k ? 'on' : '') + '" data-act="mvTab" data-tab="' + k + '"' + (tab === k ? ' aria-current="page"' : '') + '>' + l + '</button>').join('') + '</nav>';
+  const who = r => r.o === 'fa' ? '<span class="good-t">Free agent</span>' : r.o === 'mine' ? '<b>Your team</b>' : teamName(m.byId.get(r.p.owner));
+  const line = r => '<div class="row-pl">' + playerLine(r.p, { dyn }) + '<span class="num ' + (r.trend > 0 ? 'pos-d' : 'bad-t') + '">' + (r.trend > 0 ? '+' : '\u2212') + fmt(Math.abs(r.trend)) + '</span>' +
+    '<div class="small muted">Now ' + fmt(r.p.fcValue || r.p.value) + ' \u00b7 ' + who(r) + (r.p.news ? '<br>' + esc(r.p.news.note) : '') + '</div></div>';
+  const list = L[tab];
+  return '<p class="muted small lead">The biggest 30-day changes in ' + (dyn ? 'dynasty' : 'redraft') + ' trade value from FantasyCalc, updated every morning.</p>' + nav +
+    '<section class="card">' + (list.length ? list.map(line).join('') : '<p class="muted">No big moves right now.</p>') + '</section>';
 }
 
 function managersCard(m) {
