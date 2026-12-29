@@ -580,29 +580,33 @@ function viewWeekly(m) {
 
 /* Weekly > Risers & fallers: biggest 30-day FantasyCalc value changes across every player, with who owns them. */
 function moversList(m, me) {
+  const byPct = ui.mvSort === 'pct';
   const fa = new Map(m.freeAgents.map(p => [p.id, p])), byName = new Map();
   m.players.forEach(p => byName.set(nk(p.name) + '|' + p.pos, p)); m.freeAgents.forEach(p => { const k = nk(p.name) + '|' + p.pos; if (!byName.has(k)) byName.set(k, p); });
   const rows = [];
   m.vs.list.forEach(x => {
     if (!SKILL.includes(x.pos) || !x.trend) return;
     const p = m.players.get(x.id) || fa.get(x.id) || byName.get(x.key + '|' + x.pos) || Object.assign({}, x, { owner: null, slot: 20, inj: '', fcValue: x.value });
-    if (Math.max(x.value, x.value - x.trend) < 500) return;
-    rows.push({ p, trend: x.trend, o: p.owner == null ? 'fa' : p.owner === me.id ? 'mine' : 'others' });
+    const then = x.value - x.trend;
+    if (Math.max(x.value, then) < 500) return;
+    rows.push({ p, trend: x.trend, pct: x.trend / Math.max(then, 300), o: p.owner == null ? 'fa' : p.owner === me.id ? 'mine' : 'others' });
   });
+  const key = r => byPct ? r.pct : r.trend;
   return {
-    up: rows.filter(r => r.trend > 0).sort((a, b) => b.trend - a.trend).slice(0, 20),
-    down: rows.filter(r => r.trend < 0).sort((a, b) => a.trend - b.trend).slice(0, 20)
+    up: rows.filter(r => r.trend > 0).sort((a, b) => key(b) - key(a)).slice(0, 20),
+    down: rows.filter(r => r.trend < 0).sort((a, b) => key(a) - key(b)).slice(0, 20)
   };
 }
 function moversCard(m, me) {
-  const tab = ui.mvTab === 'down' ? 'down' : 'up', L = moversList(m, me), dyn = m.lg.type === 'dynasty';
+  const tab = ui.mvTab === 'down' ? 'down' : 'up', byPct = ui.mvSort === 'pct', L = moversList(m, me), dyn = m.lg.type === 'dynasty';
   const nav = '<nav class="subtabs scoutnav mt" aria-label="Risers or fallers">' + [['up', 'Risers'], ['down', 'Fallers']].map(([k, l]) => '<button class="' + (tab === k ? 'on' : '') + '" data-act="mvTab" data-tab="' + k + '"' + (tab === k ? ' aria-current="page"' : '') + '>' + l + '</button>').join('') + '</nav>';
   const who = r => r.o === 'fa' ? '<span class="good-t">Free agent</span>' : r.o === 'mine' ? '<b>Your team</b>' : teamName(m.byId.get(r.p.owner));
-  const line = r => '<div class="row-pl">' + playerLine(r.p, { dyn }) + '<span class="num ' + (r.trend > 0 ? 'pos-d' : 'bad-t') + '">' + (r.trend > 0 ? '+' : '\u2212') + fmt(Math.abs(r.trend)) + '</span>' +
+  const line = r => '<div class="row-pl">' + playerLine(r.p, { dyn }) + '<span class="num ' + (r.trend > 0 ? 'pos-d' : 'bad-t') + '">' + (r.trend > 0 ? '+' : '\u2212') + (byPct ? Math.round(Math.abs(r.pct) * 100) + '%' : fmt(Math.abs(r.trend))) + '</span>' +
     '<div class="small muted">Now ' + fmt(r.p.fcValue || r.p.value) + ' \u00b7 ' + who(r) + (r.p.news ? '<br>' + esc(r.p.news.note) : '') + '</div></div>';
   const list = L[tab];
-  return '<p class="muted small lead">The biggest 30-day changes in ' + (dyn ? 'dynasty' : 'redraft') + ' trade value from FantasyCalc, updated every morning.</p>' + nav +
-    '<section class="card">' + (list.length ? list.map(line).join('') : '<p class="muted">No big moves right now.</p>') + '</section>';
+  const sort = '<div class="row mt">' + [['pts', 'By points'], ['pct', 'By percent']].map(([k, l]) => '<button class="chip' + ((byPct ? 'pct' : 'pts') === k ? ' on' : '') + '" data-act="mvSort" data-v="' + k + '">' + l + '</button>').join('') + '</div>';
+  return '<p class="muted small lead">The biggest 30-day changes in ' + (dyn ? 'dynasty' : 'redraft') + ' trade value from FantasyCalc, updated every morning.</p>' + nav + sort +
+    '<section class="card mt">' + (list.length ? list.map(line).join('') : '<p class="muted">No big moves right now.</p>') + '</section>';
 }
 
 function managersCard(m) {
