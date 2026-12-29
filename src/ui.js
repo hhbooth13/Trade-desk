@@ -569,12 +569,50 @@ function viewWeekly(m) {
       (wp != null ? '<div class="wp" role="img" aria-label="Win chance ' + wp + ' percent"><i style="width:' + wp + '%"></i></div><div class="row small" style="justify-content:space-between;margin-top:0"><b>' + wp + '% to win</b><span class="muted">' + (100 - wp) + '%</span></div>' : '<p class="small muted">Projections come with the updated sync bookmark.</p>') +
       (mu.havePj ? '<div class="mu-lines">' + slotRows(mu.myLine, mu.oppLine) + '</div><p class="small muted">Projected points from the lineups set on ESPN at your last sync. Win chance assumes normal week-to-week swings.</p>' : '') + '</section>';
   }
-  const wkTab = ui.weeklyTab === 'lineup' ? 'lineup' : 'pickups';
-  const wkNav = '<nav class="subtabs scoutnav" aria-label="Weekly views">' + [['pickups', 'Pickups'], ['lineup', 'Lineup']].map(([k, l]) => '<button class="' + (wkTab === k ? 'on' : '') + '" data-act="weeklyTab" data-tab="' + k + '"' + (wkTab === k ? ' aria-current="page"' : '') + '>' + l + '</button>').join('') + '</nav>';
+  const wkTab = ui.weeklyTab === 'lineup' || ui.weeklyTab === 'movers' ? ui.weeklyTab : 'pickups';
+  const wkNav = '<nav class="subtabs scoutnav" aria-label="Weekly views">' + [['pickups', 'Pickups'], ['lineup', 'Lineup'], ['movers', 'Risers & fallers']].map(([k, l]) => '<button class="' + (wkTab === k ? 'on' : '') + '" data-act="weeklyTab" data-tab="' + k + '"' + (wkTab === k ? ' aria-current="page"' : '') + '>' + l + '</button>').join('') + '</nav>';
+  if (wkTab === 'movers') return wkNav + '<section class="head-row"><h2>Weekly</h2></section>' + moversCard(m, me);
   if (wkTab === 'pickups') return wkNav + '<section class="head-row"><h2>Weekly</h2></section><section class="card"><h3>Waiver pickups</h3><p class="muted small">Best available players compared with your bench' + (dyn ? ', weighted toward younger stashes' : ', ranked by how much they\u2019d help your lineup') + '. Each shows the bench player to drop and its gain this week and for the season.</p>' + wvHtml + '</section>';
   return wkNav + '<section class="head-row"><h2>Weekly</h2></section>' + (muHtml ? muHtml + '<div class="mt"></div>' : '') +
     '<div class="grid2"><section class="card"><h3>Start / sit</h3>' + ssHtml + '</section></div>' +
     '<section class="card mt"><h3>Playoff schedule</h3>' + scHtml + '</section>' + plannerCard(m, me);
+}
+
+/* Weekly > Risers & fallers: biggest 30-day FantasyCalc value changes across every player, with who owns them. */
+function moversList(m, me) {
+  const f = ui.mvPos || '', own = ui.mvOwn || 'all', byPct = ui.mvSort === 'pct';
+  const fa = new Map(m.freeAgents.map(p => [p.id, p])), byName = new Map();
+  m.players.forEach(p => byName.set(nk(p.name) + '|' + p.pos, p)); m.freeAgents.forEach(p => { const k = nk(p.name) + '|' + p.pos; if (!byName.has(k)) byName.set(k, p); });
+  const rows = [];
+  m.vs.list.forEach(x => {
+    if (!SKILL.includes(x.pos) || (f && x.pos !== f) || !x.trend) return;
+    const p = m.players.get(x.id) || fa.get(x.id) || byName.get(x.key + '|' + x.pos) || Object.assign({}, x, { owner: null, slot: 20, inj: '', fcValue: x.value });
+    const then = x.value - x.trend;
+    if (Math.max(x.value, then) < 500) return;
+    const o = p.owner == null ? 'fa' : p.owner === me.id ? 'mine' : 'others';
+    if (own !== 'all' && own !== o) return;
+    rows.push({ p, trend: x.trend, pct: x.trend / Math.max(then, 300), o });
+  });
+  const key = r => byPct ? r.pct : r.trend;
+  return {
+    up: rows.filter(r => r.trend > 0).sort((a, b) => key(b) - key(a)).slice(0, 15),
+    down: rows.filter(r => r.trend < 0).sort((a, b) => key(a) - key(b)).slice(0, 15)
+  };
+}
+function moversCard(m, me) {
+  const f = ui.mvPos || '', own = ui.mvOwn || 'all', byPct = ui.mvSort === 'pct';
+  const L = moversList(m, me), dyn = m.lg.type === 'dynasty';
+  const chip = (act, k, l, on) => '<button class="chip' + (on ? ' on' : '') + '" data-act="' + act + '" data-v="' + k + '">' + l + '</button>';
+  const posChips = ['', 'QB', 'RB', 'WR', 'TE'].map(p => chip('mvPos', p, p || 'All', f === p)).join('');
+  const ownChips = [['all', 'Everyone'], ['mine', 'My team'], ['others', 'Other teams'], ['fa', 'Free agents']].map(([k, l]) => chip('mvOwn', k, l, own === k)).join('');
+  const sortChips = [['pts', 'By points'], ['pct', 'By percent']].map(([k, l]) => chip('mvSort', k, l, (byPct ? 'pct' : 'pts') === k)).join('');
+  const who = r => r.o === 'fa' ? '<span class="small good-t">Free agent</span>' : r.o === 'mine' ? '<span class="small"><b>Your team</b></span>' : '<span class="small muted">' + teamName(m.byId.get(r.p.owner)) + '</span>';
+  const line = r => '<div class="row-pl">' + playerLine(r.p, { dyn }) + '<span class="num ' + (r.trend > 0 ? 'pos-d' : 'bad-t') + '">' + (r.trend > 0 ? '+' : '\u2212') + (byPct ? Math.round(Math.abs(r.pct) * 100) + '%' : fmt(Math.abs(r.trend))) + '</span>' +
+    '<div class="small muted">Now ' + fmt(r.p.fcValue || r.p.value) + ' \u00b7 ' + who(r) + (r.p.news ? ' \u00b7 ' + esc(r.p.news.note) : '') + '</div></div>';
+  const col = (h, list) => '<section class="card"><h3>' + h + '</h3>' + (list.length ? list.map(line).join('') : '<p class="muted">Nobody matches these filters.</p>') + '</section>';
+  return '<p class="muted small lead">The biggest 30-day changes in ' + (dyn ? 'dynasty' : 'redraft') + ' trade value from FantasyCalc, for every player worth at least 500 now or a month ago. Values update every morning; players with a news note show it underneath.</p>' +
+    '<div class="row">' + posChips + '</div><div class="row mt">' + ownChips + '</div><div class="row mt">' + sortChips + '</div>' +
+    '<div class="grid2 movers mt">' + col('Risers', L.up) + col('Fallers', L.down) + '</div>';
 }
 
 function managersCard(m) {
