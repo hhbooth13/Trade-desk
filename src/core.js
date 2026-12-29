@@ -107,6 +107,20 @@ function estimateValues(players, vs, type, allPlayers) {
     p.value = floor; p.est = 'floor'; p.estWhy = 'Not in FantasyCalc, so he gets a depth-player value for a ' + p.pos + '.';
   });
 }
+/* NFL team for each player: ESPN beats FantasyCalc (whose team can lag a release or waiver claim by days).
+   Uses the newer of this league's sync and the app's daily ESPN player list. */
+function freshTeams(lg, list) {
+  const A = typeof ALLPLAYERS !== 'undefined' && ALLPLAYERS && Array.isArray(ALLPLAYERS.players) ? ALLPLAYERS : null;
+  const baked = A ? new Map(A.players.map(r => [String(r[0]), r[3]])) : new Map();
+  const syncDay = lg && lg.syncedAt > 1e11 ? new Date(lg.syncedAt).toISOString().slice(0, 10) : '';
+  const bakedNewer = !!(A && A.asOf && A.asOf >= syncDay);
+  list.forEach(p => {
+    if (!p || !p.espn || p.pos === 'PICK') return;
+    const b = baked.get(String(p.espn)), s = p.proTeam;
+    const pro = bakedNewer ? (b != null ? b : s) : (s != null ? s : b);
+    if (pro != null && PRO[pro]) p.team = PRO[pro];
+  });
+}
 /* Real-world news adjustments (injuries, role changes, trades), kept in news.json and refreshed daily. */
 function applyNews(players, news, type, today) {
   if (!news || !Array.isArray(news.items)) return;
@@ -257,6 +271,7 @@ function buildModel(lg, vs) {
       .map(x => ({ id: x.id, espn: x.espn, name: x.name, pos: x.pos, team: x.team, slot: 20, inj: '', value: x.value, fcValue: x.value, age: x.age, trend: x.trend, owner: null, est: '' }));
     faSource = 'fc';
   }
+  freshTeams(lg, everyone.concat(freeAgents, vs.list));
   return { lg, vs, teams, byId, players, picks, freeAgents, faSource, bakedTrades: baked.trades };
 }
 
