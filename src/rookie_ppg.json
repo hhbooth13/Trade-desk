@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-28",
+ "asOf": "2026-12-29",
  "season": 2026,
  "players": [
   {
@@ -156,15 +156,6 @@
    "ppg": 7.3
   },
   {
-   "n": "Malachi Fields",
-   "pos": "WR",
-   "team": "NYG",
-   "g": 14,
-   "tg": 14,
-   "t": 97.4,
-   "ppg": 7.0
-  },
-  {
    "n": "Jalon Daniels",
    "pos": "QB",
    "team": "TB",
@@ -189,6 +180,15 @@
    "g": 14,
    "tg": 15,
    "t": 92.6,
+   "ppg": 6.6
+  },
+  {
+   "n": "Malachi Fields",
+   "pos": "WR",
+   "team": "NYG",
+   "g": 15,
+   "tg": 15,
+   "t": 99.3,
    "ppg": 6.6
   },
   {
@@ -552,15 +552,6 @@
    "ppg": 1.0
   },
   {
-   "n": "Carlos Washington Jr.",
-   "pos": "RB",
-   "team": "MIA",
-   "g": 4,
-   "tg": 15,
-   "t": 3.5,
-   "ppg": 0.9
-  },
-  {
    "n": "Greg Desrosiers Jr.",
    "pos": "RB",
    "team": "LAC",
@@ -723,15 +714,6 @@
    "ppg": 0.0
   },
   {
-   "n": "Justin Joly",
-   "pos": "TE",
-   "team": "MIA",
-   "g": 4,
-   "tg": 15,
-   "t": 0.0,
-   "ppg": 0.0
-  },
-  {
    "n": "Seydou Traore",
    "pos": "TE",
    "team": "MIA",
@@ -780,15 +762,6 @@
    "n": "De'Zhaun Stribling",
    "pos": "WR",
    "team": "SF",
-   "g": 1,
-   "tg": 15,
-   "t": 0.0,
-   "ppg": 0.0
-  },
-  {
-   "n": "Jacob De Jesus",
-   "pos": "WR",
-   "team": "SEA",
    "g": 1,
    "tg": 15,
    "t": 0.0,
