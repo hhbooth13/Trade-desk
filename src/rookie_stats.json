@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-29",
+ "asOf": "2026-12-30",
  "season": 2026,
  "players": {
   "Jeremiah Smith": {
@@ -720,7 +720,7 @@
   },
   "Bryant Wesco Jr.": {
    "espn": "5112674",
-   "stats": "52 rec · 573 yds · 1 TD",
+   "stats": "58 rec · 672 yds · 1 TD",
    "career": [
     [
      2024,
@@ -732,7 +732,7 @@
     ],
     [
      2026,
-     "52 rec · 573 yds · 1 TD"
+     "58 rec · 672 yds · 1 TD"
     ]
    ],
    "ht": "6'2\"",
@@ -816,7 +816,7 @@
   },
   "Isaiah Augustave": {
    "espn": "4921292",
-   "stats": "42 car · 238 yds · 2 TD",
+   "stats": "52 car · 271 yds · 2 TD",
    "career": [
     [
      2023,
@@ -832,7 +832,7 @@
     ],
     [
      2026,
-     "42 car · 238 yds · 2 TD"
+     "52 car · 271 yds · 2 TD"
     ]
    ],
    "ht": "6'0\"",
@@ -1108,7 +1108,7 @@
   },
   "Wyatt Young": {
    "espn": "5148787",
-   "stats": "63 rec · 964 yds · 9 TD",
+   "stats": "67 rec · 1,002 yds · 10 TD",
    "career": [
     [
      2024,
@@ -1120,7 +1120,7 @@
     ],
     [
      2026,
-     "63 rec · 964 yds · 9 TD"
+     "67 rec · 1,002 yds · 10 TD"
     ]
    ],
    "ht": "6'0\"",
@@ -1129,7 +1129,7 @@
   },
   "Amare Thomas": {
    "espn": "5077060",
-   "stats": "66 rec · 932 yds · 10 TD",
+   "stats": "73 rec · 971 yds · 10 TD",
    "career": [
     [
      2023,
@@ -1145,7 +1145,7 @@
     ],
     [
      2026,
-     "66 rec · 932 yds · 10 TD"
+     "73 rec · 971 yds · 10 TD"
     ]
    ],
    "ht": "6'0\"",
@@ -1175,7 +1175,7 @@
   },
   "Makhi Hughes": {
    "espn": "4816098",
-   "stats": "187 car · 963 yds · 9 TD",
+   "stats": "206 car · 1,070 yds · 10 TD · 16 rec",
    "career": [
     [
      2023,
@@ -1191,7 +1191,7 @@
     ],
     [
      2026,
-     "187 car · 963 yds · 9 TD"
+     "206 car · 1,070 yds · 10 TD · 16 rec"
     ]
    ],
    "ht": "6'0\"",
