@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "items": [
   {
    "name": "De'Von Achane",
@@ -130,11 +130,11 @@
   {
    "name": "Tyler Shough",
    "espn": "4360689",
-   "redraft": 0.4,
+   "redraft": 0.2,
    "dynasty": 1.0,
-   "note": "Out for Week 15 with an AC joint injury in his throwing shoulder. He says it's responding well and he's throwing at half speed, but he hasn't ruled out season-ending surgery. Spencer Rattler keeps starting.",
-   "date": "2026-12-17",
-   "until": "2027-01-10"
+   "note": "Ruled out for Week 17 with what's described as a significant AC joint injury in his throwing shoulder, and he's out indefinitely. Spencer Rattler keeps starting for New Orleans.",
+   "date": "2026-12-30",
+   "until": "2027-01-17"
   },
   {
    "name": "TreVeyon Henderson",
@@ -166,10 +166,10 @@
   {
    "name": "Mike Evans",
    "espn": "16737",
-   "redraft": 0.7,
+   "redraft": 0.75,
    "dynasty": 1.0,
-   "note": "Ruled out for Week 16 with the Achilles tendinitis that forced him out last Thursday. Kyle Shanahan has said there's no tear and he's hopeful Evans plays again this regular season.",
-   "date": "2026-12-26",
+   "note": "Missed Week 16 with Achilles tendinitis, but Kyle Shanahan hasn't ruled him out for Week 17. There's no tear, so he could still play once more in the regular season.",
+   "date": "2026-12-30",
    "until": "2027-01-06"
   },
   {
@@ -177,26 +177,8 @@
    "espn": "3126486",
    "redraft": 0.8,
    "dynasty": 1.0,
-   "note": "Ruled out for Week 16 after aggravating his shoulder injury against the Chargers. Tests showed no new damage, so he could return for the last two games.",
-   "date": "2026-12-26",
-   "until": "2027-01-06"
-  },
-  {
-   "name": "Zach Charbonnet",
-   "espn": "4426385",
-   "redraft": 0.85,
-   "dynasty": 1.0,
-   "note": "Missed the Christmas win over the Rams with a concussion, but Mike Macdonald is optimistic he'll return Sunday against Carolina.",
-   "date": "2026-12-29",
-   "until": "2027-01-06"
-  },
-  {
-   "name": "Emanuel Wilson",
-   "espn": "4887558",
-   "redraft": 1.05,
-   "dynasty": 1.0,
-   "note": "Ran for a career-high 113 yards on Christmas with Zach Charbonnet out, but Charbonnet is expected back this week, which likely pushes Wilson back into a smaller role.",
-   "date": "2026-12-29",
+   "note": "Missed Week 16 after aggravating his shoulder, and the 49ers aren't ruling him out for Week 17. Tests showed no new damage.",
+   "date": "2026-12-30",
    "until": "2027-01-06"
   },
   {
@@ -216,15 +198,6 @@
    "note": "Ruled out for Week 16 with a low-grade ankle sprain and considered week to week.",
    "date": "2026-12-26",
    "until": "2027-01-06"
-  },
-  {
-   "name": "Chase Brown",
-   "espn": "4362238",
-   "redraft": 0.85,
-   "dynasty": 1.0,
-   "note": "Missed the win at Indianapolis with a left ankle sprain while Samaje Perine ran for 137 yards. Ian Rapoport reports Brown is expected to play Thursday against Baltimore, though Perine's showing adds some timeshare risk.",
-   "date": "2026-12-29",
-   "until": "2027-01-03"
   },
   {
    "name": "Will Howard",
@@ -299,15 +272,6 @@
    "until": "2027-01-10"
   },
   {
-   "name": "DJ Moore",
-   "espn": "3915416",
-   "redraft": 0.9,
-   "dynasty": 1.0,
-   "note": "Hurt his left knee on Christmas but returned to catch the game-winning touchdown. He said the first diagnosis was a hyperextension, and his status for Sunday at Miami is uncertain.",
-   "date": "2026-12-29",
-   "until": "2027-01-03"
-  },
-  {
    "name": "Drew Allar",
    "espn": "4714771",
    "redraft": 1.25,
@@ -351,6 +315,42 @@
    "note": "Suffered a concussion in Sunday's loss to Jacksonville and didn't return. He's in the protocol, and his status for Week 17 against the Giants is unclear.",
    "date": "2026-12-29",
    "until": "2027-01-10"
+  },
+  {
+   "name": "J.J. McCarthy",
+   "espn": "4433970",
+   "redraft": 0.3,
+   "dynasty": 1.0,
+   "note": "Fractured the thumb on his throwing hand in Monday night's loss to Detroit. John Harbaugh says it looks non-surgical with a recovery of a few weeks, and Jameis Winston starts Sunday at Dallas.",
+   "date": "2026-12-30",
+   "until": "2027-01-17"
+  },
+  {
+   "name": "Jameis Winston",
+   "espn": "2969939",
+   "redraft": 1.1,
+   "dynasty": 1.0,
+   "note": "Will start for the Giants in Week 17 against Dallas while J.J. McCarthy recovers from a fractured thumb.",
+   "date": "2026-12-30",
+   "until": "2027-01-17"
+  },
+  {
+   "name": "Jahmyr Gibbs",
+   "espn": "4429795",
+   "redraft": 0.95,
+   "dynasty": 1.0,
+   "note": "Left Monday's win over the Giants with what Dan Campbell called a hip contusion. Gibbs says it's a bone bruise and expects to play Week 17 against Chicago.",
+   "date": "2026-12-30",
+   "until": "2027-01-06"
+  },
+  {
+   "name": "Drake Maye",
+   "espn": "4431452",
+   "redraft": 0.5,
+   "dynasty": 1.0,
+   "note": "Still recovering from the fractured fibula he suffered in mid-November. Mike Vrabel says he won't practice this week, so Tommy DeVito starts against Denver; a Week 18 return hasn't been ruled out.",
+   "date": "2026-12-30",
+   "until": "2027-01-17"
   }
  ]
 }
