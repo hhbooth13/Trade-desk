@@ -353,6 +353,7 @@ function viewIdeas(m) {
       '<div class="arrow" aria-hidden="true">⇄</div><div><div class="side-k">You get</div>' + x.get.map(p => playerLine(p, { dyn: m.lg.type === 'dynasty' })).join('') + '<div class="side-v">' + fmt(x.ra) + '</div></div></div>' +
       '<div class="impact"><span class="' + (x.dMe >= 0 ? 'pos-d' : 'neg-d') + '">Your starters ' + sgn(x.dMe) + '</span><span class="' + (x.dT >= 0 ? 'pos-d' : 'neg-d') + '">Theirs ' + sgn(x.dT) + '</span></div>' +
       '<ul class="why">' + ideaReasons(x, me, n).map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
+      '<div class="row keep-row"><span class="muted small">Don\u2019t offer:</span>' + x.give.filter(p => !shop || p.id !== shop.id).map(p => '<button class="chip" data-act="keepP" data-id="' + esc(p.id) + '" title="Add ' + esc(p.name) + ' to your don\u2019t-trade list">\u{1F512} ' + esc(p.name) + '</button>').join('') + '</div>' +
       '<div class="idea-btns"><button class="btn ghost" data-act="openIdea" data-i="' + i + '">Open in calculator</button>' + (isSaved(m, x.give.map(p => p.id), x.get.map(p => p.id)) ? '<button class="btn ghost" disabled>Saved \u2713</button>' : '<button class="btn ghost" data-act="saveIdea" data-i="' + i + '">Save for later</button>') + '</div></article>';
   }).join('');
   ui._ideas = list;
@@ -373,7 +374,7 @@ function viewIdeas(m) {
       'Fair trades by trade value that make your starting lineup better, ranked by how much they help you and how likely the other manager is to say yes.' + (dynI ? ' Win-now mode still prefers younger players when it\u2019s close.' : '')) +
     (dynI && autoMode ? ' Auto strategy picked ' + (mode === 'contend' ? 'win now' : 'rebuild') + ' because your starters rank ' + ord(me.rank.starter) + ' of ' + m.teams.length + '.' : '');
   return '<section class="head-row"><h2>Trade ideas for ' + teamName(me) + '</h2>' + controls + '</section>' + targetBox +
-    (tgt || shop ? '' : blockCard(m)) + '<p class="muted small lead">' + lead + '</p>' +
+    blockCard(m, !!(tgt || shop)) + '<p class="muted small lead">' + lead + '</p>' +
     (cards ? '<div class="ideas">' + cards + '</div>' : '<section class="card"><p>No fair trades found that improve your lineup' + (opts.team ? ' with this team' : '') + '. Try another team or trade shape, or build one by hand in the calculator.</p></section>') +
     (bl.buy.length || bl.sell.length ? '<div class="grid2 mt"><section class="card"><h3>Buy low</h3><p class="muted small">Values that dropped a lot in the last 30 days, at positions where you need help.</p>' + (bl.buy.map(p => '<div class="row-pl">' + playerLine(p) + '<span class="num">' + fmt(p.value) + '</span><span class="muted small">' + teamName(m.byId.get(p.owner)) + '</span></div>').join('') || '<p class="muted">None right now.</p>') + '</section>' +
       '<section class="card"><h3>Sell high</h3><p class="muted small">Your players whose value jumped in the last 30 days.</p>' + (bl.sell.map(p => '<div class="row-pl">' + playerLine(p) + '<span class="num">' + fmt(p.value) + '</span></div>').join('') || '<p class="muted">None right now.</p>') + '</section></div>' : '');
@@ -417,7 +418,7 @@ function viewCalc(m) {
       const aShort = f.ta < f.tb;
       const shortSide = aShort ? 'a' : 'b', shortList = aShort ? A : B, longList = aShort ? B : A, shortTeam = aShort ? tA : tB;
       const pool = shortTeam ? shortTeam.players : m.vs.list;
-      const ex = new Set(c.a.concat(c.b));
+      const ex = new Set(c.a.concat(c.b).concat(shortTeam && shortTeam.id === m.lg.myTeamId ? blockOf(m.lg).keep : []));
       const bal = balancers(shortList, longList, pool, ex);
       if (bal.length) verdict += '<div class="even"><b>To even it out, ' + (shortTeam ? teamName(shortTeam) : 'the short side') + ' could add:</b>' + bal.map(x => '<button class="chip" data-act="add" data-side="' + shortSide + '" data-id="' + esc(x.p.id) + '">' + esc(x.p.name) + ' · ' + fmt(x.p.value) + '</button>').join('') + '</div>';
     }
@@ -429,7 +430,7 @@ function viewCalc(m) {
     }
     verdict += '<div class="v-actions"><button class="btn" data-act="shareTrade">Share trade</button>' + (isSaved(m, c.a, c.b) ? '<button class="btn ghost" disabled>Saved \u2713</button>' : '<button class="btn ghost" data-act="saveCalc">Save for later</button>') + '<button class="btn ghost" data-act="swapSides">Swap sides</button><button class="btn ghost" data-act="clearCalc">Clear</button></div></section>';
   } else if (B.length && tA) {
-    const target = f.tb, ex = new Set(c.b);
+    const target = f.tb, ex = new Set(c.b.concat(tA.id === m.lg.myTeamId ? blockOf(m.lg).keep : []));
     const pk = findPackages(tA.players.concat(tA.picks), B.map(p => p.value), m.lg.slots, tA.starterValue, ex);
     extra = '<section class="card verdict"><div class="v-head">Offers from ' + teamName(tA) + '<small>packages worth about ' + fmt(target) + ' that cost your lineup the least</small></div>' +
       (pk.map((x, i) => '<button class="offer" data-act="usePkg" data-i="' + i + '"><span>' + x.give.map(p => esc(p.name)).join(' + ') + '</span><span class="num">' + fmt(x.v) + '</span><span class="muted small">starters ' + sgn(-x.loss) + '</span></button>').join('') || '<p class="muted">No package on this roster matches that value.</p>') + '</section>';
@@ -1054,6 +1055,7 @@ function openPlayer(id) {
     (own && own.id !== me ? '<button class="btn" id="pTarget">Build offers for him</button><button class="btn ghost" id="pCalc">Add to calculator</button>' : '') +
     (own && own.id === me ? '<button class="btn" id="pTrade">Find trades for him</button><button class="btn ghost" id="pShop">Add to calculator</button>' : '') +
     (own ? '<button class="btn ghost" id="pBlock">' + (own.id === me ? (blockOf(lg).sell.includes(p.id) ? 'Remove from trade block' : 'Put on trade block') : (blockOf(lg).want.includes(p.id) ? 'Remove from wishlist' : 'Add to wishlist')) + '</button>' : '') +
+    (own && own.id === me ? '<button class="btn ghost" id="pKeep">' + (blockOf(lg).keep.includes(p.id) ? 'Allow in trades' : '\u{1F512} Don\u2019t trade') + '</button>' : '') +
     (!isPick && m.players.get(p.id) ? '<button class="btn ghost" id="pEdit">Change value</button>' : '') + '</div></div>';
   d.hidden = false;
   const close = () => { d.hidden = true; };
@@ -1068,6 +1070,13 @@ function openPlayer(id) {
   if ($('#pBlock')) $('#pBlock').onclick = () => {
     const b = blockOf(lg), k = own.id === me ? 'sell' : 'want';
     b[k] = b[k].includes(p.id) ? b[k].filter(x => x !== p.id) : b[k].concat(p.id);
+    if (k === 'sell' && b.sell.includes(p.id)) b.keep = b.keep.filter(x => x !== p.id);
+    save([lg.id]); close(); render();
+  };
+  if ($('#pKeep')) $('#pKeep').onclick = () => {
+    const b = blockOf(lg);
+    if (b.keep.includes(p.id)) b.keep = b.keep.filter(x => x !== p.id);
+    else { b.keep.push(p.id); b.sell = b.sell.filter(x => x !== p.id); }
     save([lg.id]); close(); render();
   };
   $('#pClose').focus();

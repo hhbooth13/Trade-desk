@@ -230,6 +230,8 @@ table { border-collapse: collapse; width: 100%; }
 .even { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; font-size: 14px; }
 .chip { border: 1px solid var(--line); background: var(--surface2); color: var(--ink); border-radius: 999px; padding: 6px 13px; cursor: pointer; font-size: 13px; font-weight: 700; }
 .chip.on { background: #fff; color: #000; border-color: #fff; }
+.keep-row { margin: 6px 0 0; gap: 6px; align-items: center; }
+.keep-row .chip { padding: 3px 10px; font-size: 12px; }
 .v-actions { display: flex; gap: 8px; margin-top: 12px; }
 .offer { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; width: 100%; text-align: left; padding: 10px 12px; margin-top: 8px; background: var(--surface2); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
 .offer:hover { border-color: var(--accent); }

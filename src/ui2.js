@@ -1,17 +1,19 @@
 /* ---------- UI for trade grades, counters, trade block, value chart, planner, offseason, mock draft, rivals, records ---------- */
-const blockOf = lg => { lg.block = lg.block || { sell: [], want: [] }; return lg.block; };
+const blockOf = lg => { lg.block = lg.block || { sell: [], want: [] }; if (!lg.block.keep) lg.block.keep = []; return lg.block; };
 
-function blockCard(m) {
+function blockCard(m, keepOnly) {
   const b = blockOf(m.lg);
-  if (!b.sell.length && !b.want.length) return '<p class="muted small lead">Tip: open any player and tap <b>Put on trade block</b> (your players) or <b>Add to wishlist</b> (anyone else). Trade ideas will build around them.</p>';
-  const chip = (id, kind) => { const p = m.players.get(id); return p ? '<span class="tchip">' + avatar(p, 'sm') + esc(p.name) + ' <button class="x" data-act="unblock" data-kind="' + kind + '" data-id="' + esc(id) + '" aria-label="Remove ' + esc(p.name) + '">×</button></span>' : ''; };
+  const keepRow = '<div class="target-row"><b class="small tlabel">Don\u2019t trade</b><div class="row" style="margin:0">' + (b.keep.map(id => chip(id, 'keep')).join('') || '<span class="muted small">None</span>') + '</div></div>';
+  function chip(id, kind) { const p = m.players.get(id); return p ? '<span class="tchip">' + avatar(p, 'sm') + esc(p.name) + ' <button class="x" data-act="unblock" data-kind="' + kind + '" data-id="' + esc(id) + '" aria-label="Remove ' + esc(p.name) + '">×</button></span>' : ''; }
+  if (keepOnly) return b.keep.length ? '<div class="card target">' + keepRow + '</div>' : '';
+  if (!b.sell.length && !b.want.length && !b.keep.length) return '<p class="muted small lead">Tip: open any player and tap <b>Put on trade block</b> or <b>Don\u2019t trade</b> (your players), or <b>Add to wishlist</b> (anyone else). Trade ideas will build around them. You can also tap <b>Don\u2019t offer</b> on any idea.</p>';
   return '<div class="card target"><div class="target-row"><b class="small tlabel">Trade block</b><div class="row" style="margin:0">' + (b.sell.map(id => chip(id, 'sell')).join('') || '<span class="muted small">None</span>') + '</div></div>' +
-    '<div class="target-row"><b class="small tlabel">Wishlist</b><div class="row" style="margin:0">' + (b.want.map(id => chip(id, 'want')).join('') || '<span class="muted small">None</span>') + '</div></div></div>';
+    '<div class="target-row"><b class="small tlabel">Wishlist</b><div class="row" style="margin:0">' + (b.want.map(id => chip(id, 'want')).join('') || '<span class="muted small">None</span>') + '</div></div>' + keepRow + '</div>';
 }
 /* Trade ideas take a moment to work out, so keep each result until the league, the filters or the trade block change. */
 function cachedIdeas(m, opts) {
   const b = blockOf(m.lg);
-  const key = JSON.stringify([opts, b.sell, b.want]);
+  const key = JSON.stringify([opts, b.sell, b.want, b.keep]);
   if (!m._ideaCache) m._ideaCache = new Map();
   if (!m._ideaCache.has(key)) { if (m._ideaCache.size > 20) m._ideaCache.clear(); m._ideaCache.set(key, ideasWithBlock(m, opts, tradeIdeas(m, opts))); }
   return m._ideaCache.get(key);
@@ -183,7 +185,8 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
   const act = el.dataset.act, lg = S.leagues[S.active];
-  if (act === 'unblock') { const b = blockOf(lg); b[el.dataset.kind] = b[el.dataset.kind].filter(x => x !== el.dataset.id); save([lg.id]); render(); }
+  if (act === 'keepP') { const b = blockOf(lg), id = el.dataset.id; if (!b.keep.includes(id)) b.keep.push(id); b.sell = b.sell.filter(x => x !== id); save([lg.id]); render(); }
+  else if (act === 'unblock') { const b = blockOf(lg); b[el.dataset.kind] = b[el.dataset.kind].filter(x => x !== el.dataset.id); save([lg.id]); render(); }
   else if (act === 'useCounter') { const x = ui._counters[+el.dataset.i]; ui.calc.a = x.give.map(p => p.id); ui.calc.b = x.get.map(p => p.id); render(); }
   else if (act === 'mockReset') { ui.mockSeed = 0; render(); }
   else if (act === 'scoutMode') { ui.scoutMode = el.dataset.mode; render(); }

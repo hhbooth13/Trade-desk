@@ -469,7 +469,9 @@ function tradeIdeas(m, opts) {
   try { managerProfiles(m).forEach(x => profs.set(x.t.id, x)); } catch (e) {}
   /* Weight on the other owner's yes, per point of the 0-100 score, in lineup-value units. */
   const K = Math.max(20, me.starterValue * 0.0018);
-  const mine = tradeable(me.players.map(p => p.slot === 21 ? Object.assign({}, p, { slot: 20 }) : p).concat(me.picks || []));
+  /* Players on your don't-trade list never go into an offer (unless you're shopping that player yourself). */
+  const keep = new Set(((m.lg.block || {}).keep) || []);
+  const mine = tradeable(me.players.map(p => p.slot === 21 ? Object.assign({}, p, { slot: 20 }) : p).concat(me.picks || [])).filter(p => !keep.has(p.id) || (shop && p.id === shop.id));
   let G = combos(mine, 12, triples);
   if (shop) G = G.filter(x => x.c.some(p => p.id === shop.id));
   /* Small add-ins that close a near miss: bench players and picks, cheapest first. */
@@ -559,7 +561,8 @@ function tradeIdeas(m, opts) {
     for (const x of res) {
       const kg = x.get.map(p => p.id).join(), kv = x.give.map(p => p.id).join();
       if ((!target && seenGet.has(kg)) || seenGive.has(kv)) continue;
-      if (!target && x.give.concat(x.get).some(p => (!shop || p.id !== shop.id) && (used.get(p.id) || 0) >= (opts.team != null ? 3 : 2))) continue;
+      /* Variety: no player (other than the one you're shopping or targeting) in more than two ideas per team. */
+      if (x.give.concat(x.get).some(p => (!shop || p.id !== shop.id) && (!target || p.id !== target.id) && (used.get(p.id) || 0) >= 2)) continue;
       x.give.concat(x.get).forEach(p => used.set(p.id, (used.get(p.id) || 0) + 1));
       seenGet.add(kg); seenGive.add(kv);
       all.push(x);
@@ -569,7 +572,7 @@ function tradeIdeas(m, opts) {
   all.sort((a, b) => b.score - a.score);
   const uses = new Map(), picked = [];
   for (const x of all) {
-    if (!shop && x.give.some(p => (uses.get(p.id) || 0) >= 3)) continue;
+    if (x.give.some(p => (!shop || p.id !== shop.id) && (uses.get(p.id) || 0) >= 2)) continue;
     x.give.forEach(p => uses.set(p.id, (uses.get(p.id) || 0) + 1));
     picked.push(x);
   }
