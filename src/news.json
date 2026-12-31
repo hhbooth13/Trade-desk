@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "items": [
   {
    "name": "De'Von Achane",
@@ -130,11 +130,11 @@
   {
    "name": "Tyler Shough",
    "espn": "4360689",
-   "redraft": 0.2,
+   "redraft": 0.01,
    "dynasty": 1.0,
-   "note": "Ruled out for Week 17 with what's described as a significant AC joint injury in his throwing shoulder, and he's out indefinitely. Spencer Rattler keeps starting for New Orleans.",
-   "date": "2026-12-30",
-   "until": "2027-01-17"
+   "note": "The Saints placed him on injured reserve with the AC joint injury in his throwing shoulder, which ends his season. Spencer Rattler starts the final two games.",
+   "date": "2026-12-31",
+   "until": "2027-02-15"
   },
   {
    "name": "TreVeyon Henderson",
@@ -166,28 +166,28 @@
   {
    "name": "Mike Evans",
    "espn": "16737",
-   "redraft": 0.75,
+   "redraft": 0.65,
    "dynasty": 1.0,
-   "note": "Missed Week 16 with Achilles tendinitis, but Kyle Shanahan hasn't ruled him out for Week 17. There's no tear, so he could still play once more in the regular season.",
-   "date": "2026-12-30",
+   "note": "Missed practice again Wednesday with Achilles tendinitis after sitting out Week 16. There's no tear, but his Week 17 status is in doubt.",
+   "date": "2026-12-31",
    "until": "2027-01-06"
   },
   {
    "name": "Deebo Samuel Sr.",
    "espn": "3126486",
-   "redraft": 0.8,
+   "redraft": 0.7,
    "dynasty": 1.0,
-   "note": "Missed Week 16 after aggravating his shoulder, and the 49ers aren't ruling him out for Week 17. Tests showed no new damage.",
-   "date": "2026-12-30",
+   "note": "Missed practice Wednesday with the shoulder he aggravated before Week 16. Tests showed no new damage, but he's trending toward another absence.",
+   "date": "2026-12-31",
    "until": "2027-01-06"
   },
   {
    "name": "Drake London",
    "espn": "4426502",
-   "redraft": 0.8,
+   "redraft": 0.85,
    "dynasty": 1.0,
-   "note": "Still in the concussion protocol. Kevin Stefanski says he'll play if he's cleared, and he looks more likely than Bijan Robinson to suit up this week.",
-   "date": "2026-12-29",
+   "note": "Practiced on a limited basis Wednesday while still in the concussion protocol. Kevin Stefanski says he'll play against New Orleans if he's cleared.",
+   "date": "2026-12-31",
    "until": "2027-01-06"
   },
   {
@@ -220,11 +220,11 @@
   {
    "name": "Bijan Robinson",
    "espn": "4430807",
-   "redraft": 0.7,
+   "redraft": 0.95,
    "dynasty": 1.0,
    "until": "2027-01-06",
-   "note": "Ruled out for Sunday against Tampa Bay with the knee injury from Week 15. Imaging showed no structural damage, so he could be back for the final two weeks.",
-   "date": "2026-12-26"
+   "note": "Practiced fully Wednesday and says he's confident he'll play Sunday against New Orleans after missing Week 16 with a knee injury.",
+   "date": "2026-12-31"
   },
   {
    "name": "Daniel Jones",
@@ -335,15 +335,6 @@
    "until": "2027-01-17"
   },
   {
-   "name": "Jahmyr Gibbs",
-   "espn": "4429795",
-   "redraft": 0.95,
-   "dynasty": 1.0,
-   "note": "Left Monday's win over the Giants with what Dan Campbell called a hip contusion. Gibbs says it's a bone bruise and expects to play Week 17 against Chicago.",
-   "date": "2026-12-30",
-   "until": "2027-01-06"
-  },
-  {
    "name": "Drake Maye",
    "espn": "4431452",
    "redraft": 0.5,
@@ -351,6 +342,15 @@
    "note": "Still recovering from the fractured fibula he suffered in mid-November. Mike Vrabel says he won't practice this week, so Tommy DeVito starts against Denver; a Week 18 return hasn't been ruled out.",
    "date": "2026-12-30",
    "until": "2027-01-17"
+  },
+  {
+   "name": "DeVonta Smith",
+   "espn": "4241478",
+   "redraft": 0.9,
+   "dynasty": 1.0,
+   "note": "Didn't practice Wednesday because of a calf injury. Philadelphia hasn't given a timeline, so his Week 17 status is unclear.",
+   "date": "2026-12-31",
+   "until": "2027-01-06"
   }
  ]
 }
