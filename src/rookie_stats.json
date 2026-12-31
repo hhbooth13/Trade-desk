@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-30",
+ "asOf": "2026-12-31",
  "season": 2026,
  "players": {
   "Jeremiah Smith": {
@@ -210,7 +210,7 @@
   },
   "Mark Fletcher Jr.": {
    "espn": "4870736",
-   "stats": "168 car · 744 yds · 16 TD · 25 rec",
+   "stats": "180 car · 791 yds · 16 TD · 33 rec",
    "career": [
     [
      2023,
@@ -226,7 +226,7 @@
     ],
     [
      2026,
-     "168 car · 744 yds · 16 TD · 25 rec"
+     "180 car · 791 yds · 16 TD · 33 rec"
     ]
    ],
    "ht": "6'2\"",
@@ -457,7 +457,7 @@
   },
   "Darian Mensah": {
    "espn": "5121169",
-   "stats": "4,330 yds · 38 TD · 4 INT · 3 rush TD",
+   "stats": "4,585 yds · 39 TD · 5 INT · 3 rush TD",
    "career": [
     [
      2024,
@@ -469,7 +469,7 @@
     ],
     [
      2026,
-     "4,330 yds · 38 TD · 4 INT · 3 rush TD"
+     "4,585 yds · 39 TD · 5 INT · 3 rush TD"
     ]
    ],
    "ht": "6'3\"",
@@ -1154,7 +1154,7 @@
   },
   "Wayshawn Parker": {
    "espn": "5173431",
-   "stats": "143 car · 802 yds · 9 TD · 35 rec",
+   "stats": "159 car · 955 yds · 11 TD · 40 rec",
    "career": [
     [
      2024,
@@ -1166,7 +1166,7 @@
     ],
     [
      2026,
-     "143 car · 802 yds · 9 TD · 35 rec"
+     "159 car · 955 yds · 11 TD · 40 rec"
     ]
    ],
    "ht": "5'10\"",

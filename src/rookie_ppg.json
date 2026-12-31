@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-30",
+ "asOf": "2026-12-31",
  "season": 2026,
  "players": [
   {
@@ -21,6 +21,15 @@
    "ppg": 14.4
   },
   {
+   "n": "Fernando Mendoza",
+   "pos": "QB",
+   "team": "LV",
+   "g": 7,
+   "tg": 15,
+   "t": 100.5,
+   "ppg": 14.4
+  },
+  {
    "n": "Caleb Douglas",
    "pos": "WR",
    "team": "MIA",
@@ -28,15 +37,6 @@
    "tg": 15,
    "t": 136.6,
    "ppg": 11.4
-  },
-  {
-   "n": "Fernando Mendoza",
-   "pos": "QB",
-   "team": "LV",
-   "g": 9,
-   "tg": 15,
-   "t": 100.5,
-   "ppg": 11.2
   },
   {
    "n": "Athan Kaliakmanis",
