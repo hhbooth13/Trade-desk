@@ -398,6 +398,63 @@ function teamMode(m, t) {
   return t.rank.starter <= Math.ceil(m.teams.length / 2) ? 'contend' : 'rebuild';
 }
 
+/* ---------- Would they say yes? ----------
+   Each owner judges a trade by their own goal. A contender counts what helps this season: in dynasty, players out right now
+   are marked down, and the change to their starting lineup matters. A rebuilder counts youth and picks, marks down veterans
+   past their position's peak, and doesn't mind waiting out an injury. */
+const AGE_PEAK = { QB: 33, RB: 27, WR: 29, TE: 30 };
+function partnerMode(m, t) {
+  if (m.lg.type !== 'dynasty') return 'contend';
+  return t.rank.starter <= Math.ceil(m.teams.length / 2) ? 'contend' : 'rebuild';
+}
+function rebuildValue(p) {
+  if (p.pos === 'PICK') return Math.round(p.value * 1.1);
+  if (!p.age) return p.value;
+  const peak = AGE_PEAK[p.pos] || 29;
+  if (p.age > peak) return Math.round(p.value * Math.max(0.55, 1 - 0.09 * (p.age - peak)));
+  if (p.age <= 24) return Math.round(p.value * 1.05);
+  return p.value;
+}
+const ownerValue = (m, mode, p) => mode === 'rebuild' && m.lg.type === 'dynasty' ? rebuildValue(p) : contendValue(m, p);
+const yesLabel = s => s >= 65 ? 'Likely yes' : s >= 45 ? 'Worth asking' : 'Long shot';
+/* A 0-100 read on whether the other owner accepts. `theyGet` is what you send; `theyGive` is what you ask for. */
+function acceptance(m, t, tMode, theyGet, theyGive, dT, prof) {
+  const st = sideTotals(theyGive.map(p => ownerValue(m, tMode, p)), theyGet.map(p => ownerValue(m, tMode, p)));
+  const edge = (st.tb - st.ta) / Math.max(st.ta, st.tb, 1);
+  const them = t.abbrev || t.name, why = [];
+  /* Losing value by their measure hurts a lot; winning a little more than even only helps a little. */
+  let s = 50 + (edge >= 0 ? Math.min(4, edge * 200) : edge * 400);
+  if (edge >= 0.04) why.push(them + ' come out ahead on value by their own measure, which makes it easy to accept.');
+  if (tMode === 'contend') {
+    const rel = t.starterValue ? dT / t.starterValue : 0;
+    s += Math.max(-35, Math.min(20, rel * 500));
+    if (rel >= 0.01) why.push('Their starting lineup gets better, which matters to a team ' + (m.lg.type === 'dynasty' ? 'trying to win now' : 'in the hunt') + '.');
+    else if (rel <= -0.03) why.push('It weakens their starting lineup, so expect them to push back.');
+  } else {
+    const aIn = avgAssetAge(theyGet), aOut = avgAssetAge(theyGive);
+    const youth = aIn && aOut ? aOut - aIn : 0;
+    s += Math.max(-25, Math.min(20, youth * 5));
+    const picks = theyGet.some(p => p.pos === 'PICK');
+    if (picks) s += 6;
+    const young = youth >= 1.5 ? youth.toFixed(1) + ' years younger' : '';
+    if (picks || young) why.push('They look like a rebuilder, and this gets them ' + (picks && young ? 'draft picks and ' + young : picks ? 'draft picks' : young) + '.');
+    else if (youth <= -2) why.push('They look like a rebuilder, and this makes them older.');
+  }
+  let needHits = 0;
+  [...new Set(theyGet.map(p => p.pos))].forEach(pos => {
+    if (pos !== 'PICK' && t.needs.includes(pos) && needHits < 2) { needHits++; s += 8; why.push(them + ' rank ' + ord(t.rank[pos]) + ' at ' + pos + ', so they need what you\u2019re sending.'); }
+    if (prof && prof.got[pos] >= 2) s += 3;
+  });
+  [...new Set(theyGive.map(p => p.pos))].forEach(pos => {
+    if (pos === 'PICK') return;
+    if (t.spare && t.spare[pos]) s += 4;
+    else if (t.needs.includes(pos)) s -= 8;
+  });
+  if (prof && prof.trades > 0) { s += Math.min(6, prof.trades * 2); if (prof.trades >= 2) why.push(them + ' have made ' + prof.trades + ' trades, so they\u2019re open to dealing.'); }
+  s = Math.round(Math.max(0, Math.min(100, s)));
+  return { score: s, label: yesLabel(s), edge, why };
+}
+
 function tradeIdeas(m, opts) {
   opts = opts || {};
   const me = m.byId.get(m.lg.myTeamId);
@@ -408,58 +465,101 @@ function tradeIdeas(m, opts) {
   const shop = opts.shop ? m.players.get(opts.shop) : null;
   const wantShape = opts.shape || '';
   const triples = !wantShape || wantShape === '3for1' || wantShape === '1for3' || !!target || !!shop;
-  /* Injured players (IR, out, suspended, out for the season) can be offered to rebuilding teams, never to teams trying to win now. */
-  const onBlock = new Set(((m.lg.block || {}).sell) || []);
-  let G = combos(tradeable(me.players.map(p => p.slot === 21 ? Object.assign({}, p, { slot: 20 }) : p).concat(me.picks || [])), 10, triples);
+  const profs = new Map();
+  try { managerProfiles(m).forEach(x => profs.set(x.t.id, x)); } catch (e) {}
+  /* Weight on the other owner's yes, per point of the 0-100 score, in lineup-value units. */
+  const K = Math.max(20, me.starterValue * 0.0018);
+  const mine = tradeable(me.players.map(p => p.slot === 21 ? Object.assign({}, p, { slot: 20 }) : p).concat(me.picks || []));
+  let G = combos(mine, 12, triples);
   if (shop) G = G.filter(x => x.c.some(p => p.id === shop.id));
+  /* Small add-ins that close a near miss: bench players and picks, cheapest first. */
+  const mySweet = mine.filter(p => !me.lineup.used.has(p.id)).sort((a, b) => a.value - b.value);
   const all = [];
   for (const t of m.teams) {
     if (t.id === me.id || (opts.team != null && opts.team !== t.id)) continue;
     if (target && target.owner !== t.id) continue;
-    let R = combos(tradeable(t.players.concat(t.picks || [])), 10, triples);
-    const themWin = m.lg.type === 'dynasty' && t.rank.starter <= Math.ceil(m.teams.length / 2);
+    const theirs = tradeable(t.players.concat(t.picks || []));
+    let R = combos(theirs, 12, triples);
+    const tMode = partnerMode(m, t), themWin = dyn && tMode === 'contend';
+    const prof = profs.get(t.id);
+    const theirSweet = theirs.filter(p => !t.lineup.used.has(p.id)).sort((a, b) => a.value - b.value);
     if (target) R = R.filter(x => x.c.some(p => p.id === target.id));
     if (opts.need) R = R.filter(x => x.c.some(p => p.pos === opts.need));
-    const res = [];
-    for (const g of G) for (const r of R) {
-      const shape = g.n + 'for' + r.n;
-      if (!SHAPES_OK[shape] || (wantShape && wantShape !== shape)) continue;
-      if (themWin && g.c.some(outNow)) continue;
-      const st = sideTotals(themWin ? g.c.map(p => contendValue(m, p)) : g.vals, mode === 'contend' ? r.c.map(p => contendValue(m, p)) : r.vals), ga = st.ta, ra = st.tb;
-      if (Math.min(ga, ra) < 400) continue;
+    const res = [], seen = new Set();
+    const ov = new Map(), cv = new Map();
+    const own = p => { let v = ov.get(p.id); if (v == null) { v = ownerValue(m, tMode, p); ov.set(p.id, v); } return v; };
+    const cval = p => { let v = cv.get(p.id); if (v == null) { v = contendValue(m, p); cv.set(p.id, v); } return v; };
+    /* Score one trade. Returns null when it doesn't work, or { miss } when the other owner would say no on value alone. */
+    const judge = (gc, rc) => {
+      const shape = gc.length + 'for' + rc.length;
+      if (!SHAPES_OK[shape] || (wantShape && wantShape !== shape)) return null;
+      if (themWin && gc.some(outNow)) return null;
+      if (gc.length + rc.length > 4 && !(gc.length === 1 || rc.length === 1)) return null;
+      if (gc.concat(rc).every(p => p.pos === 'PICK')) return null;
+      if (gc.some(p => rc.includes(p))) return null;
+      const st = sideTotals(themWin ? gc.map(cval) : gc.map(p => p.value), mode === 'contend' ? rc.map(cval) : rc.map(p => p.value)), ga = st.ta, ra = st.tb;
+      if (Math.min(ga, ra) < 400) return null;
       const f = (ra - ga) / Math.max(ga, ra);
-      if (f > (mode === 'rebuild' ? 0.1 : 0.06) || f < -0.08) continue;
-      if (g.c.concat(r.c).every(p => p.pos === 'PICK')) continue;
-      if (g.c.some(p => r.c.includes(p))) continue;
-      const dMe = lineup(swapPlayers(me.players, g.c, r.c), slots).value - me.starterValue;
+      if (f < -0.08) return { miss: 'me', f };
+      /* Their side: what they get must look close to fair by their own goal. */
+      const tg = sideTotals(rc.map(own), gc.map(own));
+      const edge = (tg.tb - tg.ta) / Math.max(tg.ta, tg.tb, 1);
+      if (edge < -0.07 || f > (mode === 'rebuild' ? 0.12 : 0.1)) return { miss: 'them', f, edge };
+      const dMe = lineup(swapPlayers(me.players, gc, rc), slots).value - me.starterValue;
+      if (mode === 'rebuild' && !target && !shop) { const aG = avgAssetAge(gc), aR = avgAssetAge(rc); if ((aG && aR ? aG - aR : 0) < 1 && !rc.some(p => p.pos === 'PICK')) return null; }
+      const minGain = mode === 'rebuild' || target || shop ? -Infinity : dyn ? 1 : Math.max(200, me.starterValue * 0.02);
+      if (dMe < minGain) return null;
+      const dT = lineup(swapPlayers(t.players, rc, gc), slots).value - t.starterValue;
+      const yes = acceptance(m, t, tMode, gc, rc, dT, prof);
+      if (yes.score < 25 && !target && !shop) return null;
       let score;
       if (mode === 'rebuild') {
-        const aG = avgAssetAge(g.c), aR = avgAssetAge(r.c);
+        const aG = avgAssetAge(gc), aR = avgAssetAge(rc);
         const youth = aG && aR ? aG - aR : 0;
-        const picksIn = r.c.filter(p => p.pos === 'PICK').reduce((s, p) => s + p.value, 0);
-        if (youth < 1 && !picksIn && !target && !shop) continue;
+        const picksIn = rc.filter(p => p.pos === 'PICK').reduce((s, p) => s + p.value, 0);
+        if (youth < 1 && !picksIn && !target && !shop) return null;
         score = (ra - ga) + youth * 250 + picksIn * 0.25 + Math.min(0, dMe) * 0.05;
-        var dT = lineup(swapPlayers(t.players, r.c, g.c), slots).value - t.starterValue;
-        score += 0.2 * dT;
       } else {
-        const minGain = target || shop ? -Infinity : dyn ? 0 : Math.max(200, me.starterValue * 0.02);
-        if (dMe < minGain) continue;
-        var dT = lineup(swapPlayers(t.players, r.c, g.c), slots).value - t.starterValue;
-        score = dMe + 0.45 * dT - Math.abs(f) * Math.max(ga, ra) * 0.6 - (g.n + r.n - 2) * Math.max(300, me.starterValue * 0.025);
-        if (dyn) { const aG = avgAssetAge(g.c), aR = avgAssetAge(r.c); if (aG && aR) score += (aG - aR) * 80; }
-        if (target) score = -Math.abs(f) * ga * 2 + dMe * 0.5 - (g.n - 1) * 200;
-        if (shop) score = (ra - ga) + dMe * 0.5 + 0.3 * dT - (g.n - 1) * Math.max(900, ga * 0.2) - (r.n - 1) * 250 - Math.abs(f) * ga * 0.5;
+        score = dMe - Math.abs(f) * Math.max(ga, ra) * (f < 0 ? 1.2 : 0.6) - (gc.length + rc.length - 2) * Math.max(300, me.starterValue * 0.025);
+        if (dyn) { const aG = avgAssetAge(gc), aR = avgAssetAge(rc); if (aG && aR) score += (aG - aR) * 80; }
+        if (target) score = -Math.abs(f) * ga * 2 + dMe * 0.5 - (gc.length - 1) * 200;
+        if (shop) score = (ra - ga) + dMe * 0.5 - (gc.length - 1) * Math.max(900, ga * 0.2) - (rc.length - 1) * 250 - Math.abs(f) * ga * 0.5;
       }
-      res.push({ team: t, give: g.c, get: r.c, ga, ra, f, dMe, dT, score, mode });
+      score += (yes.score - 50) * K * (mode === 'rebuild' ? 1.5 : 1);
+      return { team: t, give: gc, get: rc, ga, ra, f, dMe, dT, score, mode, yes, tMode };
+    };
+    const add = x => { const k = x.give.map(p => p.id).sort().join() + '>' + x.get.map(p => p.id).sort().join(); if (!seen.has(k)) { seen.add(k); res.push(x); } };
+    /* Only pairs within 25% of each other in raw value: anything further apart can't be fixed with one add-in. */
+    R.sort((a, b) => a.v - b.v);
+    const lo = v => { let a = 0, b = R.length; while (a < b) { const h = (a + b) >> 1; if (R[h].v < v) a = h + 1; else b = h; } return a; };
+    for (const g of G) for (let i = lo(g.v * 0.75); i < R.length && R[i].v <= g.v / 0.75; i++) {
+      const r = R[i];
+      const x = judge(g.c, r.c);
+      if (!x) continue;
+      if (!x.miss) { add(x); continue; }
+      /* Near misses: one small add-in from whichever side is short. */
+      if (Math.abs(x.f) > 0.25) continue;
+      const pool = x.miss === 'them' ? mySweet : theirSweet;
+      const side = x.miss === 'them' ? g.c : r.c;
+      const gap = Math.abs(x.f) * Math.max(g.v, r.v);
+      if (side.length >= 3) continue;
+      let tries = 0;
+      for (const s of pool) {
+        if (side.includes(s) || (shop && s.id === shop.id)) continue;
+        if (s.value < gap * 0.5) continue;
+        if (s.value > gap * 2.5 || ++tries > 3) break;
+        const y = x.miss === 'them' ? judge(g.c.concat(s), r.c) : judge(g.c, r.c.concat(s));
+        if (y && !y.miss) { y.sweetener = s.id; add(y); break; }
+      }
     }
     res.sort((a, b) => b.score - a.score);
     const seenGet = new Set(), seenGive = new Set(), used = new Map();
     let n = 0;
-    const cap = target ? 8 : shop ? 2 : opts.team != null ? 8 : 3;
+    const cap = target ? 8 : shop ? 3 : opts.team != null ? 10 : 4;
     for (const x of res) {
       const kg = x.get.map(p => p.id).join(), kv = x.give.map(p => p.id).join();
       if ((!target && seenGet.has(kg)) || seenGive.has(kv)) continue;
-      if (!target && x.give.concat(x.get).some(p => (!shop || p.id !== shop.id) && (used.get(p.id) || 0) >= (opts.team != null ? 3 : 1))) continue;
+      if (!target && x.give.concat(x.get).some(p => (!shop || p.id !== shop.id) && (used.get(p.id) || 0) >= (opts.team != null ? 3 : 2))) continue;
       x.give.concat(x.get).forEach(p => used.set(p.id, (used.get(p.id) || 0) + 1));
       seenGet.add(kg); seenGive.add(kv);
       all.push(x);
@@ -469,32 +569,30 @@ function tradeIdeas(m, opts) {
   all.sort((a, b) => b.score - a.score);
   const uses = new Map(), picked = [];
   for (const x of all) {
-    if (!shop && x.give.some(p => (uses.get(p.id) || 0) >= 2)) continue;
+    if (!shop && x.give.some(p => (uses.get(p.id) || 0) >= 3)) continue;
     x.give.forEach(p => uses.set(p.id, (uses.get(p.id) || 0) + 1));
     picked.push(x);
   }
-  return picked.slice(0, target || opts.team != null ? 8 : shop ? 12 : 15);
+  return picked.slice(0, target || opts.team != null ? 10 : shop ? 12 : 20);
 }
 
 function ideaReasons(x, me, n) {
   const out = [];
   const getPos = [...new Set(x.get.map(p => p.pos))].filter(p => p !== 'PICK'), givePos = [...new Set(x.give.map(p => p.pos))].filter(p => p !== 'PICK');
-  const them = x.team.abbrev || x.team.name;
   getPos.forEach(p => {
     if (me.needs.includes(p)) out.push('Fills a need: you rank ' + ord(me.rank[p]) + ' of ' + n + ' at ' + p + '.');
     else out.push('Upgrades your ' + p + ' starters (you rank ' + ord(me.rank[p]) + ').');
   });
-  givePos.forEach(p => {
-    if (x.team.needs.includes(p)) out.push(them + ' ranks ' + ord(x.team.rank[p]) + ' at ' + p + ', so they should want this.');
-    else if (me.surplus.includes(p)) out.push('You are deep at ' + p + ', so you can afford to move it.');
-  });
+  givePos.forEach(p => { if (me.surplus.includes(p)) out.push('You are deep at ' + p + ', so you can afford to move it.'); });
   x.get.filter(p => p.pos === 'PICK').forEach(p => out.push('Adds draft capital: ' + p.name + (p.pickNo ? ' (pick ' + p.pickNo + ' of each round in the projected order)' : '') + '.'));
   x.give.filter(p => p.pos === 'PICK').forEach(p => out.push('Uses your ' + p.name + ' as part of the price, which costs your lineup nothing this season.'));
   if (x.mode === 'rebuild') {
     const aG = avgAssetAge(x.give), aR = avgAssetAge(x.get);
     if (aG && aR && aG - aR >= 1) out.push('Gets you ' + (aG - aR).toFixed(1) + ' years younger on average, which fits a rebuild.');
   }
-  if (x.dT > 0) out.push('Their starting lineup gets better too, which makes it an easier sell.');
+  if (x.sweetener) { const s = x.give.concat(x.get).find(p => p.id === x.sweetener); if (s) out.push((x.give.includes(s) ? 'Adding ' : 'Asking for ') + s.name + ' evens out the value so it works for both sides.'); }
+  if (x.yes) out.push(...x.yes.why.slice(0, 3));
+  else if (x.dT > 0) out.push('Their starting lineup gets better too, which makes it an easier sell.');
   return out;
 }
 
@@ -636,10 +734,10 @@ function managerProfiles(m) {
         if (me.needs.includes(p) && t.surplus.includes(p)) { fit += 2; reasons.push('they can spare the ' + p + ' you need'); }
         if (t.needs.includes(p) && me.surplus.includes(p)) { fit += 2; reasons.push('they need ' + p + ', where you\'re deep'); }
       });
-      if (m.lg.type === 'dynasty' && teamMode(m, t) !== teamMode(m, me)) { fit += 1; reasons.push(teamMode(m, t) === 'rebuild' ? 'they look like a rebuilder, so they may sell veterans' : 'they look like a contender, so they may pay for veterans'); }
+      if (m.lg.type === 'dynasty' && partnerMode(m, t) !== teamMode(m, me)) { fit += 1; reasons.push(partnerMode(m, t) === 'rebuild' ? 'they look like a rebuilder, so they may sell veterans' : 'they look like a contender, so they may pay for veterans'); }
       fit += Math.min(2, mine.length * 0.5);
     }
-    return { t, age, mode: teamMode(m, t), trades: mine.length, got, sent, partners: Object.keys(partners).length, history, fit, reasons, tracked: trades.length > 0 };
+    return { t, age, mode: me && t.id === me.id ? teamMode(m, t) : partnerMode(m, t), trades: mine.length, got, sent, partners: Object.keys(partners).length, history, fit, reasons, tracked: trades.length > 0 };
   });
 }
 
@@ -781,4 +879,4 @@ function demoLeague(seedTxt) {
   };
 }
 
-if (typeof module !== 'undefined') module.exports = { applyNews, matchup, playoffOdds, playerSchedule, startSit, waiverTargets, playoffWeeks, scheduleStrength, managerProfiles, teamMode, draftPicks, draftOrder, parseValues, indexValues, buildModel, lineup, tv, fairness, tradeIdeas, ideaReasons, findPackages, balancers, demoLeague, swapPlayers, ord, nk };
+if (typeof module !== 'undefined') module.exports = { applyNews, matchup, playoffOdds, playerSchedule, startSit, waiverTargets, playoffWeeks, scheduleStrength, managerProfiles, teamMode, draftPicks, draftOrder, parseValues, indexValues, buildModel, lineup, tv, fairness, tradeIdeas, ideaReasons, acceptance, partnerMode, findPackages, balancers, demoLeague, swapPlayers, ord, nk };

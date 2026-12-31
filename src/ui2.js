@@ -8,6 +8,14 @@ function blockCard(m) {
   return '<div class="card target"><div class="target-row"><b class="small tlabel">Trade block</b><div class="row" style="margin:0">' + (b.sell.map(id => chip(id, 'sell')).join('') || '<span class="muted small">None</span>') + '</div></div>' +
     '<div class="target-row"><b class="small tlabel">Wishlist</b><div class="row" style="margin:0">' + (b.want.map(id => chip(id, 'want')).join('') || '<span class="muted small">None</span>') + '</div></div></div>';
 }
+/* Trade ideas take a moment to work out, so keep each result until the league, the filters or the trade block change. */
+function cachedIdeas(m, opts) {
+  const b = blockOf(m.lg);
+  const key = JSON.stringify([opts, b.sell, b.want]);
+  if (!m._ideaCache) m._ideaCache = new Map();
+  if (!m._ideaCache.has(key)) { if (m._ideaCache.size > 20) m._ideaCache.clear(); m._ideaCache.set(key, ideasWithBlock(m, opts, tradeIdeas(m, opts))); }
+  return m._ideaCache.get(key);
+}
 function ideasWithBlock(m, opts, base) {
   const b = blockOf(m.lg);
   if (opts.target || opts.shop || (!b.sell.length && !b.want.length)) return base;
@@ -16,7 +24,7 @@ function ideasWithBlock(m, opts, base) {
   b.sell.forEach(id => { if (m.players.get(id)) extra.push(...tradeIdeas(m, Object.assign({}, opts, { shop: id, team: null })).slice(0, 3)); });
   b.want.forEach(id => { if (m.players.get(id)) extra.push(...tradeIdeas(m, Object.assign({}, opts, { target: id, team: null })).slice(0, 3)); });
   extra.forEach(x => { const k = x.give.map(p => p.id).join() + '>' + x.get.map(p => p.id).join(); if (!seen.has(k)) { seen.add(k); base.push(x); } });
-  return applyBlock(base, b).slice(0, 18);
+  return applyBlock(base, b).slice(0, 24);
 }
 
 function counterCard(m, A, B, tA, tB) {

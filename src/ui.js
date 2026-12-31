@@ -342,13 +342,13 @@ function viewIdeas(m) {
   const shop = !tgt && ui.ideaShop ? m.players.get(ui.ideaShop) : null;
   const opts = { team: tgt ? null : (ui.ideaTeam ? +ui.ideaTeam : null), shape: ui.ideaShape || null, need: ui.ideaNeed || null, target: tgt ? tgt.id : null, shop: shop ? shop.id : null };
   const dynI = m.lg.type === 'dynasty', mode = teamMode(m, me);
-  const list = ideasWithBlock(m, opts, tradeIdeas(m, opts));
+  const list = cachedIdeas(m, opts);
   const n = m.teams.length;
   const bl = buyLowSellHigh(m, me);
   const cards = list.map((x, i) => {
     const pct = Math.round(x.f * 100);
     const fairTxt = Math.abs(pct) <= 2 ? 'Even' : pct > 0 ? 'You gain ' + pct + '%' : 'You pay ' + (-pct) + '% extra';
-    return '<article class="idea"><div class="idea-top"><span class="idea-team">' + fteamAvatar(x.team, 'sm') + teamName(x.team) + '</span>' + (x.blockHits ? '<span class="fair good">Trade block</span>' : '') + '<span class="fair ' + (Math.abs(pct) <= 3 ? 'good' : 'mid') + '">' + fairTxt + '</span></div>' +
+    return '<article class="idea"><div class="idea-top"><span class="idea-team">' + fteamAvatar(x.team, 'sm') + teamName(x.team) + '</span>' + (x.blockHits ? '<span class="fair good">Trade block</span>' : '') + (x.yes ? '<span class="fair ' + (x.yes.score >= 65 ? 'good' : x.yes.score >= 45 ? 'mid' : 'bad') + '" title="How likely ' + esc(teamName(x.team)) + ' are to accept, judged by what they need' + (dynI ? ' and whether they\u2019re contending or rebuilding' : '') + '">' + x.yes.label + '</span>' : '') + '<span class="fair ' + (Math.abs(pct) <= 3 ? 'good' : 'mid') + '">' + fairTxt + '</span></div>' +
       '<div class="idea-sides"><div><div class="side-k">You give</div>' + x.give.map(p => playerLine(p, { dyn: m.lg.type === 'dynasty' })).join('') + '<div class="side-v">' + fmt(x.ga) + '</div></div>' +
       '<div class="arrow" aria-hidden="true">⇄</div><div><div class="side-k">You get</div>' + x.get.map(p => playerLine(p, { dyn: m.lg.type === 'dynasty' })).join('') + '<div class="side-v">' + fmt(x.ra) + '</div></div></div>' +
       '<div class="impact"><span class="' + (x.dMe >= 0 ? 'pos-d' : 'neg-d') + '">Your starters ' + sgn(x.dMe) + '</span><span class="' + (x.dT >= 0 ? 'pos-d' : 'neg-d') + '">Theirs ' + sgn(x.dT) + '</span></div>' +

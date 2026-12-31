@@ -90,7 +90,7 @@ textarea { width: 100%; font-family: var(--mono); font-size: 12px; resize: verti
 .rank { display: inline-block; font: 800 12px var(--display); padding: 2px 8px; border-radius: 999px; min-width: 38px; text-align: center; }
 .rank.good, .fair.good { background: var(--good-soft); color: var(--good); }
 .rank.mid, .fair.mid { background: var(--mid-soft); color: var(--mid); }
-.rank.bad { background: var(--bad-soft); color: var(--bad); }
+.rank.bad, .fair.bad { background: var(--bad-soft); color: var(--bad); }
 .trend { font-size: 12px; font-weight: 700; }
 .trend.up { color: var(--good); } .trend.down { color: var(--bad); }
 .inj { font-size: 10px; font-weight: 800; color: #fff; background: var(--bad); padding: 1px 5px; border-radius: 4px; text-transform: uppercase; }
@@ -184,7 +184,8 @@ table { border-collapse: collapse; width: 100%; }
 /* trade ideas */
 .ideas { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
 .idea { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.idea-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.idea-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.idea-top .idea-team { margin-right: auto; }
 .idea-team { font-weight: 800; font-size: 14px; display: flex; gap: 8px; align-items: center; }
 .fair { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
 .idea-sides { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; }
