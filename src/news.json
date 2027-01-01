@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "items": [
   {
    "name": "De'Von Achane",
@@ -56,15 +56,6 @@
    "until": "2027-02-15"
   },
   {
-   "name": "Shedeur Sanders",
-   "espn": "4432762",
-   "redraft": 1.1,
-   "dynasty": 1.03,
-   "note": "Takes over as Cleveland's starting quarterback with Deshaun Watson done for the season.",
-   "date": "2026-12-08",
-   "until": "2027-01-10"
-  },
-  {
    "name": "A.J. Brown",
    "espn": "4047646",
    "redraft": 0.01,
@@ -81,15 +72,6 @@
    "note": "The Texans put him on injured reserve with a foot injury that ends his season. He turns 30 next year, which adds some doubt about 2027.",
    "date": "2026-12-10",
    "until": "2027-02-15"
-  },
-  {
-   "name": "Woody Marks",
-   "espn": "4429059",
-   "redraft": 1.15,
-   "dynasty": 1.03,
-   "note": "Becomes Houston's lead running back with David Montgomery out for the season. He handled the job earlier this year but produced modest numbers, and the remaining schedule is tough.",
-   "date": "2026-12-10",
-   "until": "2027-01-10"
   },
   {
    "name": "Malik Washington",
@@ -175,19 +157,10 @@
   {
    "name": "Deebo Samuel Sr.",
    "espn": "3126486",
-   "redraft": 0.7,
+   "redraft": 0.6,
    "dynasty": 1.0,
-   "note": "Missed practice Wednesday with the shoulder he aggravated before Week 16. Tests showed no new damage, but he's trending toward another absence.",
-   "date": "2026-12-31",
-   "until": "2027-01-06"
-  },
-  {
-   "name": "Drake London",
-   "espn": "4426502",
-   "redraft": 0.85,
-   "dynasty": 1.0,
-   "note": "Practiced on a limited basis Wednesday while still in the concussion protocol. Kevin Stefanski says he'll play against New Orleans if he's cleared.",
-   "date": "2026-12-31",
+   "note": "Sat out practice again Thursday with his aggravated shoulder, making a second straight absence likely.",
+   "date": "2027-01-01",
    "until": "2027-01-06"
   },
   {
@@ -216,15 +189,6 @@
    "until": "2027-02-15",
    "note": "The Eagles put him on injured reserve with a neck injury after his third stinger of the season, ending his year with Philadelphia out of the playoff race. Repeated neck issues and his age (30 next season) add some doubt for 2027.",
    "date": "2026-12-24"
-  },
-  {
-   "name": "Bijan Robinson",
-   "espn": "4430807",
-   "redraft": 0.95,
-   "dynasty": 1.0,
-   "until": "2027-01-06",
-   "note": "Practiced fully Wednesday and says he's confident he'll play Sunday against New Orleans after missing Week 16 with a knee injury.",
-   "date": "2026-12-31"
   },
   {
    "name": "Daniel Jones",
@@ -310,10 +274,10 @@
   {
    "name": "CeeDee Lamb",
    "espn": "4241389",
-   "redraft": 0.75,
+   "redraft": 0.65,
    "dynasty": 1.0,
-   "note": "Suffered a concussion in Sunday's loss to Jacksonville and didn't return. He's in the protocol, and his status for Week 17 against the Giants is unclear.",
-   "date": "2026-12-29",
+   "note": "Still in the concussion protocol and missed practice again Thursday, so he's in danger of sitting out Sunday against the Giants.",
+   "date": "2027-01-01",
    "until": "2027-01-10"
   },
   {
@@ -350,6 +314,33 @@
    "dynasty": 1.0,
    "note": "Didn't practice Wednesday because of a calf injury. Philadelphia hasn't given a timeline, so his Week 17 status is unclear.",
    "date": "2026-12-31",
+   "until": "2027-01-06"
+  },
+  {
+   "name": "Jahmyr Gibbs",
+   "espn": "4429795",
+   "redraft": 0.93,
+   "dynasty": 1.0,
+   "note": "Missed Thursday's practice with an ankle injury after not appearing on Wednesday's report. NFL Network's Ian Rapoport says he's considered day-to-day and it's nothing more serious.",
+   "date": "2027-01-01",
+   "until": "2027-01-06"
+  },
+  {
+   "name": "DJ Moore",
+   "espn": "3915416",
+   "redraft": 0.85,
+   "dynasty": 1.0,
+   "note": "Missed practice Wednesday and Thursday with a knee issue, though Joe Brady described the news on him as good. Check his status before lineups lock.",
+   "date": "2027-01-01",
+   "until": "2027-01-06"
+  },
+  {
+   "name": "Dalton Kincaid",
+   "espn": "4385690",
+   "redraft": 0.85,
+   "dynasty": 1.0,
+   "note": "Was downgraded from limited to a non-participant Thursday with his hip injury, putting his Week 17 availability in question.",
+   "date": "2027-01-01",
    "until": "2027-01-06"
   }
  ]
