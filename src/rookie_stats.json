@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-31",
+ "asOf": "2027-01-01",
  "season": 2026,
  "players": {
   "Jeremiah Smith": {
@@ -105,7 +105,7 @@
   },
   "Ahmad Hardy": {
    "espn": "5197065",
-   "stats": "16 car · 54 yds · 0 TD",
+   "stats": "28 car · 79 yds · 1 TD",
    "career": [
     [
      2024,
@@ -117,7 +117,7 @@
     ],
     [
      2026,
-     "16 car · 54 yds · 0 TD"
+     "28 car · 79 yds · 1 TD"
     ]
    ],
    "ht": "5'10\"",
@@ -210,7 +210,7 @@
   },
   "Mark Fletcher Jr.": {
    "espn": "4870736",
-   "stats": "180 car · 791 yds · 16 TD · 33 rec",
+   "stats": "180 car · 791 yds · 16 TD · 34 rec",
    "career": [
     [
      2023,
@@ -226,7 +226,7 @@
     ],
     [
      2026,
-     "180 car · 791 yds · 16 TD · 33 rec"
+     "180 car · 791 yds · 16 TD · 34 rec"
     ]
    ],
    "ht": "6'2\"",
@@ -766,7 +766,7 @@
   },
   "Eric Singleton Jr.": {
    "espn": "5095360",
-   "stats": "25 rec · 297 yds · 0 TD",
+   "stats": "31 rec · 337 yds · 0 TD",
    "career": [
     [
      2023,
@@ -782,7 +782,7 @@
     ],
     [
      2026,
-     "25 rec · 297 yds · 0 TD"
+     "31 rec · 337 yds · 0 TD"
     ]
    ],
    "ht": "5'10\"",
@@ -841,7 +841,7 @@
   },
   "Cayden Lee": {
    "espn": "4870858",
-   "stats": "80 rec · 1,070 yds · 5 TD",
+   "stats": "85 rec · 1,132 yds · 6 TD",
    "career": [
     [
      2023,
@@ -857,7 +857,7 @@
     ],
     [
      2026,
-     "80 rec · 1,070 yds · 5 TD"
+     "85 rec · 1,132 yds · 6 TD"
     ]
    ],
    "ht": "5'11\"",
@@ -891,7 +891,7 @@
   },
   "Jayden Maiava": {
    "espn": "4685454",
-   "stats": "3,251 yds · 25 TD · 9 INT",
+   "stats": "3,626 yds · 25 TD · 9 INT",
    "career": [
     [
      2023,
@@ -907,7 +907,7 @@
     ],
     [
      2026,
-     "3,251 yds · 25 TD · 9 INT"
+     "3,626 yds · 25 TD · 9 INT"
     ]
    ],
    "ht": "6'4\"",
@@ -991,7 +991,7 @@
   },
   "Jamal Roberts": {
    "espn": "4921116",
-   "stats": "260 car · 1,212 yds · 9 TD · 17 rec",
+   "stats": "278 car · 1,284 yds · 9 TD · 17 rec",
    "career": [
     [
      2023,
@@ -1007,7 +1007,7 @@
     ],
     [
      2026,
-     "260 car · 1,212 yds · 9 TD · 17 rec"
+     "278 car · 1,284 yds · 9 TD · 17 rec"
     ]
    ],
    "ht": "6'0\"",
@@ -1041,7 +1041,7 @@
   },
   "Deuce Alexander": {
    "espn": "5152158",
-   "stats": "62 rec · 854 yds · 7 TD",
+   "stats": "68 rec · 1,018 yds · 8 TD",
    "career": [
     [
      2023,
@@ -1057,7 +1057,7 @@
     ],
     [
      2026,
-     "62 rec · 854 yds · 7 TD"
+     "68 rec · 1,018 yds · 8 TD"
     ]
    ],
    "ht": "6'0\"",
@@ -1066,7 +1066,7 @@
   },
   "Trinidad Chambliss": {
    "espn": "4911529",
-   "stats": "3,090 yds · 26 TD · 9 INT · 8 rush TD",
+   "stats": "3,435 yds · 29 TD · 11 INT · 8 rush TD",
    "career": [
     [
      2024,
@@ -1078,7 +1078,7 @@
     ],
     [
      2026,
-     "3,090 yds · 26 TD · 9 INT · 8 rush TD"
+     "3,435 yds · 29 TD · 11 INT · 8 rush TD"
     ]
    ],
    "ht": "6'0\"",
@@ -1154,7 +1154,7 @@
   },
   "Wayshawn Parker": {
    "espn": "5173431",
-   "stats": "159 car · 955 yds · 11 TD · 40 rec",
+   "stats": "159 car · 954 yds · 11 TD · 40 rec",
    "career": [
     [
      2024,
@@ -1166,7 +1166,7 @@
     ],
     [
      2026,
-     "159 car · 955 yds · 11 TD · 40 rec"
+     "159 car · 954 yds · 11 TD · 40 rec"
     ]
    ],
    "ht": "5'10\"",

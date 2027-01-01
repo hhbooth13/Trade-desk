@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-31",
+ "asOf": "2027-01-01",
  "season": 2026,
  "players": [
   {
@@ -219,21 +219,21 @@
    "ppg": 5.7
   },
   {
-   "n": "Ja'Kobi Lane",
-   "pos": "WR",
-   "team": "BAL",
-   "g": 11,
-   "tg": 15,
-   "t": 61.1,
-   "ppg": 5.6
-  },
-  {
    "n": "Kaelon Black",
    "pos": "RB",
    "team": "SF",
    "g": 15,
    "tg": 15,
    "t": 82.6,
+   "ppg": 5.5
+  },
+  {
+   "n": "Ja'Kobi Lane",
+   "pos": "WR",
+   "team": "BAL",
+   "g": 12,
+   "tg": 16,
+   "t": 65.7,
    "ppg": 5.5
   },
   {
@@ -303,10 +303,10 @@
    "n": "Josh Cuevas",
    "pos": "TE",
    "team": "BAL",
-   "g": 15,
-   "tg": 15,
-   "t": 56.4,
-   "ppg": 3.8
+   "g": 16,
+   "tg": 16,
+   "t": 59.5,
+   "ppg": 3.7
   },
   {
    "n": "Cyrus Allen",
@@ -315,6 +315,15 @@
    "g": 15,
    "tg": 15,
    "t": 52.7,
+   "ppg": 3.5
+  },
+  {
+   "n": "Matt Hibner",
+   "pos": "TE",
+   "team": "BAL",
+   "g": 15,
+   "tg": 16,
+   "t": 52.3,
    "ppg": 3.5
   },
   {
@@ -336,39 +345,21 @@
    "ppg": 3.1
   },
   {
-   "n": "Matt Hibner",
-   "pos": "TE",
-   "team": "BAL",
-   "g": 14,
-   "tg": 15,
-   "t": 42.7,
-   "ppg": 3.1
-  },
-  {
-   "n": "Jack Endries",
-   "pos": "TE",
-   "team": "CIN",
-   "g": 12,
-   "tg": 15,
-   "t": 32.7,
-   "ppg": 2.7
-  },
-  {
-   "n": "Elijah Sarratt",
-   "pos": "WR",
-   "team": "BAL",
-   "g": 4,
-   "tg": 15,
-   "t": 10.9,
-   "ppg": 2.7
-  },
-  {
    "n": "Zavion Thomas",
    "pos": "WR",
    "team": "CHI",
    "g": 15,
    "tg": 15,
    "t": 37.6,
+   "ppg": 2.5
+  },
+  {
+   "n": "Jack Endries",
+   "pos": "TE",
+   "team": "CIN",
+   "g": 13,
+   "tg": 16,
+   "t": 32.7,
    "ppg": 2.5
   },
   {
@@ -393,10 +384,19 @@
    "n": "Colbie Young",
    "pos": "WR",
    "team": "CIN",
-   "g": 12,
-   "tg": 15,
-   "t": 25.0,
-   "ppg": 2.1
+   "g": 13,
+   "tg": 16,
+   "t": 29.2,
+   "ppg": 2.2
+  },
+  {
+   "n": "Elijah Sarratt",
+   "pos": "WR",
+   "team": "BAL",
+   "g": 5,
+   "tg": 16,
+   "t": 10.9,
+   "ppg": 2.2
   },
   {
    "n": "Kaytron Allen",
@@ -592,7 +592,7 @@
    "pos": "QB",
    "team": "BAL",
    "g": 3,
-   "tg": 15,
+   "tg": 16,
    "t": 1.6,
    "ppg": 0.5
   },
@@ -777,11 +777,29 @@
    "ppg": 0.0
   },
   {
+   "n": "Jacob De Jesus",
+   "pos": "WR",
+   "team": "SEA",
+   "g": 1,
+   "tg": 15,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
    "n": "Nick DeGennaro",
    "pos": "WR",
    "team": "WSH",
    "g": 2,
    "tg": 15,
+   "t": 0.0,
+   "ppg": 0.0
+  },
+  {
+   "n": "Adam Randall",
+   "pos": "RB",
+   "team": "BAL",
+   "g": 1,
+   "tg": 16,
    "t": 0.0,
    "ppg": 0.0
   },
