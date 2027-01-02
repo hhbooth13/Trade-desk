@@ -1,24 +1,6 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "items": [
-  {
-   "name": "De'Von Achane",
-   "espn": "4429160",
-   "redraft": 0.01,
-   "dynasty": 1.0,
-   "note": "Tore his left ACL; out for the season. His dynasty value from FantasyCalc already reflects the injury.",
-   "date": "2026-11-23",
-   "until": "2027-02-15"
-  },
-  {
-   "name": "Terrance Ferguson",
-   "espn": "4570037",
-   "redraft": 0.01,
-   "dynasty": 1.0,
-   "note": "Needs season-ending ankle surgery, according to Sean McVay, so he won't return from IR this year. He should be ready for 2027.",
-   "date": "2026-11-24",
-   "until": "2027-02-15"
-  },
   {
    "name": "Mason Rudolph",
    "espn": "3116407",
@@ -92,22 +74,13 @@
    "until": "2027-02-15"
   },
   {
-   "name": "Tucker Kraft",
-   "espn": "4572680",
-   "redraft": 0.01,
-   "dynasty": 1.0,
-   "note": "Tore the MCL in his left knee against Buffalo, and Matt LaFleur expects him to need season-ending surgery. NFL Network puts recovery at about four to six months, which should have him back for 2027.",
-   "date": "2026-12-15",
-   "until": "2027-02-15"
-  },
-  {
    "name": "Davante Adams",
    "espn": "16800",
-   "redraft": 0.6,
+   "redraft": 0.35,
    "dynasty": 1.0,
-   "note": "Still out with his hamstring injury. Sean McVay called him \"less likely than likely\" to play Sunday against Tampa Bay, which leaves only the season finale.",
-   "date": "2026-12-29",
-   "until": "2027-01-06"
+   "note": "Ruled out for Sunday against Tampa Bay with his hamstring injury. If the Rams don't activate him for Week 18, he can't return this season.",
+   "date": "2027-01-02",
+   "until": "2027-01-13"
   },
   {
    "name": "Tyler Shough",
@@ -121,11 +94,11 @@
   {
    "name": "TreVeyon Henderson",
    "espn": "4432710",
-   "redraft": 0.85,
+   "redraft": 0.5,
    "dynasty": 1.0,
-   "note": "Still on injured reserve and also dealing with an illness, but Mike Vrabel says he has a chance to be activated this week. Rhamondre Stevenson remains the lead back for now.",
-   "date": "2026-12-29",
-   "until": "2027-01-06"
+   "note": "Ruled out for Week 17 with an illness while still working back from injured reserve. Rhamondre Stevenson (questionable, knee) leads New England's backfield.",
+   "date": "2027-01-02",
+   "until": "2027-01-13"
   },
   {
    "name": "Bucky Irving",
@@ -148,11 +121,11 @@
   {
    "name": "Mike Evans",
    "espn": "16737",
-   "redraft": 0.65,
+   "redraft": 0.4,
    "dynasty": 1.0,
-   "note": "Missed practice again Wednesday with Achilles tendinitis after sitting out Week 16. There's no tear, but his Week 17 status is in doubt.",
-   "date": "2026-12-31",
-   "until": "2027-01-06"
+   "note": "Ruled out for Sunday against Philadelphia with Achilles tendinitis, his second straight missed game. There's no tear.",
+   "date": "2027-01-02",
+   "until": "2027-01-13"
   },
   {
    "name": "Deebo Samuel Sr.",
@@ -166,11 +139,11 @@
   {
    "name": "Carnell Tate",
    "espn": "4871023",
-   "redraft": 0.6,
+   "redraft": 0.5,
    "dynasty": 1.0,
-   "note": "Ruled out for Week 16 with a low-grade ankle sprain and considered week to week.",
-   "date": "2026-12-26",
-   "until": "2027-01-06"
+   "note": "Ruled out again for Sunday against Pittsburgh with his ankle sprain, per Robert Saleh.",
+   "date": "2027-01-02",
+   "until": "2027-01-13"
   },
   {
    "name": "Will Howard",
@@ -249,8 +222,8 @@
    "espn": "15864",
    "redraft": 0.5,
    "dynasty": 0.97,
-   "note": "Has an MCL sprain from the low hit against New England, and his Week 17 status will be decided later in the week. Aaron Glenn says he stays the starter when healthy; rookie Cade Klubnik threw two touchdowns in relief.",
-   "date": "2026-12-29",
+   "note": "Limited all week with his MCL sprain and listed as questionable for Sunday against Minnesota. Aaron Glenn calls it a game-time decision, with rookie Cade Klubnik next up.",
+   "date": "2027-01-02",
    "until": "2027-01-10"
   },
   {
@@ -274,20 +247,20 @@
   {
    "name": "CeeDee Lamb",
    "espn": "4241389",
-   "redraft": 0.65,
+   "redraft": 0.5,
    "dynasty": 1.0,
-   "note": "Still in the concussion protocol and missed practice again Thursday, so he's in danger of sitting out Sunday against the Giants.",
-   "date": "2027-01-01",
-   "until": "2027-01-10"
+   "note": "Listed as doubtful and still in the concussion protocol; Brian Schottenheimer doesn't expect him to play Sunday against the Giants.",
+   "date": "2027-01-02",
+   "until": "2027-01-13"
   },
   {
    "name": "J.J. McCarthy",
    "espn": "4433970",
-   "redraft": 0.3,
+   "redraft": 0.01,
    "dynasty": 1.0,
-   "note": "Fractured the thumb on his throwing hand in Monday night's loss to Detroit. John Harbaugh says it looks non-surgical with a recovery of a few weeks, and Jameis Winston starts Sunday at Dallas.",
-   "date": "2026-12-30",
-   "until": "2027-01-17"
+   "note": "The Giants put him on injured reserve with his fractured throwing thumb, which ends his regular season. Jameis Winston starts, and the team claimed Carson Wentz off waivers as a backup.",
+   "date": "2027-01-02",
+   "until": "2027-02-15"
   },
   {
    "name": "Jameis Winston",
@@ -310,38 +283,74 @@
   {
    "name": "DeVonta Smith",
    "espn": "4241478",
-   "redraft": 0.9,
+   "redraft": 0.5,
    "dynasty": 1.0,
-   "note": "Didn't practice Wednesday because of a calf injury. Philadelphia hasn't given a timeline, so his Week 17 status is unclear.",
-   "date": "2026-12-31",
-   "until": "2027-01-06"
-  },
-  {
-   "name": "Jahmyr Gibbs",
-   "espn": "4429795",
-   "redraft": 0.93,
-   "dynasty": 1.0,
-   "note": "Missed Thursday's practice with an ankle injury after not appearing on Wednesday's report. NFL Network's Ian Rapoport says he's considered day-to-day and it's nothing more serious.",
-   "date": "2027-01-01",
-   "until": "2027-01-06"
+   "note": "Ruled out for Sunday against San Francisco with a calf injury.",
+   "date": "2027-01-02",
+   "until": "2027-01-13"
   },
   {
    "name": "DJ Moore",
    "espn": "3915416",
-   "redraft": 0.85,
+   "redraft": 0.5,
    "dynasty": 1.0,
-   "note": "Missed practice Wednesday and Thursday with a knee issue, though Joe Brady described the news on him as good. Check his status before lineups lock.",
-   "date": "2027-01-01",
-   "until": "2027-01-06"
+   "note": "Ruled out for Sunday against Miami with a hyperextended left knee.",
+   "date": "2027-01-02",
+   "until": "2027-01-13"
   },
   {
    "name": "Dalton Kincaid",
    "espn": "4385690",
    "redraft": 0.85,
    "dynasty": 1.0,
-   "note": "Was downgraded from limited to a non-participant Thursday with his hip injury, putting his Week 17 availability in question.",
-   "date": "2027-01-01",
+   "note": "Listed as questionable for Sunday with his hip injury after missing Thursday's practice.",
+   "date": "2027-01-02",
    "until": "2027-01-06"
+  },
+  {
+   "name": "Christian McCaffrey",
+   "espn": "3117251",
+   "redraft": 0.5,
+   "dynasty": 1.0,
+   "note": "Ruled out for Sunday against Philadelphia with a kidney injury and considered week to week. Kyle Shanahan says there's no laceration and he could be back for Week 18; rookie Kaelon Black takes over the backfield.",
+   "date": "2027-01-02",
+   "until": "2027-01-13"
+  },
+  {
+   "name": "Kaelon Black",
+   "espn": "4696044",
+   "redraft": 1.2,
+   "dynasty": 1.0,
+   "note": "Expected to handle most of San Francisco's backfield work in Week 17 with Christian McCaffrey out. His dynasty value has already climbed.",
+   "date": "2027-01-02",
+   "until": "2027-01-10"
+  },
+  {
+   "name": "Xavier Worthy",
+   "espn": "4683062",
+   "redraft": 0.6,
+   "dynasty": 1.0,
+   "note": "Ruled out for Saturday's game against the Chargers after hurting his shoulder against the 49ers. It's his first missed game of the season.",
+   "date": "2027-01-02",
+   "until": "2027-01-13"
+  },
+  {
+   "name": "Brian Thomas Jr.",
+   "espn": "4432773",
+   "redraft": 0.5,
+   "dynasty": 1.0,
+   "note": "Ruled out for Saturday's game against Washington with the hamstring injury he picked up last week.",
+   "date": "2027-01-02",
+   "until": "2027-01-13"
+  },
+  {
+   "name": "Josh Jacobs",
+   "espn": "4047365",
+   "redraft": 0.85,
+   "dynasty": 1.0,
+   "note": "Didn't practice Thursday or Friday with a quad injury ahead of Monday night's game against Houston. His status should be settled Saturday.",
+   "date": "2027-01-02",
+   "until": "2027-01-08"
   }
  ]
 }
